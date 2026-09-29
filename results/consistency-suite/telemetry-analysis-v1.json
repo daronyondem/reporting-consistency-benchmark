@@ -1,0 +1,446 @@
+{
+  "kind": "consistency_suite_telemetry_analysis",
+  "modes": {
+    "sf_transaction": {
+      "timed_reports": 1800,
+      "timed_statement_ids": 1800,
+      "matched_statement_ids": 1800,
+      "missing_statement_ids": [],
+      "duplicate_history_ids": {},
+      "statements_per_report": [
+        1
+      ],
+      "expected_failure_server_matches": [
+        {
+          "repetition": 1,
+          "matches": 1,
+          "query_ids": [
+            "01c763a8-0303-424f-001f-1bef0002f082"
+          ],
+          "match_method": "exact query ID",
+          "server_error_codes": [
+            904
+          ]
+        },
+        {
+          "repetition": 2,
+          "matches": 1,
+          "query_ids": [
+            "01c763cd-0303-40d9-001f-1bef0002b2be"
+          ],
+          "match_method": "exact query ID",
+          "server_error_codes": [
+            904
+          ]
+        },
+        {
+          "repetition": 3,
+          "matches": 1,
+          "query_ids": [
+            "01c763d7-0303-4193-001f-1bef0002c462"
+          ],
+          "match_method": "exact query ID",
+          "server_error_codes": [
+            904
+          ]
+        }
+      ],
+      "median_vendor_server_statement_sum_ms": 145.0,
+      "duration_field": "total_elapsed_time",
+      "responses_over_two_seconds": [
+        {
+          "sequence": 256,
+          "client_response_seconds": 2.07706137560308,
+          "scheduler_delay_seconds": 0.003194959834218025,
+          "query_ids": [
+            "01c763d6-0303-4251-001f-1bef0002e3aa"
+          ],
+          "vendor_server_statement_sum_ms": 1140
+        }
+      ]
+    },
+    "sf_independent": {
+      "timed_reports": 1800,
+      "timed_statement_ids": 1800,
+      "matched_statement_ids": 1800,
+      "missing_statement_ids": [],
+      "duplicate_history_ids": {},
+      "statements_per_report": [
+        1
+      ],
+      "expected_failure_server_matches": [
+        {
+          "repetition": 1,
+          "matches": 1,
+          "query_ids": [
+            "01c763b3-0303-4113-001f-1bef0001082e"
+          ],
+          "match_method": "exact query ID",
+          "server_error_codes": [
+            904
+          ]
+        },
+        {
+          "repetition": 2,
+          "matches": 1,
+          "query_ids": [
+            "01c763c2-0303-4193-001f-1bef0002c24a"
+          ],
+          "match_method": "exact query ID",
+          "server_error_codes": [
+            904
+          ]
+        },
+        {
+          "repetition": 3,
+          "matches": 1,
+          "query_ids": [
+            "01c763e2-0303-4249-001f-1bef0002a4e2"
+          ],
+          "match_method": "exact query ID",
+          "server_error_codes": [
+            904
+          ]
+        }
+      ],
+      "median_vendor_server_statement_sum_ms": 146.0,
+      "duration_field": "total_elapsed_time",
+      "responses_over_two_seconds": []
+    },
+    "ch_direct": {
+      "timed_reports": 1800,
+      "timed_statement_ids": 1800,
+      "matched_statement_ids": 1800,
+      "missing_statement_ids": [],
+      "duplicate_history_ids": {},
+      "statements_per_report": [
+        1
+      ],
+      "expected_failure_server_matches": [
+        {
+          "repetition": 1,
+          "matches": 1,
+          "query_ids": [
+            "5011038d-2845-4f17-b238-86b8de920295"
+          ],
+          "match_method": "exact run tag, INSERT header/table and expected exception code; VALUES data omitted in server log",
+          "server_error_codes": [
+            16
+          ]
+        },
+        {
+          "repetition": 2,
+          "matches": 1,
+          "query_ids": [
+            "e3fed111-b096-4c11-b856-4823d3d15e3e"
+          ],
+          "match_method": "exact run tag, INSERT header/table and expected exception code; VALUES data omitted in server log",
+          "server_error_codes": [
+            16
+          ]
+        },
+        {
+          "repetition": 3,
+          "matches": 1,
+          "query_ids": [
+            "987dbd71-6be1-4a8b-8b08-775079ed4602"
+          ],
+          "match_method": "exact run tag, INSERT header/table and expected exception code; VALUES data omitted in server log",
+          "server_error_codes": [
+            16
+          ]
+        }
+      ],
+      "median_vendor_server_statement_sum_ms": 87.0,
+      "duration_field": "query_duration_ms",
+      "responses_over_two_seconds": []
+    },
+    "ch_publication": {
+      "timed_reports": 1800,
+      "timed_statement_ids": 3600,
+      "matched_statement_ids": 3600,
+      "missing_statement_ids": [],
+      "duplicate_history_ids": {},
+      "statements_per_report": [
+        2
+      ],
+      "expected_failure_server_matches": [
+        {
+          "repetition": 1,
+          "matches": 1,
+          "query_ids": [
+            "26213662-2a5d-49a3-81f2-73dc2bc134a0"
+          ],
+          "match_method": "exact run tag, INSERT header/table and expected exception code; VALUES data omitted in server log",
+          "server_error_codes": [
+            16
+          ]
+        },
+        {
+          "repetition": 2,
+          "matches": 1,
+          "query_ids": [
+            "3562e6bb-2a71-48ce-aa1a-2a0835152257"
+          ],
+          "match_method": "exact run tag, INSERT header/table and expected exception code; VALUES data omitted in server log",
+          "server_error_codes": [
+            16
+          ]
+        },
+        {
+          "repetition": 3,
+          "matches": 1,
+          "query_ids": [
+            "0f2f26c8-c345-4c78-ad1e-aff35ffbc8af"
+          ],
+          "match_method": "exact run tag, INSERT header/table and expected exception code; VALUES data omitted in server log",
+          "server_error_codes": [
+            16
+          ]
+        }
+      ],
+      "median_vendor_server_statement_sum_ms": 111.0,
+      "duration_field": "query_duration_ms",
+      "responses_over_two_seconds": []
+    }
+  },
+  "platforms": {
+    "snowflake": {
+      "evidence": "results/consistency-suite/20260929T073254208192Z_snowflake_telemetry.json",
+      "sha256": "50ddb88af588cc2fd67c2473dc1c0318348d4a0a38d51a142eb367d493a4fbc5",
+      "completed_at_utc": "2026-09-29T07:33:13.292040+00:00",
+      "monitor_before": [
+        [
+          "BENCHMARK_PILOT_MONITOR",
+          "10.00",
+          "1.30",
+          "8.70",
+          "WAREHOUSE",
+          "NEVER",
+          "2026-09-28 17:46:47.490000-07:00",
+          null,
+          null,
+          "90%",
+          "100%",
+          "2026-09-28 17:46:47.474000-07:00",
+          "ACCOUNTADMIN",
+          null,
+          ""
+        ]
+      ],
+      "cleanup": {
+        "warehouses": [
+          [
+            "BENCHMARK_INTERACTIVE_WH",
+            "SUSPENDED",
+            "INTERACTIVE",
+            "X-Small",
+            1,
+            1,
+            0,
+            0,
+            0,
+            "N",
+            "N",
+            86400,
+            "false",
+            "",
+            "",
+            "",
+            "",
+            "2026-09-28 17:46:48.094000-07:00",
+            "2026-09-28 17:46:48.098000-07:00",
+            "2026-09-28 17:46:48.252000-07:00",
+            "ACCOUNTADMIN",
+            "",
+            "false",
+            8,
+            "BENCHMARK_PILOT_MONITOR",
+            0,
+            0,
+            0,
+            1,
+            "521924520",
+            "STANDARD",
+            "ROLE",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "BENCHMARK_STANDARD_WH",
+            "SUSPENDED",
+            "STANDARD",
+            "X-Small",
+            1,
+            1,
+            0,
+            0,
+            0,
+            "N",
+            "Y",
+            60,
+            "true",
+            "",
+            "",
+            "",
+            "",
+            "2026-09-28 17:46:47.925000-07:00",
+            "2026-09-29 00:33:02.552000-07:00",
+            "2026-09-29 00:33:02.552000-07:00",
+            "ACCOUNTADMIN",
+            "",
+            "false",
+            8,
+            "BENCHMARK_PILOT_MONITOR",
+            0,
+            0,
+            0,
+            1,
+            "521924516",
+            "STANDARD",
+            "ROLE",
+            "STANDARD_GEN_2",
+            "2",
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "monitor": [
+          [
+            "BENCHMARK_PILOT_MONITOR",
+            "10.00",
+            "1.32",
+            "8.68",
+            "WAREHOUSE",
+            "NEVER",
+            "2026-09-28 17:46:47.490000-07:00",
+            null,
+            null,
+            "90%",
+            "100%",
+            "2026-09-28 17:46:47.474000-07:00",
+            "ACCOUNTADMIN",
+            null,
+            ""
+          ]
+        ]
+      },
+      "collection_status": {
+        "query_history": {
+          "status": "passed",
+          "rows": 3876,
+          "error_code": null,
+          "error_message": null
+        },
+        "warehouse_metering_information_schema": {
+          "status": "passed",
+          "rows": 0,
+          "error_code": null,
+          "error_message": null
+        },
+        "warehouse_metering_account_usage": {
+          "status": "passed",
+          "rows": 3,
+          "error_code": null,
+          "error_message": null
+        },
+        "daily_billed_usage": {
+          "status": "passed",
+          "rows": 2,
+          "error_code": null,
+          "error_message": null
+        },
+        "organization_currency_usage": {
+          "status": "failed",
+          "rows": 0,
+          "error_code": 2003,
+          "error_message": "002003 (42S02): SQL compilation error:\nObject 'SNOWFLAKE.ORGANIZATION_USAGE.USAGE_IN_CURRENCY_DAILY' does not exist or not authorized."
+        },
+        "active_table_bytes": {
+          "status": "passed",
+          "rows": 13,
+          "error_code": null,
+          "error_message": null
+        }
+      },
+      "billing_rows": {
+        "warehouse_metering_information_schema": [],
+        "warehouse_metering_account_usage": [
+          {
+            "start_time": "2026-09-28 19:00:00-07:00",
+            "end_time": "2026-09-28 20:00:00-07:00",
+            "warehouse_name": "BENCHMARK_STANDARD_WH",
+            "credits_used_compute": "0.379875000",
+            "credits_used_cloud_services": "0.039386088"
+          },
+          {
+            "start_time": "2026-09-28 23:00:00-07:00",
+            "end_time": "2026-09-29 00:00:00-07:00",
+            "warehouse_name": "BENCHMARK_STANDARD_WH",
+            "credits_used_compute": "0.359250000",
+            "credits_used_cloud_services": "0.034741376"
+          },
+          {
+            "start_time": "2026-09-29 00:00:00-07:00",
+            "end_time": "2026-09-29 01:00:00-07:00",
+            "warehouse_name": "BENCHMARK_STANDARD_WH",
+            "credits_used_compute": "0.237374947",
+            "credits_used_cloud_services": "0.033406111"
+          }
+        ],
+        "daily_billed_usage": [
+          {
+            "usage_date": "2026-09-28",
+            "service_type": "WAREHOUSE_METERING",
+            "credits_used_compute": "0E-9",
+            "credits_used_cloud_services": "0.000426111",
+            "credits_adjustment_cloud_services": "0E-10",
+            "credits_billed": "0.0004261110"
+          },
+          {
+            "usage_date": "2026-09-29",
+            "service_type": "WAREHOUSE_METERING",
+            "credits_used_compute": "1.188374947",
+            "credits_used_cloud_services": "0.108838578",
+            "credits_adjustment_cloud_services": "-0.1088385780",
+            "credits_billed": "1.1883749470"
+          }
+        ]
+      }
+    },
+    "clickhouse": {
+      "evidence": "results/consistency-suite/20260929T073254210510Z_clickhouse_telemetry.json",
+      "sha256": "223c07c45fb40b65c73f269bf8324061bac1ae1fa9fd19b399f8dfccbc2685ee",
+      "completed_at_utc": "2026-09-29T07:32:55.356731+00:00",
+      "monitor_before": null,
+      "cleanup": null,
+      "collection_status": {
+        "query_history": {
+          "status": "passed",
+          "rows": 5730,
+          "error_code": null,
+          "error_message": null
+        },
+        "active_table_bytes": {
+          "status": "passed",
+          "rows": 16,
+          "error_code": null,
+          "error_message": null
+        },
+        "replica_resource_metrics": {
+          "status": "passed",
+          "rows": 18,
+          "error_code": null,
+          "error_message": null
+        }
+      },
+      "billing_rows": {}
+    }
+  }
+}

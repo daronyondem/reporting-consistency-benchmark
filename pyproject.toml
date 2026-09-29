@@ -1,0 +1,12 @@
+[project]
+name = "snowflake-clickhouse-benchmark"
+version = "0.1.0"
+description = "Reproducible setup and evidence for an interactive analytics experiment"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "clickhouse-connect",
+    "snowflake-connector-python",
+]
+
+[tool.uv]
+package = false

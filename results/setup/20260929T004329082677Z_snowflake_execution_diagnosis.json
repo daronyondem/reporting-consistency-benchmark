@@ -1,0 +1,90 @@
+{
+  "kind": "snowflake_setup_execution_format_diagnosis",
+  "is_benchmark_result": false,
+  "started_at_utc": "2026-09-29T00:43:26.418755+00:00",
+  "queries": [
+    {
+      "sql": "EXECUTE IMMEDIATE $$ BEGIN RETURN 'SINGLE_STATEMENT_BLOCK_OK'; END; $$;",
+      "status": "failed",
+      "error_code": 606,
+      "message": "000606 (57P03): No active warehouse selected in the current session.  Select an active warehouse with the 'use warehouse' command.\n"
+    },
+    {
+      "sql": "EXECUTE IMMEDIATE $$ BEGIN USE ROLE BENCHMARK_ROLE; RETURN 'ROLE_SWITCH_OK'; END; $$;",
+      "status": "failed",
+      "error_code": 606,
+      "message": "000606 (57P03): No active warehouse selected in the current session.  Select an active warehouse with the 'use warehouse' command.\n"
+    },
+    {
+      "sql": "SHOW WAREHOUSES LIKE 'BENCHMARK_%'",
+      "status": "passed",
+      "query_id": "01c7624b-0303-4134-0000-001f1beff0cd",
+      "columns": [
+        "name",
+        "state",
+        "type",
+        "size",
+        "min_cluster_count",
+        "max_cluster_count",
+        "started_clusters",
+        "running",
+        "queued",
+        "is_default",
+        "is_current",
+        "auto_suspend",
+        "auto_resume",
+        "available",
+        "provisioning",
+        "quiescing",
+        "other",
+        "created_on",
+        "resumed_on",
+        "updated_on",
+        "owner",
+        "comment",
+        "enable_query_acceleration",
+        "query_acceleration_max_scale_factor",
+        "resource_monitor",
+        "actives",
+        "pendings",
+        "failed",
+        "suspended",
+        "uuid",
+        "scaling_policy",
+        "owner_role_type",
+        "resource_constraint",
+        "generation",
+        "query_throughput_multiplier",
+        "max_query_performance_level",
+        "disabled_reasons",
+        "tables"
+      ],
+      "rows": []
+    },
+    {
+      "sql": "SHOW RESOURCE MONITORS LIKE 'BENCHMARK_PILOT_MONITOR'",
+      "status": "passed",
+      "query_id": "01c7624b-0303-4118-001f-1bef000110a6",
+      "columns": [
+        "name",
+        "credit_quota",
+        "used_credits",
+        "remaining_credits",
+        "level",
+        "frequency",
+        "start_time",
+        "end_time",
+        "notify_at",
+        "suspend_at",
+        "suspend_immediately_at",
+        "created_on",
+        "owner",
+        "comment",
+        "notify_users"
+      ],
+      "rows": []
+    }
+  ],
+  "note": "No warehouse selected, created, or resumed. Metadata visibility is scoped to benchmark role.",
+  "completed_at_utc": "2026-09-29T00:43:29.082615+00:00"
+}

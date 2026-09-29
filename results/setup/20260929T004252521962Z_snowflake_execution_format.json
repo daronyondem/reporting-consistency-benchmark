@@ -1,0 +1,11 @@
+{
+  "kind": "snowflake_setup_execution_format_check",
+  "is_benchmark_result": false,
+  "started_at_utc": "2026-09-29T00:42:50.198130+00:00",
+  "queries": [],
+  "note": "Read-only anonymous-block format check and visible metadata; no warehouse selected, created, or resumed.",
+  "status": "failed",
+  "error_type": "ProgrammingError",
+  "error_code": 606,
+  "completed_at_utc": "2026-09-29T00:42:52.521927+00:00"
+}

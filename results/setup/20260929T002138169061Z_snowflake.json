@@ -1,0 +1,43 @@
+{
+  "kind": "setup_connection_check",
+  "is_benchmark_result": false,
+  "started_at_utc": "2026-09-29T00:21:36.169710+00:00",
+  "platform": "snowflake",
+  "client_environment": {
+    "python": "3.12.14",
+    "os": "Darwin",
+    "os_release": "25.5.0",
+    "architecture": "arm64"
+  },
+  "dependencies": {
+    "clickhouse-connect": "1.9.0",
+    "snowflake-connector-python": "4.7.5"
+  },
+  "script_sha256": "b1d3ef7fa9300cc77a00ea163e2a1db919ac4cdaf24a5451c4c0944d960fbfb2",
+  "lockfile_sha256": "f03492604ce911d1cf8220960f82e34236d7419533a7af94be990c2e84aeefe0",
+  "git_commit": "2168329b933c7ff07f31af3f678aad0ad797fc0e",
+  "observations": {
+    "queries": [
+      {
+        "sql": "SELECT 1 AS CONNECTION_OK, CURRENT_VERSION() AS SERVER_VERSION, CURRENT_REGION() AS REGION",
+        "query_id": "01c76235-0303-4118-001f-1bef0001104a",
+        "columns": [
+          "CONNECTION_OK",
+          "SERVER_VERSION",
+          "REGION"
+        ],
+        "rows": [
+          [
+            1,
+            "10.35.101",
+            "AWS_US_EAST_1"
+          ]
+        ]
+      }
+    ],
+    "note": "No warehouse was explicitly selected or created by this check."
+  },
+  "status": "passed",
+  "completed_at_utc": "2026-09-29T00:21:38.168971+00:00",
+  "setup_wall_seconds_not_benchmark_latency": 1.999
+}

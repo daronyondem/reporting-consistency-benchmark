@@ -1,0 +1,417 @@
+{
+  "kind": "publication_performance_telemetry_analysis",
+  "platforms": {
+    "snowflake": {
+      "evidence": "results/publication-performance/20260929T024642130224Z_snowflake_telemetry.json",
+      "sha256": "91a59d28e61ce7255aaf6615766b0c3458ecf232ba7adca5b10715843657d328",
+      "captured_at_utc": "2026-09-29T02:46:57.665258+00:00",
+      "timed_reports": 1800,
+      "timed_statement_ids": 1800,
+      "matched_statement_ids": 1800,
+      "missing_statement_ids": [],
+      "duplicate_history_ids": {},
+      "statements_per_report": [
+        1
+      ],
+      "collection_queries": {
+        "query_history": {
+          "status": "passed",
+          "rows": 1935,
+          "error_code": null,
+          "error_message": null
+        },
+        "warehouse_metering_information_schema": {
+          "status": "passed",
+          "rows": 0,
+          "error_code": null,
+          "error_message": null
+        },
+        "warehouse_metering_account_usage": {
+          "status": "passed",
+          "rows": 3,
+          "error_code": null,
+          "error_message": null
+        },
+        "daily_billed_usage": {
+          "status": "passed",
+          "rows": 2,
+          "error_code": null,
+          "error_message": null
+        },
+        "organization_currency_usage": {
+          "status": "failed",
+          "rows": 0,
+          "error_code": 2003,
+          "error_message": "002003 (42S02): SQL compilation error:\nObject 'SNOWFLAKE.ORGANIZATION_USAGE.USAGE_IN_CURRENCY_DAILY' does not exist or not authorized."
+        },
+        "active_table_bytes": {
+          "status": "passed",
+          "rows": 7,
+          "error_code": null,
+          "error_message": null
+        }
+      },
+      "cleanup": {
+        "warehouses": [
+          [
+            "BENCHMARK_INTERACTIVE_WH",
+            "SUSPENDED",
+            "INTERACTIVE",
+            "X-Small",
+            1,
+            1,
+            0,
+            0,
+            0,
+            "N",
+            "N",
+            86400,
+            "false",
+            "",
+            "",
+            "",
+            "",
+            "2026-09-28 17:46:48.094000-07:00",
+            "2026-09-28 17:46:48.098000-07:00",
+            "2026-09-28 17:46:48.252000-07:00",
+            "ACCOUNTADMIN",
+            "",
+            "false",
+            8,
+            "BENCHMARK_PILOT_MONITOR",
+            0,
+            0,
+            0,
+            1,
+            "521924520",
+            "STANDARD",
+            "ROLE",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "BENCHMARK_STANDARD_WH",
+            "SUSPENDED",
+            "STANDARD",
+            "X-Small",
+            1,
+            1,
+            0,
+            0,
+            0,
+            "N",
+            "Y",
+            60,
+            "true",
+            "",
+            "",
+            "",
+            "",
+            "2026-09-28 17:46:47.925000-07:00",
+            "2026-09-28 19:46:47.865000-07:00",
+            "2026-09-28 19:46:47.865000-07:00",
+            "ACCOUNTADMIN",
+            "",
+            "false",
+            8,
+            "BENCHMARK_PILOT_MONITOR",
+            0,
+            0,
+            0,
+            1,
+            "521924516",
+            "STANDARD",
+            "ROLE",
+            "STANDARD_GEN_2",
+            "2",
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "monitor": [
+          [
+            "BENCHMARK_PILOT_MONITOR",
+            "10.00",
+            "0.51",
+            "9.49",
+            "WAREHOUSE",
+            "NEVER",
+            "2026-09-28 17:46:47.490000-07:00",
+            null,
+            null,
+            "90%",
+            "100%",
+            "2026-09-28 17:46:47.474000-07:00",
+            "ACCOUNTADMIN",
+            null,
+            ""
+          ]
+        ]
+      },
+      "monitor_before": [
+        [
+          "BENCHMARK_PILOT_MONITOR",
+          "10.00",
+          "0.49",
+          "9.51",
+          "WAREHOUSE",
+          "NEVER",
+          "2026-09-28 17:46:47.490000-07:00",
+          null,
+          null,
+          "90%",
+          "100%",
+          "2026-09-28 17:46:47.474000-07:00",
+          "ACCOUNTADMIN",
+          null,
+          ""
+        ]
+      ],
+      "active_table_snapshot": [
+        {
+          "table_name": "PUBPERF_20260929T021444Z_SN1_CUSTOMERS",
+          "row_count": 100000,
+          "bytes": 313344
+        },
+        {
+          "table_name": "PUBPERF_20260929T021444Z_SN1_QUOTAS",
+          "row_count": 100,
+          "bytes": 1536
+        },
+        {
+          "table_name": "PUBPERF_20260929T021444Z_SN2_CUSTOMERS",
+          "row_count": 100000,
+          "bytes": 313344
+        },
+        {
+          "table_name": "PUBPERF_20260929T021444Z_SN2_QUOTAS",
+          "row_count": 100,
+          "bytes": 1536
+        },
+        {
+          "table_name": "PUBPERF_20260929T021444Z_SN3_CUSTOMERS",
+          "row_count": 100000,
+          "bytes": 313344
+        },
+        {
+          "table_name": "PUBPERF_20260929T021444Z_SN3_QUOTAS",
+          "row_count": 100,
+          "bytes": 1536
+        },
+        {
+          "table_name": "TERRITORY_1M_V1_SALES",
+          "row_count": 1000000,
+          "bytes": 7626240
+        }
+      ],
+      "billing_rows": {
+        "warehouse_metering_information_schema": [],
+        "warehouse_metering_account_usage": [
+          {
+            "start_time": "2026-09-28 17:00:00-07:00",
+            "end_time": "2026-09-28 18:00:00-07:00",
+            "warehouse_name": "BENCHMARK_STANDARD_WH",
+            "credits_used_compute": "0E-9",
+            "credits_used_cloud_services": "0.000019444"
+          },
+          {
+            "start_time": "2026-09-28 18:00:00-07:00",
+            "end_time": "2026-09-28 19:00:00-07:00",
+            "warehouse_name": "BENCHMARK_STANDARD_WH",
+            "credits_used_compute": "0.098250000",
+            "credits_used_cloud_services": "0.010366113"
+          },
+          {
+            "start_time": "2026-09-28 19:00:00-07:00",
+            "end_time": "2026-09-28 20:00:00-07:00",
+            "warehouse_name": "BENCHMARK_STANDARD_WH",
+            "credits_used_compute": "0.357375000",
+            "credits_used_cloud_services": "0.038159700"
+          }
+        ],
+        "daily_billed_usage": [
+          {
+            "usage_date": "2026-09-28",
+            "service_type": "WAREHOUSE_METERING",
+            "credits_used_compute": "0E-9",
+            "credits_used_cloud_services": "0.000426111",
+            "credits_adjustment_cloud_services": "0E-10",
+            "credits_billed": "0.0004261110"
+          },
+          {
+            "usage_date": "2026-09-29",
+            "service_type": "WAREHOUSE_METERING",
+            "credits_used_compute": "0.450750000",
+            "credits_used_cloud_services": "0.038674149",
+            "credits_adjustment_cloud_services": "-0.0386741490",
+            "credits_billed": "0.4507500000"
+          }
+        ]
+      },
+      "server_statement_duration_median_ms": 156.0,
+      "server_report_statement_sum_median_ms": 156.0,
+      "server_duration_field": "total_elapsed_time",
+      "timed_compilation_ms": 181926,
+      "timed_execution_ms": 129239,
+      "timed_provisioning_queue_ms": 0,
+      "timed_overload_queue_ms": 0,
+      "timed_bytes_scanned": 14294767104,
+      "server_duration_caveat": "Vendor timing and byte counters have different boundaries. The shared comparative latency measure is client response from scheduled arrival; client minus server is not a network-only measurement.",
+      "dimension_storage_per_run": [
+        {
+          "repetition": 1,
+          "active_bytes": 314880,
+          "rows_by_table": {
+            "PUBPERF_20260929T021444Z_SN1_CUSTOMERS": 100000,
+            "PUBPERF_20260929T021444Z_SN1_QUOTAS": 100
+          }
+        },
+        {
+          "repetition": 2,
+          "active_bytes": 314880,
+          "rows_by_table": {
+            "PUBPERF_20260929T021444Z_SN2_CUSTOMERS": 100000,
+            "PUBPERF_20260929T021444Z_SN2_QUOTAS": 100
+          }
+        },
+        {
+          "repetition": 3,
+          "active_bytes": 314880,
+          "rows_by_table": {
+            "PUBPERF_20260929T021444Z_SN3_CUSTOMERS": 100000,
+            "PUBPERF_20260929T021444Z_SN3_QUOTAS": 100
+          }
+        }
+      ]
+    },
+    "clickhouse": {
+      "evidence": "results/publication-performance/20260929T024642131879Z_clickhouse_telemetry.json",
+      "sha256": "e42eebbbec7eeae5570b96ae76d6ac6cd5300008ddc4937a34a73652921d9a66",
+      "captured_at_utc": "2026-09-29T02:46:43.246892+00:00",
+      "timed_reports": 1800,
+      "timed_statement_ids": 3600,
+      "matched_statement_ids": 3600,
+      "missing_statement_ids": [],
+      "duplicate_history_ids": {},
+      "statements_per_report": [
+        2
+      ],
+      "collection_queries": {
+        "query_history": {
+          "status": "passed",
+          "rows": 3798,
+          "error_code": null,
+          "error_message": null
+        },
+        "active_table_bytes": {
+          "status": "passed",
+          "rows": 10,
+          "error_code": null,
+          "error_message": null
+        },
+        "replica_resource_metrics": {
+          "status": "passed",
+          "rows": 18,
+          "error_code": null,
+          "error_message": null
+        }
+      },
+      "cleanup": null,
+      "monitor_before": null,
+      "active_table_snapshot": [
+        {
+          "name": "pubperf_20260929t021444z_cl1_customers",
+          "total_rows": 150000,
+          "total_bytes": 590058
+        },
+        {
+          "name": "pubperf_20260929t021444z_cl1_published",
+          "total_rows": 5,
+          "total_bytes": 577
+        },
+        {
+          "name": "pubperf_20260929t021444z_cl1_quotas",
+          "total_rows": 500,
+          "total_bytes": 3137
+        },
+        {
+          "name": "pubperf_20260929t021444z_cl2_customers",
+          "total_rows": 150000,
+          "total_bytes": 590058
+        },
+        {
+          "name": "pubperf_20260929t021444z_cl2_published",
+          "total_rows": 5,
+          "total_bytes": 577
+        },
+        {
+          "name": "pubperf_20260929t021444z_cl2_quotas",
+          "total_rows": 500,
+          "total_bytes": 3137
+        },
+        {
+          "name": "pubperf_20260929t021444z_cl3_customers",
+          "total_rows": 150000,
+          "total_bytes": 590058
+        },
+        {
+          "name": "pubperf_20260929t021444z_cl3_published",
+          "total_rows": 5,
+          "total_bytes": 577
+        },
+        {
+          "name": "pubperf_20260929t021444z_cl3_quotas",
+          "total_rows": 500,
+          "total_bytes": 3137
+        },
+        {
+          "name": "territory_1m_v1_sales",
+          "total_rows": 1000000,
+          "total_bytes": 9577800
+        }
+      ],
+      "billing_rows": {},
+      "server_statement_duration_median_ms": 58.5,
+      "server_report_statement_sum_median_ms": 117.0,
+      "server_duration_field": "query_duration_ms",
+      "timed_read_rows": 2023017614,
+      "timed_read_bytes": 36376554912,
+      "server_duration_caveat": "Vendor timing and byte counters have different boundaries. The shared comparative latency measure is client response from scheduled arrival; client minus server is not a network-only measurement.",
+      "dimension_storage_per_run": [
+        {
+          "repetition": 1,
+          "active_bytes": 593772,
+          "rows_by_table": {
+            "pubperf_20260929t021444z_cl1_customers": 150000,
+            "pubperf_20260929t021444z_cl1_published": 5,
+            "pubperf_20260929t021444z_cl1_quotas": 500
+          }
+        },
+        {
+          "repetition": 2,
+          "active_bytes": 593772,
+          "rows_by_table": {
+            "pubperf_20260929t021444z_cl2_customers": 150000,
+            "pubperf_20260929t021444z_cl2_published": 5,
+            "pubperf_20260929t021444z_cl2_quotas": 500
+          }
+        },
+        {
+          "repetition": 3,
+          "active_bytes": 593772,
+          "rows_by_table": {
+            "pubperf_20260929t021444z_cl3_customers": 150000,
+            "pubperf_20260929t021444z_cl3_published": 5,
+            "pubperf_20260929t021444z_cl3_quotas": 500
+          }
+        }
+      ]
+    }
+  }
+}

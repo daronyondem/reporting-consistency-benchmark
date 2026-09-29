@@ -1,0 +1,1451 @@
+{
+  "kind": "publication_performance_analysis",
+  "generated_at_utc": "2026-09-29T02:46:29.265339+00:00",
+  "matrix": "results/publication-performance/20260929T021444Z_matrix.json",
+  "matrix_sha256": "8d5fd6387cd6bab0eb808e56867493bdda6ba894bf86f33a0bf9a06b3f99d465",
+  "evidence": [
+    {
+      "path": "results/publication-performance/20260929T021444082744Z_snowflake_r1.json",
+      "sha256": "3ed1d14fe6c64d95bcb3df66ceea292f9e81d07d32b9ada6af35e82c1fabaef4"
+    },
+    {
+      "path": "results/publication-performance/20260929T022005740549Z_clickhouse_r1.json",
+      "sha256": "db2d61cda8c2171a8e285324013cc00fc7c35e093cd9fc5427d099d5044f2dbd"
+    },
+    {
+      "path": "results/publication-performance/20260929T022528693910Z_clickhouse_r2.json",
+      "sha256": "32e56a1218e70509084d80eef25e81db7d7a5a950654ef4d8fa468ab59408c55"
+    },
+    {
+      "path": "results/publication-performance/20260929T023036088924Z_snowflake_r2.json",
+      "sha256": "ec231669e8439a26a89422f29e884e152971e56fcde68a58ea0fd9a560976457"
+    },
+    {
+      "path": "results/publication-performance/20260929T023557266129Z_snowflake_r3.json",
+      "sha256": "dc26f4f8e3a5b55ecdc6876beb1b8a6250808f8b4a5ef8308a385a3823cad16f"
+    },
+    {
+      "path": "results/publication-performance/20260929T024114580727Z_clickhouse_r3.json",
+      "sha256": "e64ba8cde6193eeaba8a89799eead33ca0f5c0986e9bd25edc0455e26fe36a49"
+    }
+  ],
+  "implementation_hashes_verified_equal": [
+    "publication_workload.py",
+    "run_publication_performance.py",
+    "territory_platforms.py",
+    "territory_data.py",
+    "run_correctness.py",
+    "run_feasibility.py",
+    "probe_atomic_publication.py"
+  ],
+  "platforms": {
+    "snowflake": {
+      "runs": 3,
+      "offered": 1800,
+      "completed": 1800,
+      "qualifying": 1800,
+      "errors": 0,
+      "drops": 0,
+      "incorrect": 0,
+      "stale": 0,
+      "pooled_p50_seconds": 0.2834329176694155,
+      "pooled_p95_seconds": 0.4718482494354248,
+      "median_of_run_medians_seconds": 0.28250954300165176,
+      "per_run_p50_seconds": [
+        0.28825616650283337,
+        0.28250954300165176,
+        0.28001370653510094
+      ],
+      "per_run_p95_seconds": [
+        0.4891378339380026,
+        0.45643854327499866,
+        0.447393249720335
+      ],
+      "successful_refreshes": 12,
+      "refreshes_within_30s": 12,
+      "publication_confirmation_seconds": [
+        6.297008039429784,
+        5.5020632073283195,
+        5.443078499287367,
+        6.270664792507887,
+        5.366419583559036,
+        4.385792417451739,
+        4.414522374048829,
+        5.393356459215283,
+        5.563614960759878,
+        5.2702905014157295,
+        5.387173915281892,
+        5.4699395429342985
+      ],
+      "publication_confirmation_median_seconds": 5.418217479251325,
+      "publication_confirmation_max_seconds": 6.297008039429784,
+      "update_ack_median_seconds": 3.5793923744931817,
+      "failed_attempts_aborted": 3,
+      "failed_attempt_to_retry_confirmation_seconds": [
+        15.443773915991187,
+        14.414565084502101,
+        15.388739790767431
+      ],
+      "client_cpu_seconds": [
+        6.370863999999999,
+        6.3360330000000005,
+        6.436837000000001
+      ],
+      "max_scheduler_lag_seconds": 0.011205751448869705,
+      "all_contracts_passed": true,
+      "shapes": {
+        "all_territories": {
+          "completed": 900,
+          "p50_seconds": 0.2847202494740486,
+          "p95_seconds": 0.47786412574350834
+        },
+        "one_territory": {
+          "completed": 900,
+          "p50_seconds": 0.2823491655290127,
+          "p95_seconds": 0.46099783293902874
+        }
+      },
+      "phases": {
+        "baseline": {
+          "completed": 360,
+          "p50_seconds": 0.2842838764190674,
+          "p95_seconds": 0.5249854158610106
+        },
+        "normal_changes": {
+          "completed": 720,
+          "p50_seconds": 0.283698957413435,
+          "p95_seconds": 0.47215645760297775
+        },
+        "failure_retry": {
+          "completed": 240,
+          "p50_seconds": 0.2853947076946497,
+          "p95_seconds": 0.46752746030688286
+        },
+        "later": {
+          "completed": 480,
+          "p50_seconds": 0.28165462613105774,
+          "p95_seconds": 0.4266452081501484
+        }
+      }
+    },
+    "clickhouse": {
+      "runs": 3,
+      "offered": 1800,
+      "completed": 1800,
+      "qualifying": 1800,
+      "errors": 0,
+      "drops": 0,
+      "incorrect": 0,
+      "stale": 0,
+      "pooled_p50_seconds": 0.29957258328795433,
+      "pooled_p95_seconds": 0.33131395652890205,
+      "median_of_run_medians_seconds": 0.2985220421105623,
+      "per_run_p50_seconds": [
+        0.30423762276768684,
+        0.2985220421105623,
+        0.2971608769148588
+      ],
+      "per_run_p95_seconds": [
+        0.3297859150916338,
+        0.3252998758107424,
+        0.3394345846027136
+      ],
+      "successful_refreshes": 12,
+      "refreshes_within_30s": 12,
+      "publication_confirmation_seconds": [
+        3.2990412078797817,
+        3.2960961684584618,
+        2.2959173750132322,
+        3.2745136246085167,
+        2.3139138743281364,
+        3.301608957350254,
+        2.3009010422974825,
+        3.279414374381304,
+        2.3388001695275307,
+        2.285069040954113,
+        2.3314270842820406,
+        2.328343875706196
+      ],
+      "publication_confirmation_median_seconds": 2.3351136269047856,
+      "publication_confirmation_max_seconds": 3.301608957350254,
+      "update_ack_median_seconds": 0.8429585415869951,
+      "failed_attempts_aborted": 3,
+      "failed_attempt_to_retry_confirmation_seconds": [
+        12.29973579198122,
+        12.292710207402706,
+        12.330988999456167
+      ],
+      "client_cpu_seconds": [
+        4.70115,
+        4.732387,
+        4.671093
+      ],
+      "max_scheduler_lag_seconds": 0.010234707966446877,
+      "all_contracts_passed": true,
+      "shapes": {
+        "all_territories": {
+          "completed": 900,
+          "p50_seconds": 0.3106043320149183,
+          "p95_seconds": 0.33523549884557724
+        },
+        "one_territory": {
+          "completed": 900,
+          "p50_seconds": 0.2884130384773016,
+          "p95_seconds": 0.31974404118955135
+        }
+      },
+      "phases": {
+        "baseline": {
+          "completed": 360,
+          "p50_seconds": 0.3054973315447569,
+          "p95_seconds": 0.3351965453475714
+        },
+        "normal_changes": {
+          "completed": 720,
+          "p50_seconds": 0.30330146104097366,
+          "p95_seconds": 0.33053974993526936
+        },
+        "failure_retry": {
+          "completed": 240,
+          "p50_seconds": 0.3025483340024948,
+          "p95_seconds": 0.33420412614941597
+        },
+        "later": {
+          "completed": 480,
+          "p50_seconds": 0.29055066779255867,
+          "p95_seconds": 0.32111929170787334
+        }
+      }
+    }
+  },
+  "per_run": [
+    {
+      "platform": "snowflake",
+      "repetition": 1,
+      "summary": {
+        "offered": 600,
+        "completed": 600,
+        "errors": 0,
+        "drops": 0,
+        "incorrect_completed": 0,
+        "stale_completed": 0,
+        "on_time": 600,
+        "qualifying": 600,
+        "p50_seconds": 0.28825616650283337,
+        "p95_seconds": 0.4891378339380026,
+        "max_scheduler_lag_seconds": 0.010415373370051384,
+        "by_family_phase": {
+          "all_territories:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.29211741499602795,
+            "p95_seconds": 0.5269080810248852
+          },
+          "all_territories:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.28660804219543934,
+            "p95_seconds": 0.4826593343168497
+          },
+          "all_territories:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.3101257085800171,
+            "p95_seconds": 0.4516500812023878
+          },
+          "all_territories:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.28845437429845333,
+            "p95_seconds": 0.417283333837986
+          },
+          "one_territory:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.28825616650283337,
+            "p95_seconds": 0.9513828735798597
+          },
+          "one_territory:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.2832568734884262,
+            "p95_seconds": 0.4584825001657009
+          },
+          "one_territory:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.29235187359154224,
+            "p95_seconds": 0.493924081325531
+          },
+          "one_territory:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.28766620717942715,
+            "p95_seconds": 0.4337472505867481
+          }
+        },
+        "failed_submission_to_retry_confirmation_seconds": 15.443773915991187,
+        "contract_passed": true
+      },
+      "updates": [
+        {
+          "scheduled_seconds": 60,
+          "version": 2,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 60.00849924981594,
+          "scheduler_delay_seconds": 0.008499249815940857,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 64.76341708190739,
+          "acknowledgment_seconds": 4.754917832091451,
+          "first_current_observed_within_seconds": 5.406905123963952,
+          "two_consecutive_current_observed_within_seconds": 6.297008039429784,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 120,
+          "version": 3,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 120.01102083362639,
+          "scheduler_delay_seconds": 0.011020833626389503,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 124.13064425066113,
+          "acknowledgment_seconds": 4.119623417034745,
+          "first_current_observed_within_seconds": 4.476334081962705,
+          "two_consecutive_current_observed_within_seconds": 5.5020632073283195,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 180,
+          "version": 4,
+          "state": 1,
+          "fail": true,
+          "submitted_seconds": 180.0078761652112,
+          "scheduler_delay_seconds": 0.007876165211200714,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 0,
+          "injected_error": {
+            "code": 904,
+            "message": "000904 (42000): SQL compilation error: error line 1 at position 70\ninvalid identifier 'NONEXISTENT_COLUMN_FOR_FAILURE_PROBE'",
+            "query_id": "01c762aa-0303-415f-001f-1bef000170f6",
+            "sql": "INSERT INTO BENCHMARK_DB.WORKLOAD.pubperf_20260929t021444z_sn1_quotas(nonexistent_column_for_failure_probe) VALUES(1)"
+          },
+          "status": "aborted_expected",
+          "completed_seconds": 183.7240759152919,
+          "acknowledgment_seconds": 3.7161997500807047
+        },
+        {
+          "scheduled_seconds": 190,
+          "version": 5,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 190.00857158191502,
+          "scheduler_delay_seconds": 0.008571581915020943,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 193.83553787320852,
+          "acknowledgment_seconds": 3.826966291293502,
+          "first_current_observed_within_seconds": 4.38461054302752,
+          "two_consecutive_current_observed_within_seconds": 5.443078499287367,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 240,
+          "version": 6,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 240.00882720761,
+          "scheduler_delay_seconds": 0.0088272076100111,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 244.73588533326983,
+          "acknowledgment_seconds": 4.727058125659823,
+          "first_current_observed_within_seconds": 5.495447209104896,
+          "two_consecutive_current_observed_within_seconds": 6.270664792507887,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        }
+      ],
+      "evidence": "results/publication-performance/20260929T021444082744Z_snowflake_r1.json",
+      "timed_started_at_utc": "2026-09-29T02:15:01.754247+00:00",
+      "timed_completed_at_utc": "2026-09-29T02:20:01.759496+00:00",
+      "storage_before": [
+        [
+          "PUBPERF_20260929T021444Z_SN1_CUSTOMERS",
+          100000,
+          301056
+        ],
+        [
+          "PUBPERF_20260929T021444Z_SN1_QUOTAS",
+          100,
+          1536
+        ]
+      ],
+      "storage_after": [
+        [
+          "PUBPERF_20260929T021444Z_SN1_CUSTOMERS",
+          100000,
+          313344
+        ],
+        [
+          "PUBPERF_20260929T021444Z_SN1_QUOTAS",
+          100,
+          1536
+        ]
+      ]
+    },
+    {
+      "platform": "clickhouse",
+      "repetition": 1,
+      "summary": {
+        "offered": 600,
+        "completed": 600,
+        "errors": 0,
+        "drops": 0,
+        "incorrect_completed": 0,
+        "stale_completed": 0,
+        "on_time": 600,
+        "qualifying": 600,
+        "p50_seconds": 0.30423762276768684,
+        "p95_seconds": 0.3297859150916338,
+        "max_scheduler_lag_seconds": 0.010234707966446877,
+        "by_family_phase": {
+          "all_territories:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.32159341499209404,
+            "p95_seconds": 0.3370033744722605
+          },
+          "all_territories:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.3183449562638998,
+            "p95_seconds": 0.32950570806860924
+          },
+          "all_territories:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.3117459565401077,
+            "p95_seconds": 0.3289971649646759
+          },
+          "all_territories:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.29717374965548515,
+            "p95_seconds": 0.3179450836032629
+          },
+          "one_territory:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.30089458264410496,
+            "p95_seconds": 0.3367988746613264
+          },
+          "one_territory:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.2971317917108536,
+            "p95_seconds": 0.3337837904691696
+          },
+          "one_territory:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.29293449968099594,
+            "p95_seconds": 0.30990133062005043
+          },
+          "one_territory:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.2725437078624964,
+            "p95_seconds": 0.29394899867475033
+          }
+        },
+        "failed_submission_to_retry_confirmation_seconds": 12.29973579198122,
+        "contract_passed": true
+      },
+      "updates": [
+        {
+          "scheduled_seconds": 60,
+          "version": 2,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 60.00958579033613,
+          "scheduler_delay_seconds": 0.00958579033613205,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 61.20431191474199,
+          "acknowledgment_seconds": 1.194726124405861,
+          "first_current_observed_within_seconds": 2.311956249177456,
+          "two_consecutive_current_observed_within_seconds": 3.2990412078797817,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 120,
+          "version": 3,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 120.0118162073195,
+          "scheduler_delay_seconds": 0.011816207319498062,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 121.2696091234684,
+          "acknowledgment_seconds": 1.257792916148901,
+          "first_current_observed_within_seconds": 2.3002648316323757,
+          "two_consecutive_current_observed_within_seconds": 3.2960961684584618,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 180,
+          "version": 4,
+          "state": 1,
+          "fail": true,
+          "submitted_seconds": 180.0075079984963,
+          "scheduler_delay_seconds": 0.007507998496294022,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 0,
+          "injected_error": {
+            "code": 16,
+            "message": "Received ClickHouse exception, code: 16, server response: Code: 16. DB::Exception: No such column nonexistent_column_for_failure_probe in table benchmark_territory.pubperf_20260929t021444z_cl1_quotas (2d627706-e8d6-4d67-8aee-09c84f0a061d). (NO_SUCH_COLUMN_IN_TABLE) (for url https://[redacted]:8443)",
+            "query_id": null,
+            "sql": "INSERT INTO benchmark_territory.pubperf_20260929t021444z_cl1_quotas(nonexistent_column_for_failure_probe) VALUES(1)"
+          },
+          "status": "aborted_expected",
+          "completed_seconds": 180.79298945702612,
+          "acknowledgment_seconds": 0.78548145852983
+        },
+        {
+          "scheduled_seconds": 190,
+          "version": 5,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 190.01132641546428,
+          "scheduler_delay_seconds": 0.011326415464282036,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 190.8383454568684,
+          "acknowledgment_seconds": 0.8270190414041281,
+          "first_current_observed_within_seconds": 1.4107841681689024,
+          "two_consecutive_current_observed_within_seconds": 2.2959173750132322,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 240,
+          "version": 6,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 240.00785695761442,
+          "scheduler_delay_seconds": 0.007856957614421844,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 241.14821720682085,
+          "acknowledgment_seconds": 1.1403602492064238,
+          "first_current_observed_within_seconds": 2.2938689570873976,
+          "two_consecutive_current_observed_within_seconds": 3.2745136246085167,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        }
+      ],
+      "evidence": "results/publication-performance/20260929T022005740549Z_clickhouse_r1.json",
+      "timed_started_at_utc": "2026-09-29T02:20:28.066929+00:00",
+      "timed_completed_at_utc": "2026-09-29T02:25:28.078819+00:00",
+      "storage_before": [
+        [
+          "pubperf_20260929t021444z_cl1_customers",
+          100000,
+          131292
+        ],
+        [
+          "pubperf_20260929t021444z_cl1_published",
+          1,
+          338
+        ],
+        [
+          "pubperf_20260929t021444z_cl1_quotas",
+          100,
+          1071
+        ]
+      ],
+      "storage_after": [
+        [
+          "pubperf_20260929t021444z_cl1_customers",
+          150000,
+          590058
+        ],
+        [
+          "pubperf_20260929t021444z_cl1_published",
+          5,
+          577
+        ],
+        [
+          "pubperf_20260929t021444z_cl1_quotas",
+          500,
+          3137
+        ]
+      ]
+    },
+    {
+      "platform": "clickhouse",
+      "repetition": 2,
+      "summary": {
+        "offered": 600,
+        "completed": 600,
+        "errors": 0,
+        "drops": 0,
+        "incorrect_completed": 0,
+        "stale_completed": 0,
+        "on_time": 600,
+        "qualifying": 600,
+        "p50_seconds": 0.2985220421105623,
+        "p95_seconds": 0.3252998758107424,
+        "max_scheduler_lag_seconds": 0.010142499580979347,
+        "by_family_phase": {
+          "all_territories:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.3078403752297163,
+            "p95_seconds": 0.32821454107761383
+          },
+          "all_territories:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.3149383310228586,
+            "p95_seconds": 0.3333652075380087
+          },
+          "all_territories:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.3092777915298939,
+            "p95_seconds": 0.3220409154891968
+          },
+          "all_territories:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.29945858381688595,
+            "p95_seconds": 0.3193407077342272
+          },
+          "one_territory:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.28723983094096184,
+            "p95_seconds": 0.3152949567884207
+          },
+          "one_territory:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.28936583176255226,
+            "p95_seconds": 0.30688141472637653
+          },
+          "one_territory:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.28925674967467785,
+            "p95_seconds": 0.30836791545152664
+          },
+          "one_territory:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.27769095823168755,
+            "p95_seconds": 0.2985254153609276
+          }
+        },
+        "failed_submission_to_retry_confirmation_seconds": 12.292710207402706,
+        "contract_passed": true
+      },
+      "updates": [
+        {
+          "scheduled_seconds": 60,
+          "version": 2,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 60.00460224971175,
+          "scheduler_delay_seconds": 0.004602249711751938,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 60.75057837553322,
+          "acknowledgment_seconds": 0.7459761258214712,
+          "first_current_observed_within_seconds": 1.3112958334386349,
+          "two_consecutive_current_observed_within_seconds": 2.3139138743281364,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 120,
+          "version": 3,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 120.00433599948883,
+          "scheduler_delay_seconds": 0.004335999488830566,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 121.19529154151678,
+          "acknowledgment_seconds": 1.1909555420279503,
+          "first_current_observed_within_seconds": 2.3150853756815195,
+          "two_consecutive_current_observed_within_seconds": 3.301608957350254,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 180,
+          "version": 4,
+          "state": 1,
+          "fail": true,
+          "submitted_seconds": 180.01152037642896,
+          "scheduler_delay_seconds": 0.011520376428961754,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 0,
+          "injected_error": {
+            "code": 16,
+            "message": "Received ClickHouse exception, code: 16, server response: Code: 16. DB::Exception: No such column nonexistent_column_for_failure_probe in table benchmark_territory.pubperf_20260929t021444z_cl2_quotas (790dfeb9-7ee9-436e-8968-4208a226e4af). (NO_SUCH_COLUMN_IN_TABLE) (for url https://[redacted]:8443)",
+            "query_id": null,
+            "sql": "INSERT INTO benchmark_territory.pubperf_20260929t021444z_cl2_quotas(nonexistent_column_for_failure_probe) VALUES(1)"
+          },
+          "status": "aborted_expected",
+          "completed_seconds": 180.75125700049102,
+          "acknowledgment_seconds": 0.7397366240620613
+        },
+        {
+          "scheduled_seconds": 190,
+          "version": 5,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 190.00332954153419,
+          "scheduler_delay_seconds": 0.0033295415341854095,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 190.7462864574045,
+          "acknowledgment_seconds": 0.7429569158703089,
+          "first_current_observed_within_seconds": 1.3059482499957085,
+          "two_consecutive_current_observed_within_seconds": 2.3009010422974825,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 240,
+          "version": 6,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 240.005047082901,
+          "scheduler_delay_seconds": 0.0050470829010009766,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 241.27817454189062,
+          "acknowledgment_seconds": 1.2731274589896202,
+          "first_current_observed_within_seconds": 2.30467295832932,
+          "two_consecutive_current_observed_within_seconds": 3.279414374381304,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        }
+      ],
+      "evidence": "results/publication-performance/20260929T022528693910Z_clickhouse_r2.json",
+      "timed_started_at_utc": "2026-09-29T02:25:35.404944+00:00",
+      "timed_completed_at_utc": "2026-09-29T02:30:35.408216+00:00",
+      "storage_before": [
+        [
+          "pubperf_20260929t021444z_cl2_customers",
+          100000,
+          131292
+        ],
+        [
+          "pubperf_20260929t021444z_cl2_published",
+          1,
+          338
+        ],
+        [
+          "pubperf_20260929t021444z_cl2_quotas",
+          100,
+          1071
+        ]
+      ],
+      "storage_after": [
+        [
+          "pubperf_20260929t021444z_cl2_customers",
+          150000,
+          590058
+        ],
+        [
+          "pubperf_20260929t021444z_cl2_published",
+          5,
+          577
+        ],
+        [
+          "pubperf_20260929t021444z_cl2_quotas",
+          500,
+          3137
+        ]
+      ]
+    },
+    {
+      "platform": "snowflake",
+      "repetition": 2,
+      "summary": {
+        "offered": 600,
+        "completed": 600,
+        "errors": 0,
+        "drops": 0,
+        "incorrect_completed": 0,
+        "stale_completed": 0,
+        "on_time": 600,
+        "qualifying": 600,
+        "p50_seconds": 0.28250954300165176,
+        "p95_seconds": 0.45643854327499866,
+        "max_scheduler_lag_seconds": 0.011205751448869705,
+        "by_family_phase": {
+          "all_territories:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.2892887070775032,
+            "p95_seconds": 0.5393472518771887
+          },
+          "all_territories:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.28239054419100285,
+            "p95_seconds": 0.4265241250395775
+          },
+          "all_territories:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.27975129149854183,
+            "p95_seconds": 0.4257967919111252
+          },
+          "all_territories:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.28159304335713387,
+            "p95_seconds": 0.40468125231564045
+          },
+          "one_territory:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.2842838764190674,
+            "p95_seconds": 0.37453746050596237
+          },
+          "one_territory:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.28625891730189323,
+            "p95_seconds": 0.4428753759711981
+          },
+          "one_territory:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.2794491667300463,
+            "p95_seconds": 0.5014472082257271
+          },
+          "one_territory:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.2771049179136753,
+            "p95_seconds": 0.4139482509344816
+          }
+        },
+        "failed_submission_to_retry_confirmation_seconds": 14.414565084502101,
+        "contract_passed": true
+      },
+      "updates": [
+        {
+          "scheduled_seconds": 60,
+          "version": 2,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 60.01008358411491,
+          "scheduler_delay_seconds": 0.010083584114909172,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 63.473174499347806,
+          "acknowledgment_seconds": 3.463090915232897,
+          "first_current_observed_within_seconds": 4.404945623129606,
+          "two_consecutive_current_observed_within_seconds": 5.366419583559036,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 120,
+          "version": 3,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 120.00369950011373,
+          "scheduler_delay_seconds": 0.0036995001137256622,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 123.09555383399129,
+          "acknowledgment_seconds": 3.0918543338775635,
+          "first_current_observed_within_seconds": 3.3663442078977823,
+          "two_consecutive_current_observed_within_seconds": 4.385792417451739,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 180,
+          "version": 4,
+          "state": 1,
+          "fail": true,
+          "submitted_seconds": 180.01123170740902,
+          "scheduler_delay_seconds": 0.011231707409024239,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 0,
+          "injected_error": {
+            "code": 904,
+            "message": "000904 (42000): SQL compilation error: error line 1 at position 70\ninvalid identifier 'NONEXISTENT_COLUMN_FOR_FAILURE_PROBE'",
+            "query_id": "01c762b9-0303-40da-001f-1bef0001d256",
+            "sql": "INSERT INTO BENCHMARK_DB.WORKLOAD.pubperf_20260929t021444z_sn2_quotas(nonexistent_column_for_failure_probe) VALUES(1)"
+          },
+          "status": "aborted_expected",
+          "completed_seconds": 183.8930403329432,
+          "acknowledgment_seconds": 3.881808625534177
+        },
+        {
+          "scheduled_seconds": 190,
+          "version": 5,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 190.0112744178623,
+          "scheduler_delay_seconds": 0.011274417862296104,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 193.2868797518313,
+          "acknowledgment_seconds": 3.275605333968997,
+          "first_current_observed_within_seconds": 3.3788166251033545,
+          "two_consecutive_current_observed_within_seconds": 4.414522374048829,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 240,
+          "version": 6,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 240.01098120771348,
+          "scheduler_delay_seconds": 0.010981207713484764,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 243.3409865833819,
+          "acknowledgment_seconds": 3.3300053756684065,
+          "first_current_observed_within_seconds": 4.403935000300407,
+          "two_consecutive_current_observed_within_seconds": 5.393356459215283,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        }
+      ],
+      "evidence": "results/publication-performance/20260929T023036088924Z_snowflake_r2.json",
+      "timed_started_at_utc": "2026-09-29T02:30:53.321445+00:00",
+      "timed_completed_at_utc": "2026-09-29T02:35:53.285200+00:00",
+      "storage_before": [
+        [
+          "PUBPERF_20260929T021444Z_SN2_CUSTOMERS",
+          100000,
+          301056
+        ],
+        [
+          "PUBPERF_20260929T021444Z_SN2_QUOTAS",
+          100,
+          1536
+        ]
+      ],
+      "storage_after": [
+        [
+          "PUBPERF_20260929T021444Z_SN2_CUSTOMERS",
+          100000,
+          313344
+        ],
+        [
+          "PUBPERF_20260929T021444Z_SN2_QUOTAS",
+          100,
+          1536
+        ]
+      ]
+    },
+    {
+      "platform": "snowflake",
+      "repetition": 3,
+      "summary": {
+        "offered": 600,
+        "completed": 600,
+        "errors": 0,
+        "drops": 0,
+        "incorrect_completed": 0,
+        "stale_completed": 0,
+        "on_time": 600,
+        "qualifying": 600,
+        "p50_seconds": 0.28001370653510094,
+        "p95_seconds": 0.447393249720335,
+        "max_scheduler_lag_seconds": 0.010303415358066559,
+        "by_family_phase": {
+          "all_territories:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.27699774876236916,
+            "p95_seconds": 0.48838549852371216
+          },
+          "all_territories:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.28327966667711735,
+            "p95_seconds": 0.5722008757293224
+          },
+          "all_territories:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.27598812244832516,
+            "p95_seconds": 0.3982298318296671
+          },
+          "all_territories:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.2821093313395977,
+            "p95_seconds": 0.4502911679446697
+          },
+          "one_territory:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.28052116744220257,
+            "p95_seconds": 0.3467258308082819
+          },
+          "one_territory:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.280824376270175,
+            "p95_seconds": 0.4258951675146818
+          },
+          "one_territory:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.28219470754265785,
+            "p95_seconds": 0.44318066723644733
+          },
+          "one_territory:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.2765771672129631,
+            "p95_seconds": 0.6451208759099245
+          }
+        },
+        "failed_submission_to_retry_confirmation_seconds": 15.388739790767431,
+        "contract_passed": true
+      },
+      "updates": [
+        {
+          "scheduled_seconds": 60,
+          "version": 2,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 60.008585914969444,
+          "scheduler_delay_seconds": 0.008585914969444275,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 64.05225108377635,
+          "acknowledgment_seconds": 4.0436651688069105,
+          "first_current_observed_within_seconds": 4.910750335082412,
+          "two_consecutive_current_observed_within_seconds": 5.563614960759878,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 120,
+          "version": 3,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 120.00627062283456,
+          "scheduler_delay_seconds": 0.006270622834563255,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 123.70196445658803,
+          "acknowledgment_seconds": 3.6956938337534666,
+          "first_current_observed_within_seconds": 4.404917335137725,
+          "two_consecutive_current_observed_within_seconds": 5.2702905014157295,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 180,
+          "version": 4,
+          "state": 1,
+          "fail": true,
+          "submitted_seconds": 180.00848191604018,
+          "scheduler_delay_seconds": 0.008481916040182114,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 0,
+          "injected_error": {
+            "code": 904,
+            "message": "000904 (42000): SQL compilation error: error line 1 at position 70\ninvalid identifier 'NONEXISTENT_COLUMN_FOR_FAILURE_PROBE'",
+            "query_id": "01c762bf-0303-4113-001f-1bef0001059e",
+            "sql": "INSERT INTO BENCHMARK_DB.WORKLOAD.pubperf_20260929t021444z_sn3_quotas(nonexistent_column_for_failure_probe) VALUES(1)"
+          },
+          "status": "aborted_expected",
+          "completed_seconds": 182.94556812383235,
+          "acknowledgment_seconds": 2.937086207792163
+        },
+        {
+          "scheduled_seconds": 190,
+          "version": 5,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 190.01004779152572,
+          "scheduler_delay_seconds": 0.01004779152572155,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 193.21220649965107,
+          "acknowledgment_seconds": 3.202158708125353,
+          "first_current_observed_within_seconds": 4.405915832147002,
+          "two_consecutive_current_observed_within_seconds": 5.387173915281892,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 240,
+          "version": 6,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 240.00190870650113,
+          "scheduler_delay_seconds": 0.0019087065011262894,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 243.27326429076493,
+          "acknowledgment_seconds": 3.2713555842638016,
+          "first_current_observed_within_seconds": 4.448382461443543,
+          "two_consecutive_current_observed_within_seconds": 5.4699395429342985,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        }
+      ],
+      "evidence": "results/publication-performance/20260929T023557266129Z_snowflake_r3.json",
+      "timed_started_at_utc": "2026-09-29T02:36:10.721137+00:00",
+      "timed_completed_at_utc": "2026-09-29T02:41:10.728086+00:00",
+      "storage_before": [
+        [
+          "PUBPERF_20260929T021444Z_SN3_CUSTOMERS",
+          100000,
+          301056
+        ],
+        [
+          "PUBPERF_20260929T021444Z_SN3_QUOTAS",
+          100,
+          1536
+        ]
+      ],
+      "storage_after": [
+        [
+          "PUBPERF_20260929T021444Z_SN3_CUSTOMERS",
+          100000,
+          313344
+        ],
+        [
+          "PUBPERF_20260929T021444Z_SN3_QUOTAS",
+          100,
+          1536
+        ]
+      ]
+    },
+    {
+      "platform": "clickhouse",
+      "repetition": 3,
+      "summary": {
+        "offered": 600,
+        "completed": 600,
+        "errors": 0,
+        "drops": 0,
+        "incorrect_completed": 0,
+        "stale_completed": 0,
+        "on_time": 600,
+        "qualifying": 600,
+        "p50_seconds": 0.2971608769148588,
+        "p95_seconds": 0.3394345846027136,
+        "max_scheduler_lag_seconds": 0.010218668729066849,
+        "by_family_phase": {
+          "all_territories:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.31344862654805183,
+            "p95_seconds": 0.3380454611033201
+          },
+          "all_territories:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.3076997920870781,
+            "p95_seconds": 0.3380744606256485
+          },
+          "all_territories:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.31549554504454136,
+            "p95_seconds": 0.3487071692943573
+          },
+          "all_territories:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.3013214189559221,
+            "p95_seconds": 0.34066525287926197
+          },
+          "one_territory:baseline": {
+            "offered": 60,
+            "completed": 60,
+            "qualifying": 60,
+            "p50_seconds": 0.29093695990741253,
+            "p95_seconds": 0.303335752338171
+          },
+          "one_territory:normal_changes": {
+            "offered": 120,
+            "completed": 120,
+            "qualifying": 120,
+            "p50_seconds": 0.28584046103060246,
+            "p95_seconds": 0.30592000111937523
+          },
+          "one_territory:failure_retry": {
+            "offered": 40,
+            "completed": 40,
+            "qualifying": 40,
+            "p50_seconds": 0.29361937567591667,
+            "p95_seconds": 0.31746420823037624
+          },
+          "one_territory:later": {
+            "offered": 80,
+            "completed": 80,
+            "qualifying": 80,
+            "p50_seconds": 0.2756203766912222,
+            "p95_seconds": 0.3126632086932659
+          }
+        },
+        "failed_submission_to_retry_confirmation_seconds": 12.330988999456167,
+        "contract_passed": true
+      },
+      "updates": [
+        {
+          "scheduled_seconds": 60,
+          "version": 2,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 60.00631408393383,
+          "scheduler_delay_seconds": 0.006314083933830261,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 60.85072279162705,
+          "acknowledgment_seconds": 0.8444087076932192,
+          "first_current_observed_within_seconds": 1.3049005847424269,
+          "two_consecutive_current_observed_within_seconds": 2.3388001695275307,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 120,
+          "version": 3,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 120.00957125239074,
+          "scheduler_delay_seconds": 0.009571252390742302,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 120.77482237666845,
+          "acknowledgment_seconds": 0.7652511242777109,
+          "first_current_observed_within_seconds": 1.296911956742406,
+          "two_consecutive_current_observed_within_seconds": 2.285069040954113,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 180,
+          "version": 4,
+          "state": 1,
+          "fail": true,
+          "submitted_seconds": 180.01077937707305,
+          "scheduler_delay_seconds": 0.010779377073049545,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 0,
+          "injected_error": {
+            "code": 16,
+            "message": "Received ClickHouse exception, code: 16, server response: Code: 16. DB::Exception: No such column nonexistent_column_for_failure_probe in table benchmark_territory.pubperf_20260929t021444z_cl3_quotas (6a73962a-c0d0-4e83-879a-cc86f9e4050a). (NO_SUCH_COLUMN_IN_TABLE) (for url https://[redacted]:8443)",
+            "query_id": null,
+            "sql": "INSERT INTO benchmark_territory.pubperf_20260929t021444z_cl3_quotas(nonexistent_column_for_failure_probe) VALUES(1)"
+          },
+          "status": "aborted_expected",
+          "completed_seconds": 180.7613094188273,
+          "acknowledgment_seconds": 0.7505300417542458
+        },
+        {
+          "scheduled_seconds": 190,
+          "version": 5,
+          "state": 1,
+          "fail": false,
+          "submitted_seconds": 190.01034129224718,
+          "scheduler_delay_seconds": 0.01034129224717617,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 190.85184966772795,
+          "acknowledgment_seconds": 0.8415083754807711,
+          "first_current_observed_within_seconds": 1.3201092518866062,
+          "two_consecutive_current_observed_within_seconds": 2.3314270842820406,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        },
+        {
+          "scheduled_seconds": 240,
+          "version": 6,
+          "state": 0,
+          "fail": false,
+          "submitted_seconds": 240.0095060840249,
+          "scheduler_delay_seconds": 0.009506084024906158,
+          "customer_rows_submitted": 10000,
+          "quota_rows_submitted": 100,
+          "status": "published",
+          "completed_seconds": 240.80594004504383,
+          "acknowledgment_seconds": 0.79643396101892,
+          "first_current_observed_within_seconds": 1.266374584287405,
+          "two_consecutive_current_observed_within_seconds": 2.328343875706196,
+          "later_observed_regressions": 0,
+          "primary_sampling_seconds": 1,
+          "freshness_target_passed": true
+        }
+      ],
+      "evidence": "results/publication-performance/20260929T024114580727Z_clickhouse_r3.json",
+      "timed_started_at_utc": "2026-09-29T02:41:21.635716+00:00",
+      "timed_completed_at_utc": "2026-09-29T02:46:21.643122+00:00",
+      "storage_before": [
+        [
+          "pubperf_20260929t021444z_cl3_customers",
+          100000,
+          131292
+        ],
+        [
+          "pubperf_20260929t021444z_cl3_published",
+          1,
+          338
+        ],
+        [
+          "pubperf_20260929t021444z_cl3_quotas",
+          100,
+          1071
+        ]
+      ],
+      "storage_after": [
+        [
+          "pubperf_20260929t021444z_cl3_customers",
+          150000,
+          590058
+        ],
+        [
+          "pubperf_20260929t021444z_cl3_published",
+          5,
+          577
+        ],
+        [
+          "pubperf_20260929t021444z_cl3_quotas",
+          500,
+          3137
+        ]
+      ]
+    }
+  ],
+  "paired_comparison": {
+    "snowflake_lower_median_pairs": 3,
+    "snowflake_lower_p95_pairs": 0,
+    "snowflake_pooled_median_reduction_fraction": 0.0538756432294244
+  },
+  "compute_cost_model": {
+    "scope": "900 seconds of warm continuous serving; compute only; not account invoices or all-in workload cost",
+    "price_evidence_sha256": "28354d9ede2f51cf247c3527fbf71b4e1368d52ee67a452819e67afd4f7ec4b6",
+    "clickhouse_plan_status": "unverified; asked user asynchronously",
+    "snowflake_rate_usd_per_hour": 4.05,
+    "clickhouse_enterprise_scenario_rate_usd_per_hour": 1.5612,
+    "snowflake_usd": 1.0125,
+    "clickhouse_enterprise_scenario_usd": 0.3903,
+    "snowflake_usd_per_1000_qualifying": 0.5625,
+    "clickhouse_enterprise_scenario_usd_per_1000_qualifying": 0.21683333333333332
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "kind": "public_list_price_research",
+  "retrieved_at_utc": "2026-09-29T02:24:46.287061+00:00",
+  "snowflake": {
+    "source": "https://www.snowflake.com/legal/creditconsumptiontable/",
+    "effective_date": "2026-09-25",
+    "aws_gen2_xsmall_credits_per_hour": 1.35,
+    "aws_us_east_1_enterprise_usd_per_credit": 3.0,
+    "modeled_compute_usd_per_hour": 4.05,
+    "standard_storage_usd_per_tb_month": 23.0,
+    "note": "Source tables1(b),2(a),3(a). Public on-demand model, not account invoice; cloud services, storage, transfer, setup and idle are additional or separate dimensions."
+  },
+  "clickhouse": {
+    "source": "https://clickhouse.com/pricing",
+    "markdown_source": "https://clickhouse.com/pricing.md",
+    "calculator_data_source": "https://clickhouse.com/_next/static/immutable/chunks/02q7wihqnb8s3.js",
+    "calculator_data_sha256": "eac337fed89a43a64995627d0ea1d624e1d8c0659d92a546b5ffbf38bf5e28ff",
+    "compute_unit_ram_gib": 8,
+    "configured_replicas": 2,
+    "configured_ram_gib_per_replica": 16,
+    "configured_units": 4,
+    "selected_aws_us_east_1_entries": {
+      "basic": [
+        {
+          "id": "95bb5425-fe85-4d37-adfc-3afb35cecdb4",
+          "aggregationId": "5e976c25-4e0b-4f60-a527-b398fcb8f0f3",
+          "pricingBands": [
+            {
+              "id": "a9ca12ac-8301-4aa9-88f0-c6972fd59694",
+              "lowerLimit": 0,
+              "fixedPrice": 0,
+              "unitPrice": 0.21811
+            }
+          ],
+          "description": "2024-12-01-2026-08-11_instanceComputeUnitHours_cloudProvider:AWS|region:us-east-1",
+          "region": "us-east-1",
+          "cloudProvider": "AWS"
+        },
+        {
+          "id": "bb40a834-ce6f-4414-bf3f-7a63327e6b57",
+          "aggregationId": "45c9fb58-c97f-4819-8adf-821ae75ce90c",
+          "pricingBands": [
+            {
+              "id": "4d3828df-963a-472c-8b6b-111f14b55f37",
+              "lowerLimit": 0,
+              "fixedPrice": 0,
+              "unitPrice": 25.3
+            }
+          ],
+          "description": "2024-12-01-2106-12-01_datawarehouseStorageTBMonthsTables_cloudProvider:AWS|region:us-east-1",
+          "region": "us-east-1",
+          "cloudProvider": "AWS"
+        }
+      ],
+      "scale": [
+        {
+          "id": "fbc9adca-f501-4260-9a9c-ceb6718ba5ca",
+          "aggregationId": "5e976c25-4e0b-4f60-a527-b398fcb8f0f3",
+          "pricingBands": [
+            {
+              "id": "5851bdb8-9ce3-4076-99ad-7aa03d06de77",
+              "lowerLimit": 0,
+              "fixedPrice": 0,
+              "unitPrice": 0.29846
+            }
+          ],
+          "description": "2024-12-01-2026-08-11_instanceComputeUnitHours_cloudProvider:AWS|region:us-east-1",
+          "region": "us-east-1",
+          "cloudProvider": "AWS"
+        },
+        {
+          "id": "1c4623da-6fa2-4b87-8d36-d1dd9603c877",
+          "aggregationId": "45c9fb58-c97f-4819-8adf-821ae75ce90c",
+          "pricingBands": [
+            {
+              "id": "fc8334ad-263e-4e0d-ad1e-aea0442dd676",
+              "lowerLimit": 0,
+              "fixedPrice": 0,
+              "unitPrice": 25.3
+            }
+          ],
+          "description": "2024-12-01-2106-12-01_datawarehouseStorageTBMonthsTables_cloudProvider:AWS|region:us-east-1",
+          "region": "us-east-1",
+          "cloudProvider": "AWS"
+        }
+      ],
+      "enterprise": [
+        {
+          "id": "f44eb596-7ba9-49d0-aea6-fc5a8d2d6fc3",
+          "aggregationId": "45c9fb58-c97f-4819-8adf-821ae75ce90c",
+          "pricingBands": [
+            {
+              "id": "6e1fca6b-b1d0-48fe-9f0c-9d2bb20d95e0",
+              "lowerLimit": 0,
+              "fixedPrice": 0,
+              "unitPrice": 25.3
+            }
+          ],
+          "description": "2024-12-01-2106-12-01_datawarehouseStorageTBMonthsTables_cloudProvider:AWS|region:us-east-1",
+          "region": "us-east-1",
+          "cloudProvider": "AWS"
+        },
+        {
+          "id": "c6661191-ddd4-4a3b-b7a6-54c03e48a218",
+          "aggregationId": "efb2eef7-cc62-4ae4-8cbf-be6c45c6d9b7",
+          "pricingBands": [
+            {
+              "id": "00d976af-bfc9-4e75-9488-5d3e3f168b49",
+              "lowerLimit": 0,
+              "fixedPrice": 0,
+              "unitPrice": 0.3903
+            }
+          ],
+          "description": "2024-12-01-2106-12-01_instanceComputeUnitHoursAWS_cloudProvider:AWS|profile:v1-default|region:us-east-1",
+          "region": "us-east-1",
+          "cloudProvider": "AWS",
+          "profile": "v1-default"
+        }
+      ]
+    },
+    "account_plan": "unverified; asked user asynchronously",
+    "note": "Enterprise v1-default entry0.39030 per CU-hour has description through2106. Basic/Scale entries0.21811/0.29846 remain in current calculator source but descriptions end2026-08-11. Do not treat dated entries as verified current account rates. Use Enterprise only as a labeled rate scenario until plan/rate confirmation."
+  }
+}

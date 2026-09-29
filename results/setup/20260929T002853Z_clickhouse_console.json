@@ -1,0 +1,25 @@
+{
+  "kind": "user_supplied_console_screenshot_observation",
+  "is_benchmark_result": false,
+  "recorded_at_utc": "2026-09-29T00:28:53.853624+00:00",
+  "platform": "clickhouse",
+  "source_filename": "image-1790641635813-1.png",
+  "source_sha256": "fc8e41548d325f3277a3029699f0d623392a0f532b66371116062ab95b7fd857",
+  "observed": {
+    "service_status": "Running",
+    "version_label": "26.4",
+    "scaling_profile": "Default",
+    "profile_status": "Active now",
+    "replicas": 2,
+    "size_summary": "16 GiB",
+    "idling_minutes": 15,
+    "backup_frequency_hours": 24,
+    "backup_retention_days": 1
+  },
+  "unverified": [
+    "Explicit minimum and maximum per-replica sizes; edit dialog not shown",
+    "Remaining trial credits and expiry",
+    "Paid-billing status and tier"
+  ],
+  "notes": "The size summary is transcribed literally. Per-replica minimum/maximum fields are not visible. No controls were changed."
+}

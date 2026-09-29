@@ -1,0 +1,6 @@
+{
+  "python": "3.12.14",
+  "matplotlib": "3.11.2",
+  "input": "results/publication-performance/analysis-v1.json",
+  "environment": "Separate ignored .bootstrap/plotting; measurement uv.lock unchanged"
+}

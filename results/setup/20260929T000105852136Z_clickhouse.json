@@ -1,0 +1,86 @@
+{
+  "kind": "setup_connection_check",
+  "is_benchmark_result": false,
+  "started_at_utc": "2026-09-29T00:01:04.001777+00:00",
+  "platform": "clickhouse",
+  "client_environment": {
+    "python": "3.12.14",
+    "os": "Darwin",
+    "os_release": "25.5.0",
+    "architecture": "arm64"
+  },
+  "dependencies": {
+    "clickhouse-connect": "1.9.0",
+    "snowflake-connector-python": "4.7.5"
+  },
+  "script_sha256": "b1d3ef7fa9300cc77a00ea163e2a1db919ac4cdaf24a5451c4c0944d960fbfb2",
+  "lockfile_sha256": "f03492604ce911d1cf8220960f82e34236d7419533a7af94be990c2e84aeefe0",
+  "git_commit": null,
+  "observations": {
+    "queries": [
+      {
+        "sql": "SELECT 1 AS connection_ok, version() AS server_version",
+        "query_id": "9db57551-e933-4c84-917e-612d74bd6589",
+        "columns": [
+          "connection_ok",
+          "server_version"
+        ],
+        "rows": [
+          [
+            1,
+            "26.4.1.2359"
+          ]
+        ]
+      },
+      {
+        "sql": "SELECT name, value FROM system.settings\nWHERE name IN ('max_threads', 'max_memory_usage', 'max_execution_time',\n 'max_concurrent_queries_for_user', 'max_concurrent_queries_for_all_users',\n 'use_query_cache', 'max_bytes_before_external_group_by',\n 'max_bytes_before_external_sort') ORDER BY name",
+        "query_id": "b3095f24-d2f8-4b7a-9b4d-86b3e6f005d9",
+        "columns": [
+          "name",
+          "value"
+        ],
+        "rows": [
+          [
+            "max_bytes_before_external_group_by",
+            "8589934592"
+          ],
+          [
+            "max_bytes_before_external_sort",
+            "8589934592"
+          ],
+          [
+            "max_concurrent_queries_for_all_users",
+            "1000"
+          ],
+          [
+            "max_concurrent_queries_for_user",
+            "0"
+          ],
+          [
+            "max_execution_time",
+            "10"
+          ],
+          [
+            "max_memory_usage",
+            "0"
+          ],
+          [
+            "max_threads",
+            "2"
+          ],
+          [
+            "use_query_cache",
+            "0"
+          ]
+        ]
+      }
+    ],
+    "transport": "HTTPS",
+    "port": 8443,
+    "server_version": "26.4.1.2359",
+    "note": "Settings include setup-only session overrides, not a frozen benchmark configuration."
+  },
+  "status": "passed",
+  "completed_at_utc": "2026-09-29T00:01:05.852004+00:00",
+  "setup_wall_seconds_not_benchmark_latency": 1.85
+}

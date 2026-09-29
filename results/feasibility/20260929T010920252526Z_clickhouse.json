@@ -1,0 +1,2881 @@
+{
+  "kind": "fixed_rate_feasibility",
+  "is_final_benchmark": false,
+  "platform": "clickhouse",
+  "prefix": "territory_1m_v1",
+  "started_at_utc": "2026-09-29T01:09:20.252829+00:00",
+  "protocol": {
+    "duration_seconds": 60,
+    "change_at_seconds": 20,
+    "offered_requests_per_second": 2,
+    "workers": 4,
+    "update_percent": 10,
+    "max_scheduler_lag_seconds": 0.25,
+    "read_target_seconds": 2,
+    "freshness_diagnostic_target_seconds": 30,
+    "family_mix": "equal thirds; rotate predeclared parameters within each family",
+    "queue": "none; drop offered request if all workers busy or scheduler >250ms late",
+    "freshness": "two consecutive current all-territory reports; polling bound, not exact visibility time"
+  },
+  "dataset_manifest_sha256": "abda1b14998f7140f8dc236cd524f3314ac601e58176418f639ac8eace256784",
+  "oracle_sha256": "8734fb2b54242bf9a1bac2e39637574885bcd6b60a20d45182f03a7c0861c7c8",
+  "source_sha256": {
+    "run_feasibility.py": "9335b691b018ab7a0e3879f26cb9a77546d48d74ef02634ce6d65f4d73fd7b7d",
+    "run_correctness.py": "ff2c3d54de945857990d0f97c56d45595b7a2fe92053dd931d2b8d9aa92523b1",
+    "territory_platforms.py": "816a0c414fc7dac40506dd6de7ae0ce6e8263c3fbfd3365c9f3281d3a376766e",
+    "territory_data.py": "287658870efb910276bfa1160e3e61260de56364922b7149e699bb64407e7f1b",
+    "check_connection.py": "b1d3ef7fa9300cc77a00ea163e2a1db919ac4cdaf24a5451c4c0944d960fbfb2"
+  },
+  "lockfile_sha256": "f03492604ce911d1cf8220960f82e34236d7419533a7af94be990c2e84aeefe0",
+  "git_commit": "01f64611006d06236c5c3a6bf22c0adc20d69635",
+  "requests": [
+    {
+      "sequence": 0,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 0.0,
+      "scheduler_delay_seconds": 6.895884871482849e-05,
+      "actual_start_seconds": 0.0006117094308137894,
+      "completed_seconds": 0.1254640854895115,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "ebcdce5f-3cc4-473e-bd44-7610f53a53e8",
+      "response_seconds": 0.1248523760586977,
+      "response_from_schedule_seconds": 0.1254640854895115
+    },
+    {
+      "sequence": 1,
+      "case": "portfolio_1_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 0.5,
+      "scheduler_delay_seconds": 0.006332293152809143,
+      "actual_start_seconds": 0.5065452512353659,
+      "completed_seconds": 0.618556585162878,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "e86af9cbc915d74a1fa5500619a28d64baa29ca9cf0752ffde97937bb67eaed3",
+      "row_count": 20,
+      "query_id": "6679122c-0314-4760-b1f0-156c28b49bd4",
+      "response_seconds": 0.11201133392751217,
+      "response_from_schedule_seconds": 0.11855658516287804
+    },
+    {
+      "sequence": 2,
+      "case": "customer_1_90d",
+      "family": "customer",
+      "scheduled_seconds": 1.0,
+      "scheduler_delay_seconds": 0.010076625272631645,
+      "actual_start_seconds": 1.0102714579552412,
+      "completed_seconds": 1.0992667507380247,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "682192eaaa6a2520436485907eaf87cdb2938ecb30c696a48cbfc83213f04496",
+      "row_count": 35,
+      "query_id": "18651879-bdee-491c-bef6-67b67519efb1",
+      "response_seconds": 0.08899529278278351,
+      "response_from_schedule_seconds": 0.09926675073802471
+    },
+    {
+      "sequence": 3,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 1.5,
+      "scheduler_delay_seconds": 0.0013015009462833405,
+      "actual_start_seconds": 1.501446459442377,
+      "completed_seconds": 1.6178662925958633,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "464cc8e4-7662-4228-ad67-5d4401cf1434",
+      "response_seconds": 0.11641983315348625,
+      "response_from_schedule_seconds": 0.11786629259586334
+    },
+    {
+      "sequence": 4,
+      "case": "portfolio_21_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 2.0,
+      "scheduler_delay_seconds": 0.006320375949144363,
+      "actual_start_seconds": 2.006523000076413,
+      "completed_seconds": 2.1166492514312267,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "baad13c5cd64743e18d01a566d161cad5b12281321f35588906cf833891ee38f",
+      "row_count": 20,
+      "query_id": "691704ea-7aca-4ea6-9598-bef4cdb0fc68",
+      "response_seconds": 0.11012625135481358,
+      "response_from_schedule_seconds": 0.11664925143122673
+    },
+    {
+      "sequence": 5,
+      "case": "customer_31161_90d",
+      "family": "customer",
+      "scheduled_seconds": 2.5,
+      "scheduler_delay_seconds": 0.004253750666975975,
+      "actual_start_seconds": 2.504441125318408,
+      "completed_seconds": 2.595209250226617,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "1da82600fc517fd17ad9be558cfc337203737916511523ed3d5d56a06ce3868f",
+      "row_count": 2,
+      "query_id": "4b4b4ec1-0138-42fb-a749-a804b97f2bd5",
+      "response_seconds": 0.09076812490820885,
+      "response_from_schedule_seconds": 0.09520925022661686
+    },
+    {
+      "sequence": 6,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 3.0,
+      "scheduler_delay_seconds": 0.007637793198227882,
+      "actual_start_seconds": 3.007831124588847,
+      "completed_seconds": 3.1270684581249952,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "e202167f-7322-4987-8410-5aaeb23d71d3",
+      "response_seconds": 0.11923733353614807,
+      "response_from_schedule_seconds": 0.12706845812499523
+    },
+    {
+      "sequence": 7,
+      "case": "portfolio_61_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 3.5,
+      "scheduler_delay_seconds": 0.006388500332832336,
+      "actual_start_seconds": 3.5065775010734797,
+      "completed_seconds": 3.615391042083502,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "6a18253c39ed23395cda5bb4e9c2fe2504568f1770102c01fc099a5dab2db2cf",
+      "row_count": 20,
+      "query_id": "23417037-c19c-4b16-81cc-9f55e07cb1c5",
+      "response_seconds": 0.10881354101002216,
+      "response_from_schedule_seconds": 0.11539104208350182
+    },
+    {
+      "sequence": 8,
+      "case": "customer_46997_90d",
+      "family": "customer",
+      "scheduled_seconds": 4.0,
+      "scheduler_delay_seconds": 0.010072249919176102,
+      "actual_start_seconds": 4.0102966241538525,
+      "completed_seconds": 4.112039251253009,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "row_count": 0,
+      "query_id": "0b2d4607-35b7-43a6-bc44-02fb4e281c15",
+      "response_seconds": 0.10174262709915638,
+      "response_from_schedule_seconds": 0.11203925125300884
+    },
+    {
+      "sequence": 9,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 4.5,
+      "scheduler_delay_seconds": 0.00751887634396553,
+      "actual_start_seconds": 4.507727542892098,
+      "completed_seconds": 4.625870376825333,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "5cba74b7-d973-48f7-977c-31d5a9da9273",
+      "response_seconds": 0.11814283393323421,
+      "response_from_schedule_seconds": 0.12587037682533264
+    },
+    {
+      "sequence": 10,
+      "case": "portfolio_100_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 5.0,
+      "scheduler_delay_seconds": 0.006323458626866341,
+      "actual_start_seconds": 5.006526125594974,
+      "completed_seconds": 5.115487042814493,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "80c57173e27a3b94d096f928500f13e9a9bd70648982576feda1675083f30408",
+      "row_count": 20,
+      "query_id": "59b7fc9e-a05f-49ad-93d4-2f2c96c086cb",
+      "response_seconds": 0.10896091721951962,
+      "response_from_schedule_seconds": 0.11548704281449318
+    },
+    {
+      "sequence": 11,
+      "case": "customer_100000_90d",
+      "family": "customer",
+      "scheduled_seconds": 5.5,
+      "scheduler_delay_seconds": 0.006321709603071213,
+      "actual_start_seconds": 5.506529958918691,
+      "completed_seconds": 5.5971257500350475,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "bf45bbe27e5c5e66f7a23fe4273f55826a4a1b9054e6f3e88f13e8eccca82b63",
+      "row_count": 3,
+      "query_id": "9e565e90-c306-4ad3-bbd0-31314123ae1d",
+      "response_seconds": 0.09059579111635685,
+      "response_from_schedule_seconds": 0.09712575003504753
+    },
+    {
+      "sequence": 12,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 6.0,
+      "scheduler_delay_seconds": 0.003427499905228615,
+      "actual_start_seconds": 6.003639332950115,
+      "completed_seconds": 6.120702708140016,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "207a6e51-046a-44ab-b47a-67f8e4e52817",
+      "response_seconds": 0.1170633751899004,
+      "response_from_schedule_seconds": 0.1207027081400156
+    },
+    {
+      "sequence": 13,
+      "case": "portfolio_1_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 6.5,
+      "scheduler_delay_seconds": 0.010055292397737503,
+      "actual_start_seconds": 6.5102110002189875,
+      "completed_seconds": 6.614631041884422,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "e86af9cbc915d74a1fa5500619a28d64baa29ca9cf0752ffde97937bb67eaed3",
+      "row_count": 20,
+      "query_id": "6b2a7c27-7171-4ffd-a397-899dedf261c1",
+      "response_seconds": 0.10442004166543484,
+      "response_from_schedule_seconds": 0.1146310418844223
+    },
+    {
+      "sequence": 14,
+      "case": "customer_1_90d",
+      "family": "customer",
+      "scheduled_seconds": 7.0,
+      "scheduler_delay_seconds": 0.01007162407040596,
+      "actual_start_seconds": 7.010277416557074,
+      "completed_seconds": 7.108624750748277,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "682192eaaa6a2520436485907eaf87cdb2938ecb30c696a48cbfc83213f04496",
+      "row_count": 35,
+      "query_id": "9e6f1e2d-84ca-410c-a608-ddae40adb641",
+      "response_seconds": 0.09834733419120312,
+      "response_from_schedule_seconds": 0.10862475074827671
+    },
+    {
+      "sequence": 15,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 7.5,
+      "scheduler_delay_seconds": 0.0063168760389089584,
+      "actual_start_seconds": 7.506517708301544,
+      "completed_seconds": 7.623482501134276,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "163377be-03d4-4c60-9ac9-2f179992b81a",
+      "response_seconds": 0.1169647928327322,
+      "response_from_schedule_seconds": 0.12348250113427639
+    },
+    {
+      "sequence": 16,
+      "case": "portfolio_21_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 8.0,
+      "scheduler_delay_seconds": 0.003081332892179489,
+      "actual_start_seconds": 8.00327525101602,
+      "completed_seconds": 8.109120750799775,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "baad13c5cd64743e18d01a566d161cad5b12281321f35588906cf833891ee38f",
+      "row_count": 20,
+      "query_id": "aee37828-f4fc-4f6e-a9cf-2fded73948e2",
+      "response_seconds": 0.10584549978375435,
+      "response_from_schedule_seconds": 0.10912075079977512
+    },
+    {
+      "sequence": 17,
+      "case": "customer_31161_90d",
+      "family": "customer",
+      "scheduled_seconds": 8.5,
+      "scheduler_delay_seconds": 0.01007700152695179,
+      "actual_start_seconds": 8.510283876210451,
+      "completed_seconds": 8.608749125152826,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "1da82600fc517fd17ad9be558cfc337203737916511523ed3d5d56a06ce3868f",
+      "row_count": 2,
+      "query_id": "50fb00f9-397e-4cdf-b9a2-4f95e74593d6",
+      "response_seconds": 0.09846524894237518,
+      "response_from_schedule_seconds": 0.10874912515282631
+    },
+    {
+      "sequence": 18,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 9.0,
+      "scheduler_delay_seconds": 0.003875376656651497,
+      "actual_start_seconds": 9.004083584994078,
+      "completed_seconds": 9.124205792322755,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "e9a6a874-7d24-4f34-8229-f4cd1e753b79",
+      "response_seconds": 0.12012220732867718,
+      "response_from_schedule_seconds": 0.12420579232275486
+    },
+    {
+      "sequence": 19,
+      "case": "portfolio_61_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 9.5,
+      "scheduler_delay_seconds": 0.006363168358802795,
+      "actual_start_seconds": 9.506533917039633,
+      "completed_seconds": 9.613176709041,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "6a18253c39ed23395cda5bb4e9c2fe2504568f1770102c01fc099a5dab2db2cf",
+      "row_count": 20,
+      "query_id": "86bf801a-449a-42f1-aae3-755733771577",
+      "response_seconds": 0.10664279200136662,
+      "response_from_schedule_seconds": 0.11317670904099941
+    },
+    {
+      "sequence": 20,
+      "case": "customer_46997_90d",
+      "family": "customer",
+      "scheduled_seconds": 10.0,
+      "scheduler_delay_seconds": 0.010045459493994713,
+      "actual_start_seconds": 10.010158168151975,
+      "completed_seconds": 10.099170500412583,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "row_count": 0,
+      "query_id": "c7e20358-fc78-48ef-8c76-ec40eb1a66a6",
+      "response_seconds": 0.08901233226060867,
+      "response_from_schedule_seconds": 0.09917050041258335
+    },
+    {
+      "sequence": 21,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 10.5,
+      "scheduler_delay_seconds": 0.006334749981760979,
+      "actual_start_seconds": 10.50651858560741,
+      "completed_seconds": 10.629760585725307,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "8c0d593b-f732-4290-8802-2a9800558640",
+      "response_seconds": 0.12324200011789799,
+      "response_from_schedule_seconds": 0.12976058572530746
+    },
+    {
+      "sequence": 22,
+      "case": "portfolio_100_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 11.0,
+      "scheduler_delay_seconds": 0.00899450108408928,
+      "actual_start_seconds": 11.009195668622851,
+      "completed_seconds": 11.119866916909814,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "80c57173e27a3b94d096f928500f13e9a9bd70648982576feda1675083f30408",
+      "row_count": 20,
+      "query_id": "fd105236-4249-444a-b867-3fbe2b104fa2",
+      "response_seconds": 0.11067124828696251,
+      "response_from_schedule_seconds": 0.11986691690981388
+    },
+    {
+      "sequence": 23,
+      "case": "customer_100000_90d",
+      "family": "customer",
+      "scheduled_seconds": 11.5,
+      "scheduler_delay_seconds": 0.0033107511699199677,
+      "actual_start_seconds": 11.503508625552058,
+      "completed_seconds": 11.597651751711965,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "bf45bbe27e5c5e66f7a23fe4273f55826a4a1b9054e6f3e88f13e8eccca82b63",
+      "row_count": 3,
+      "query_id": "3b8e321f-d90d-4713-89ac-f34e13931d84",
+      "response_seconds": 0.09414312615990639,
+      "response_from_schedule_seconds": 0.09765175171196461
+    },
+    {
+      "sequence": 24,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 12.0,
+      "scheduler_delay_seconds": 0.006335709244012833,
+      "actual_start_seconds": 12.006522169336677,
+      "completed_seconds": 12.131552377715707,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "4265cfcb-3c5a-446a-8031-e38d0c43af08",
+      "response_seconds": 0.12503020837903023,
+      "response_from_schedule_seconds": 0.13155237771570683
+    },
+    {
+      "sequence": 25,
+      "case": "portfolio_1_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 12.5,
+      "scheduler_delay_seconds": 0.010047085583209991,
+      "actual_start_seconds": 12.510205624625087,
+      "completed_seconds": 12.624240169301629,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "e86af9cbc915d74a1fa5500619a28d64baa29ca9cf0752ffde97937bb67eaed3",
+      "row_count": 20,
+      "query_id": "a36cd56d-4bb7-4dd7-8c16-a8c04bdb2988",
+      "response_seconds": 0.11403454467654228,
+      "response_from_schedule_seconds": 0.12424016930162907
+    },
+    {
+      "sequence": 26,
+      "case": "customer_1_90d",
+      "family": "customer",
+      "scheduled_seconds": 13.0,
+      "scheduler_delay_seconds": 0.003044750541448593,
+      "actual_start_seconds": 13.003263624385,
+      "completed_seconds": 13.098791500553489,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "682192eaaa6a2520436485907eaf87cdb2938ecb30c696a48cbfc83213f04496",
+      "row_count": 35,
+      "query_id": "b5a939eb-c22b-4f93-b5b7-d1f5c521ea39",
+      "response_seconds": 0.09552787616848946,
+      "response_from_schedule_seconds": 0.09879150055348873
+    },
+    {
+      "sequence": 27,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 13.5,
+      "scheduler_delay_seconds": 0.0030719581991434097,
+      "actual_start_seconds": 13.503304624930024,
+      "completed_seconds": 13.623118501156569,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "029e6288-87b2-4054-add9-5effa06cd0de",
+      "response_seconds": 0.11981387622654438,
+      "response_from_schedule_seconds": 0.12311850115656853
+    },
+    {
+      "sequence": 28,
+      "case": "portfolio_21_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 14.0,
+      "scheduler_delay_seconds": 0.003098001703619957,
+      "actual_start_seconds": 14.003292376175523,
+      "completed_seconds": 14.111369624733925,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "baad13c5cd64743e18d01a566d161cad5b12281321f35588906cf833891ee38f",
+      "row_count": 20,
+      "query_id": "6adb8a19-4684-4019-8f11-9b65f9dc10a5",
+      "response_seconds": 0.10807724855840206,
+      "response_from_schedule_seconds": 0.11136962473392487
+    },
+    {
+      "sequence": 29,
+      "case": "customer_31161_90d",
+      "family": "customer",
+      "scheduled_seconds": 14.5,
+      "scheduler_delay_seconds": 0.008349459618330002,
+      "actual_start_seconds": 14.508546501398087,
+      "completed_seconds": 14.604601042345166,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "1da82600fc517fd17ad9be558cfc337203737916511523ed3d5d56a06ce3868f",
+      "row_count": 2,
+      "query_id": "d3e62be0-0b94-4d0c-8496-9f47020c1961",
+      "response_seconds": 0.09605454094707966,
+      "response_from_schedule_seconds": 0.1046010423451662
+    },
+    {
+      "sequence": 30,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 15.0,
+      "scheduler_delay_seconds": 0.0034498777240514755,
+      "actual_start_seconds": 15.00366316922009,
+      "completed_seconds": 15.130224084481597,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "5e300c86-99d3-4dc8-ac56-a7be57db848c",
+      "response_seconds": 0.12656091526150703,
+      "response_from_schedule_seconds": 0.13022408448159695
+    },
+    {
+      "sequence": 31,
+      "case": "portfolio_61_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 15.5,
+      "scheduler_delay_seconds": 0.0034957509487867355,
+      "actual_start_seconds": 15.503693208098412,
+      "completed_seconds": 15.608374333009124,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "6a18253c39ed23395cda5bb4e9c2fe2504568f1770102c01fc099a5dab2db2cf",
+      "row_count": 20,
+      "query_id": "0c30ba76-cfd3-441d-b49c-a2a8de41e751",
+      "response_seconds": 0.10468112491071224,
+      "response_from_schedule_seconds": 0.1083743330091238
+    },
+    {
+      "sequence": 32,
+      "case": "customer_46997_90d",
+      "family": "customer",
+      "scheduled_seconds": 16.0,
+      "scheduler_delay_seconds": 0.010066669434309006,
+      "actual_start_seconds": 16.010273333638906,
+      "completed_seconds": 16.099849043413997,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "row_count": 0,
+      "query_id": "7a7b8a0e-3b88-474c-a026-fd158961aaee",
+      "response_seconds": 0.08957570977509022,
+      "response_from_schedule_seconds": 0.0998490434139967
+    },
+    {
+      "sequence": 33,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 16.5,
+      "scheduler_delay_seconds": 0.006539333611726761,
+      "actual_start_seconds": 16.50672458484769,
+      "completed_seconds": 16.6292315851897,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "a5f3ae36-02ac-4042-ad03-49de91ca943d",
+      "response_seconds": 0.12250700034201145,
+      "response_from_schedule_seconds": 0.12923158518970013
+    },
+    {
+      "sequence": 34,
+      "case": "portfolio_100_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 17.0,
+      "scheduler_delay_seconds": 0.008442915976047516,
+      "actual_start_seconds": 17.008627416566014,
+      "completed_seconds": 17.120955208316445,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "80c57173e27a3b94d096f928500f13e9a9bd70648982576feda1675083f30408",
+      "row_count": 20,
+      "query_id": "d6e0e60b-c000-43a9-a5b9-07588b8f0aa9",
+      "response_seconds": 0.11232779175043106,
+      "response_from_schedule_seconds": 0.12095520831644535
+    },
+    {
+      "sequence": 35,
+      "case": "customer_100000_90d",
+      "family": "customer",
+      "scheduled_seconds": 17.5,
+      "scheduler_delay_seconds": 0.010100416839122772,
+      "actual_start_seconds": 17.51031658425927,
+      "completed_seconds": 17.609124084934592,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "bf45bbe27e5c5e66f7a23fe4273f55826a4a1b9054e6f3e88f13e8eccca82b63",
+      "row_count": 3,
+      "query_id": "df503e2d-aea9-4dd2-b01d-50e3782fc906",
+      "response_seconds": 0.09880750067532063,
+      "response_from_schedule_seconds": 0.10912408493459225
+    },
+    {
+      "sequence": 36,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 18.0,
+      "scheduler_delay_seconds": 0.010077668353915215,
+      "actual_start_seconds": 18.010273043066263,
+      "completed_seconds": 18.14260133355856,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "c2e23db2-8118-453d-ab93-1356e273b989",
+      "response_seconds": 0.13232829049229622,
+      "response_from_schedule_seconds": 0.14260133355855942
+    },
+    {
+      "sequence": 37,
+      "case": "portfolio_1_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 18.5,
+      "scheduler_delay_seconds": 0.007158668711781502,
+      "actual_start_seconds": 18.507346542552114,
+      "completed_seconds": 18.623781625181437,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "e86af9cbc915d74a1fa5500619a28d64baa29ca9cf0752ffde97937bb67eaed3",
+      "row_count": 20,
+      "query_id": "99b9d78c-2db1-4d91-9268-2ef4ca31008e",
+      "response_seconds": 0.116435082629323,
+      "response_from_schedule_seconds": 0.12378162518143654
+    },
+    {
+      "sequence": 38,
+      "case": "customer_1_90d",
+      "family": "customer",
+      "scheduled_seconds": 19.0,
+      "scheduler_delay_seconds": 0.0038467515259981155,
+      "actual_start_seconds": 19.004052916541696,
+      "completed_seconds": 19.095201501622796,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "682192eaaa6a2520436485907eaf87cdb2938ecb30c696a48cbfc83213f04496",
+      "row_count": 35,
+      "query_id": "c512c1c1-6ce0-431c-bb71-01c45ba53e07",
+      "response_seconds": 0.09114858508110046,
+      "response_from_schedule_seconds": 0.09520150162279606
+    },
+    {
+      "sequence": 39,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 19.5,
+      "scheduler_delay_seconds": 0.006397584453225136,
+      "actual_start_seconds": 19.506610792130232,
+      "completed_seconds": 19.630244417116046,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "c942f64f8b924a78f4ae68c4bd5d9e54a8fc3e0ad8f7b11686a8c6f857929ee3",
+      "row_count": 100,
+      "query_id": "892fdc6a-2c8e-4315-bd7c-f64315664420",
+      "response_seconds": 0.1236336249858141,
+      "response_from_schedule_seconds": 0.13024441711604595
+    },
+    {
+      "sequence": 40,
+      "case": "portfolio_21_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 20.0,
+      "scheduler_delay_seconds": 0.0064515843987464905,
+      "actual_start_seconds": 20.01052900031209,
+      "completed_seconds": 20.11482958495617,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "baad13c5cd64743e18d01a566d161cad5b12281321f35588906cf833891ee38f",
+      "row_count": 20,
+      "query_id": "f769329d-9477-4577-a2b5-54b4003659cf",
+      "response_seconds": 0.10430058464407921,
+      "response_from_schedule_seconds": 0.11482958495616913
+    },
+    {
+      "sequence": 41,
+      "case": "customer_31161_90d",
+      "family": "customer",
+      "scheduled_seconds": 20.5,
+      "scheduler_delay_seconds": 0.009597543627023697,
+      "actual_start_seconds": 20.509769916534424,
+      "completed_seconds": 20.61031641624868,
+      "status": "ok",
+      "classification": "old",
+      "result_sha256": "1da82600fc517fd17ad9be558cfc337203737916511523ed3d5d56a06ce3868f",
+      "row_count": 2,
+      "query_id": "0e100378-6445-4f5f-8041-ed86f8b2b34f",
+      "response_seconds": 0.10054649971425533,
+      "response_from_schedule_seconds": 0.11031641624867916
+    },
+    {
+      "sequence": 42,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 21.0,
+      "scheduler_delay_seconds": 0.00812850147485733,
+      "actual_start_seconds": 21.008313916623592,
+      "completed_seconds": 21.137406833469868,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "bc0eb806-8bb7-42c3-981f-4e28d87ccb6f",
+      "response_seconds": 0.12909291684627533,
+      "response_from_schedule_seconds": 0.1374068334698677
+    },
+    {
+      "sequence": 43,
+      "case": "portfolio_61_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 21.5,
+      "scheduler_delay_seconds": 0.006432751193642616,
+      "actual_start_seconds": 21.506640501320362,
+      "completed_seconds": 21.61749341711402,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b8a50df3124dd3116807ec2b5905122566b9d98e2311242b5efb4f3ab9998011",
+      "row_count": 20,
+      "query_id": "6fae1a1e-8293-4e59-9b8a-5f293f338d5a",
+      "response_seconds": 0.1108529157936573,
+      "response_from_schedule_seconds": 0.1174934171140194
+    },
+    {
+      "sequence": 44,
+      "case": "customer_46997_90d",
+      "family": "customer",
+      "scheduled_seconds": 22.0,
+      "scheduler_delay_seconds": 0.006399832665920258,
+      "actual_start_seconds": 22.00661958567798,
+      "completed_seconds": 22.09504441730678,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "row_count": 0,
+      "query_id": "b7d0939b-bb1a-45b0-bc4a-506592f89e4d",
+      "response_seconds": 0.08842483162879944,
+      "response_from_schedule_seconds": 0.09504441730678082
+    },
+    {
+      "sequence": 45,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 22.5,
+      "scheduler_delay_seconds": 0.008953124284744263,
+      "actual_start_seconds": 22.50918129272759,
+      "completed_seconds": 22.635801501572132,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "79a9ff60-3ddc-4559-99ee-187cc8b2c42a",
+      "response_seconds": 0.1266202088445425,
+      "response_from_schedule_seconds": 0.1358015015721321
+    },
+    {
+      "sequence": 46,
+      "case": "portfolio_100_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 23.0,
+      "scheduler_delay_seconds": 0.010073751211166382,
+      "actual_start_seconds": 23.01028491742909,
+      "completed_seconds": 23.117975084111094,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "59eb75045fad2b4938b28826be0f1ce4230487eb2800f45a613443aaa0f9d432",
+      "row_count": 20,
+      "query_id": "9ae4dd73-d768-4e4e-b68b-8ddbed9da30e",
+      "response_seconds": 0.10769016668200493,
+      "response_from_schedule_seconds": 0.11797508411109447
+    },
+    {
+      "sequence": 47,
+      "case": "customer_100000_90d",
+      "family": "customer",
+      "scheduled_seconds": 23.5,
+      "scheduler_delay_seconds": 0.0009412094950675964,
+      "actual_start_seconds": 23.501136584207416,
+      "completed_seconds": 23.600365959107876,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "bf45bbe27e5c5e66f7a23fe4273f55826a4a1b9054e6f3e88f13e8eccca82b63",
+      "row_count": 3,
+      "query_id": "eecbc582-3668-4746-aee0-17d8ea6cc2a5",
+      "response_seconds": 0.09922937490046024,
+      "response_from_schedule_seconds": 0.10036595910787582
+    },
+    {
+      "sequence": 48,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 24.0,
+      "scheduler_delay_seconds": 0.0022094175219535828,
+      "actual_start_seconds": 24.002435751259327,
+      "completed_seconds": 24.117586251348257,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "603e86e7-0e0c-411c-9b1b-f9280fca9bd9",
+      "response_seconds": 0.11515050008893013,
+      "response_from_schedule_seconds": 0.11758625134825706
+    },
+    {
+      "sequence": 49,
+      "case": "portfolio_1_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 24.5,
+      "scheduler_delay_seconds": 0.005109917372465134,
+      "actual_start_seconds": 24.505327709019184,
+      "completed_seconds": 24.612966876477003,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b144d0eeeab6431e91e39fae51475db93bb48d754e10dc6b7554b355dc155d0f",
+      "row_count": 20,
+      "query_id": "2ae029a9-af9d-40b2-aa11-f27ac1283e7a",
+      "response_seconds": 0.10763916745781898,
+      "response_from_schedule_seconds": 0.1129668764770031
+    },
+    {
+      "sequence": 50,
+      "case": "customer_1_90d",
+      "family": "customer",
+      "scheduled_seconds": 25.0,
+      "scheduler_delay_seconds": 0.006354959681630135,
+      "actual_start_seconds": 25.006562624126673,
+      "completed_seconds": 25.09910241700709,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "682192eaaa6a2520436485907eaf87cdb2938ecb30c696a48cbfc83213f04496",
+      "row_count": 35,
+      "query_id": "532ecee2-a8eb-4fb2-afe5-70ce20439532",
+      "response_seconds": 0.09253979288041592,
+      "response_from_schedule_seconds": 0.09910241700708866
+    },
+    {
+      "sequence": 51,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 25.5,
+      "scheduler_delay_seconds": 0.006342831999063492,
+      "actual_start_seconds": 25.506546333432198,
+      "completed_seconds": 25.631212001666427,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "2d547d02-fd62-4681-aa81-7797f4c8ed9d",
+      "response_seconds": 0.12466566823422909,
+      "response_from_schedule_seconds": 0.13121200166642666
+    },
+    {
+      "sequence": 52,
+      "case": "portfolio_21_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 26.0,
+      "scheduler_delay_seconds": 0.006718751043081284,
+      "actual_start_seconds": 26.00693379342556,
+      "completed_seconds": 26.142834167927504,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "c0939d2d1eeaab8228499cdbc2f7de3e21a1e560828f34f5aff0de4de74adb0b",
+      "row_count": 20,
+      "query_id": "d7f07db1-8165-47d9-a073-9ec09d635b71",
+      "response_seconds": 0.1359003745019436,
+      "response_from_schedule_seconds": 0.14283416792750359
+    },
+    {
+      "sequence": 53,
+      "case": "customer_31161_90d",
+      "family": "customer",
+      "scheduled_seconds": 26.5,
+      "scheduler_delay_seconds": 0.0007860008627176285,
+      "actual_start_seconds": 26.50097612477839,
+      "completed_seconds": 26.594281001016498,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "a34cebdf0c0b2bdc954cb428ab7117f8cedb19785037295114526813a1b6ff30",
+      "row_count": 2,
+      "query_id": "09f8c2c2-7302-4371-99a0-7861180d0aca",
+      "response_seconds": 0.09330487623810768,
+      "response_from_schedule_seconds": 0.09428100101649761
+    },
+    {
+      "sequence": 54,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 27.0,
+      "scheduler_delay_seconds": 0.006335543468594551,
+      "actual_start_seconds": 27.006525043398142,
+      "completed_seconds": 27.13026554323733,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "62b88b90-63c5-4316-955f-1d21785d4673",
+      "response_seconds": 0.12374049983918667,
+      "response_from_schedule_seconds": 0.13026554323732853
+    },
+    {
+      "sequence": 55,
+      "case": "portfolio_61_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 27.5,
+      "scheduler_delay_seconds": 0.009196124970912933,
+      "actual_start_seconds": 27.50934216938913,
+      "completed_seconds": 27.614813623949885,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b8a50df3124dd3116807ec2b5905122566b9d98e2311242b5efb4f3ab9998011",
+      "row_count": 20,
+      "query_id": "34793097-cb74-46b8-9e66-ac29f674dbe9",
+      "response_seconds": 0.10547145456075668,
+      "response_from_schedule_seconds": 0.11481362394988537
+    },
+    {
+      "sequence": 56,
+      "case": "customer_46997_90d",
+      "family": "customer",
+      "scheduled_seconds": 28.0,
+      "scheduler_delay_seconds": 0.004451500251889229,
+      "actual_start_seconds": 28.004651084542274,
+      "completed_seconds": 28.10355979204178,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "row_count": 0,
+      "query_id": "240e1a8e-5e78-4f31-aa7c-779e45646a03",
+      "response_seconds": 0.09890870749950409,
+      "response_from_schedule_seconds": 0.10355979204177856
+    },
+    {
+      "sequence": 57,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 28.5,
+      "scheduler_delay_seconds": 0.010080832988023758,
+      "actual_start_seconds": 28.51026537641883,
+      "completed_seconds": 28.62989779189229,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "cbbb15ee-f389-42e1-bd7c-13e6790155ff",
+      "response_seconds": 0.11963241547346115,
+      "response_from_schedule_seconds": 0.12989779189229012
+    },
+    {
+      "sequence": 58,
+      "case": "portfolio_100_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 29.0,
+      "scheduler_delay_seconds": 0.0030683334916830063,
+      "actual_start_seconds": 29.00328037701547,
+      "completed_seconds": 29.114868292585015,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "59eb75045fad2b4938b28826be0f1ce4230487eb2800f45a613443aaa0f9d432",
+      "row_count": 20,
+      "query_id": "b93ddd45-c507-4a79-b37d-f170e09022eb",
+      "response_seconds": 0.11158791556954384,
+      "response_from_schedule_seconds": 0.1148682925850153
+    },
+    {
+      "sequence": 59,
+      "case": "customer_100000_90d",
+      "family": "customer",
+      "scheduled_seconds": 29.5,
+      "scheduler_delay_seconds": 0.006341792643070221,
+      "actual_start_seconds": 29.50650391727686,
+      "completed_seconds": 29.595313085243106,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "bf45bbe27e5c5e66f7a23fe4273f55826a4a1b9054e6f3e88f13e8eccca82b63",
+      "row_count": 3,
+      "query_id": "b3d812b3-6e4a-44b4-b226-75d8344948a0",
+      "response_seconds": 0.0888091679662466,
+      "response_from_schedule_seconds": 0.09531308524310589
+    },
+    {
+      "sequence": 60,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 30.0,
+      "scheduler_delay_seconds": 0.0028387513011693954,
+      "actual_start_seconds": 30.003070084378123,
+      "completed_seconds": 30.122924085706472,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "27310cce-a11f-4d1b-bc06-3be35ae0cfa5",
+      "response_seconds": 0.11985400132834911,
+      "response_from_schedule_seconds": 0.1229240857064724
+    },
+    {
+      "sequence": 61,
+      "case": "portfolio_1_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 30.5,
+      "scheduler_delay_seconds": 0.009052293375134468,
+      "actual_start_seconds": 30.509294291958213,
+      "completed_seconds": 30.62307079322636,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b144d0eeeab6431e91e39fae51475db93bb48d754e10dc6b7554b355dc155d0f",
+      "row_count": 20,
+      "query_id": "3c4335ad-4847-42d9-814f-35335116b40e",
+      "response_seconds": 0.11377650126814842,
+      "response_from_schedule_seconds": 0.12307079322636127
+    },
+    {
+      "sequence": 62,
+      "case": "customer_1_90d",
+      "family": "customer",
+      "scheduled_seconds": 31.0,
+      "scheduler_delay_seconds": 0.006346292793750763,
+      "actual_start_seconds": 31.006557250395417,
+      "completed_seconds": 31.099755624309182,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "682192eaaa6a2520436485907eaf87cdb2938ecb30c696a48cbfc83213f04496",
+      "row_count": 35,
+      "query_id": "1c89929b-0c67-4aed-a595-d4f360d06fc2",
+      "response_seconds": 0.09319837391376495,
+      "response_from_schedule_seconds": 0.09975562430918217
+    },
+    {
+      "sequence": 63,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 31.5,
+      "scheduler_delay_seconds": 0.005325585603713989,
+      "actual_start_seconds": 31.50569941662252,
+      "completed_seconds": 31.62970437668264,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "4daf5ea0-2a83-496d-85f0-35efb8b9d52f",
+      "response_seconds": 0.12400496006011963,
+      "response_from_schedule_seconds": 0.12970437668263912
+    },
+    {
+      "sequence": 64,
+      "case": "portfolio_21_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 32.0,
+      "scheduler_delay_seconds": 0.008461084216833115,
+      "actual_start_seconds": 32.00866245850921,
+      "completed_seconds": 32.12058029323816,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "c0939d2d1eeaab8228499cdbc2f7de3e21a1e560828f34f5aff0de4de74adb0b",
+      "row_count": 20,
+      "query_id": "880921c5-41a6-490b-9bad-af9a3b77d6e6",
+      "response_seconds": 0.11191783472895622,
+      "response_from_schedule_seconds": 0.120580293238163
+    },
+    {
+      "sequence": 65,
+      "case": "customer_31161_90d",
+      "family": "customer",
+      "scheduled_seconds": 32.5,
+      "scheduler_delay_seconds": 0.006499793380498886,
+      "actual_start_seconds": 32.506723668426275,
+      "completed_seconds": 32.60084408521652,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "a34cebdf0c0b2bdc954cb428ab7117f8cedb19785037295114526813a1b6ff30",
+      "row_count": 2,
+      "query_id": "c3a660d6-a0b2-4799-97e8-d50d4908d168",
+      "response_seconds": 0.09412041679024696,
+      "response_from_schedule_seconds": 0.10084408521652222
+    },
+    {
+      "sequence": 66,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 33.0,
+      "scheduler_delay_seconds": 0.0061160847544670105,
+      "actual_start_seconds": 33.006335750222206,
+      "completed_seconds": 33.13191950134933,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "30b4374f-95ac-4b77-8034-ddbc5054da57",
+      "response_seconds": 0.12558375112712383,
+      "response_from_schedule_seconds": 0.13191950134932995
+    },
+    {
+      "sequence": 67,
+      "case": "portfolio_61_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 33.5,
+      "scheduler_delay_seconds": 0.009041333571076393,
+      "actual_start_seconds": 33.509273709729314,
+      "completed_seconds": 33.622111124917865,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b8a50df3124dd3116807ec2b5905122566b9d98e2311242b5efb4f3ab9998011",
+      "row_count": 20,
+      "query_id": "b39585dd-136d-4703-a07c-7a2bf08117fb",
+      "response_seconds": 0.11283741518855095,
+      "response_from_schedule_seconds": 0.1221111249178648
+    },
+    {
+      "sequence": 68,
+      "case": "customer_46997_90d",
+      "family": "customer",
+      "scheduled_seconds": 34.0,
+      "scheduler_delay_seconds": 0.007195292040705681,
+      "actual_start_seconds": 34.00739370845258,
+      "completed_seconds": 34.09742212481797,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "row_count": 0,
+      "query_id": "344afdee-a6ad-43f1-b2e6-55a475b1c8b7",
+      "response_seconds": 0.09002841636538506,
+      "response_from_schedule_seconds": 0.09742212481796741
+    },
+    {
+      "sequence": 69,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 34.5,
+      "scheduler_delay_seconds": 0.003075668588280678,
+      "actual_start_seconds": 34.50329325161874,
+      "completed_seconds": 34.61811391636729,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "58d9058c-6386-42ef-bf17-62660f100b08",
+      "response_seconds": 0.11482066474854946,
+      "response_from_schedule_seconds": 0.1181139163672924
+    },
+    {
+      "sequence": 70,
+      "case": "portfolio_100_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 35.0,
+      "scheduler_delay_seconds": 0.006462624296545982,
+      "actual_start_seconds": 35.00668670795858,
+      "completed_seconds": 35.1228718329221,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "59eb75045fad2b4938b28826be0f1ce4230487eb2800f45a613443aaa0f9d432",
+      "row_count": 20,
+      "query_id": "92ecf087-896a-4803-a4cf-450ee396d48e",
+      "response_seconds": 0.11618512496352196,
+      "response_from_schedule_seconds": 0.12287183292210102
+    },
+    {
+      "sequence": 71,
+      "case": "customer_100000_90d",
+      "family": "customer",
+      "scheduled_seconds": 35.5,
+      "scheduler_delay_seconds": 0.010088624432682991,
+      "actual_start_seconds": 35.51032587699592,
+      "completed_seconds": 35.59921204298735,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "bf45bbe27e5c5e66f7a23fe4273f55826a4a1b9054e6f3e88f13e8eccca82b63",
+      "row_count": 3,
+      "query_id": "f259626a-6ac8-407f-b6a2-5842952f2d77",
+      "response_seconds": 0.08888616599142551,
+      "response_from_schedule_seconds": 0.09921204298734665
+    },
+    {
+      "sequence": 72,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 36.0,
+      "scheduler_delay_seconds": 0.008704377338290215,
+      "actual_start_seconds": 36.00901283323765,
+      "completed_seconds": 36.13260841742158,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "5df13aec-b0f9-4bff-94dc-7cb7df1bfeba",
+      "response_seconds": 0.12359558418393135,
+      "response_from_schedule_seconds": 0.13260841742157936
+    },
+    {
+      "sequence": 73,
+      "case": "portfolio_1_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 36.5,
+      "scheduler_delay_seconds": 0.003582499921321869,
+      "actual_start_seconds": 36.50382466800511,
+      "completed_seconds": 36.613288251683116,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b144d0eeeab6431e91e39fae51475db93bb48d754e10dc6b7554b355dc155d0f",
+      "row_count": 20,
+      "query_id": "c0ee1014-21e9-49a8-b0c5-020f4736bed0",
+      "response_seconds": 0.10946358367800713,
+      "response_from_schedule_seconds": 0.11328825168311596
+    },
+    {
+      "sequence": 74,
+      "case": "customer_1_90d",
+      "family": "customer",
+      "scheduled_seconds": 37.0,
+      "scheduler_delay_seconds": 0.010069793090224266,
+      "actual_start_seconds": 37.01028820872307,
+      "completed_seconds": 37.10492979362607,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "682192eaaa6a2520436485907eaf87cdb2938ecb30c696a48cbfc83213f04496",
+      "row_count": 35,
+      "query_id": "f9b5ba9b-3f1f-4007-bdf5-04510e8a0a82",
+      "response_seconds": 0.09464158490300179,
+      "response_from_schedule_seconds": 0.10492979362607002
+    },
+    {
+      "sequence": 75,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 37.5,
+      "scheduler_delay_seconds": 0.010074876248836517,
+      "actual_start_seconds": 37.51028883270919,
+      "completed_seconds": 37.629830250516534,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "a47a18bd-97a3-4b12-bdf0-ef75f6aa64de",
+      "response_seconds": 0.11954141780734062,
+      "response_from_schedule_seconds": 0.12983025051653385
+    },
+    {
+      "sequence": 76,
+      "case": "portfolio_21_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 38.0,
+      "scheduler_delay_seconds": 0.01007550023496151,
+      "actual_start_seconds": 38.01029650121927,
+      "completed_seconds": 38.128645833581686,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "c0939d2d1eeaab8228499cdbc2f7de3e21a1e560828f34f5aff0de4de74adb0b",
+      "row_count": 20,
+      "query_id": "192dcdb9-2fb7-4575-9ccb-a86bb54d5b51",
+      "response_seconds": 0.1183493323624134,
+      "response_from_schedule_seconds": 0.12864583358168602
+    },
+    {
+      "sequence": 77,
+      "case": "customer_31161_90d",
+      "family": "customer",
+      "scheduled_seconds": 38.5,
+      "scheduler_delay_seconds": 0.006351584568619728,
+      "actual_start_seconds": 38.506559293717146,
+      "completed_seconds": 38.60018762387335,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "a34cebdf0c0b2bdc954cb428ab7117f8cedb19785037295114526813a1b6ff30",
+      "row_count": 2,
+      "query_id": "43b20e3e-95df-490d-8981-8be40060db6c",
+      "response_seconds": 0.09362833015620708,
+      "response_from_schedule_seconds": 0.100187623873353
+    },
+    {
+      "sequence": 78,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 39.0,
+      "scheduler_delay_seconds": 0.010076168924570084,
+      "actual_start_seconds": 39.010287042707205,
+      "completed_seconds": 39.136897625401616,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "f553a31b-8f1d-4bcd-baad-ecd6c2181a7a",
+      "response_seconds": 0.12661058269441128,
+      "response_from_schedule_seconds": 0.1368976254016161
+    },
+    {
+      "sequence": 79,
+      "case": "portfolio_61_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 39.5,
+      "scheduler_delay_seconds": 0.00635175034403801,
+      "actual_start_seconds": 39.506613459438086,
+      "completed_seconds": 39.61396500095725,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b8a50df3124dd3116807ec2b5905122566b9d98e2311242b5efb4f3ab9998011",
+      "row_count": 20,
+      "query_id": "ff976b5c-0e01-408c-8e1d-41a8ae23456a",
+      "response_seconds": 0.10735154151916504,
+      "response_from_schedule_seconds": 0.1139650009572506
+    },
+    {
+      "sequence": 80,
+      "case": "customer_46997_90d",
+      "family": "customer",
+      "scheduled_seconds": 40.0,
+      "scheduler_delay_seconds": 0.010118542239069939,
+      "actual_start_seconds": 40.01031637750566,
+      "completed_seconds": 40.109811916947365,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "row_count": 0,
+      "query_id": "e91dd944-a7ea-44a8-86a6-34f7924aca86",
+      "response_seconds": 0.09949553944170475,
+      "response_from_schedule_seconds": 0.10981191694736481
+    },
+    {
+      "sequence": 81,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 40.5,
+      "scheduler_delay_seconds": 0.00728883221745491,
+      "actual_start_seconds": 40.507461624220014,
+      "completed_seconds": 40.637623792514205,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "da37d123-9b56-4900-859a-356e958ef56f",
+      "response_seconds": 0.13016216829419136,
+      "response_from_schedule_seconds": 0.13762379251420498
+    },
+    {
+      "sequence": 82,
+      "case": "portfolio_100_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 41.0,
+      "scheduler_delay_seconds": 0.0083534587174654,
+      "actual_start_seconds": 41.00856012478471,
+      "completed_seconds": 41.12841958552599,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "59eb75045fad2b4938b28826be0f1ce4230487eb2800f45a613443aaa0f9d432",
+      "row_count": 20,
+      "query_id": "afb70f8f-8750-481d-a9a5-2838c416629f",
+      "response_seconds": 0.11985946074128151,
+      "response_from_schedule_seconds": 0.12841958552598953
+    },
+    {
+      "sequence": 83,
+      "case": "customer_100000_90d",
+      "family": "customer",
+      "scheduled_seconds": 41.5,
+      "scheduler_delay_seconds": 0.005062708631157875,
+      "actual_start_seconds": 41.50528562441468,
+      "completed_seconds": 41.59617879241705,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "bf45bbe27e5c5e66f7a23fe4273f55826a4a1b9054e6f3e88f13e8eccca82b63",
+      "row_count": 3,
+      "query_id": "a68f1e80-97e8-4c24-ba3b-b783b8704bd2",
+      "response_seconds": 0.09089316800236702,
+      "response_from_schedule_seconds": 0.09617879241704941
+    },
+    {
+      "sequence": 84,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 42.0,
+      "scheduler_delay_seconds": 0.0030952095985412598,
+      "actual_start_seconds": 42.003318501636386,
+      "completed_seconds": 42.12590208463371,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "6eeab1b5-c5a6-490d-968b-74fdab3da509",
+      "response_seconds": 0.12258358299732208,
+      "response_from_schedule_seconds": 0.125902084633708
+    },
+    {
+      "sequence": 85,
+      "case": "portfolio_1_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 42.5,
+      "scheduler_delay_seconds": 0.010067792609333992,
+      "actual_start_seconds": 42.5102752931416,
+      "completed_seconds": 42.626736333593726,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b144d0eeeab6431e91e39fae51475db93bb48d754e10dc6b7554b355dc155d0f",
+      "row_count": 20,
+      "query_id": "2671df1a-f190-444a-b8e0-1da5d494b1d0",
+      "response_seconds": 0.11646104045212269,
+      "response_from_schedule_seconds": 0.12673633359372616
+    },
+    {
+      "sequence": 86,
+      "case": "customer_1_90d",
+      "family": "customer",
+      "scheduled_seconds": 43.0,
+      "scheduler_delay_seconds": 0.010085584595799446,
+      "actual_start_seconds": 43.010311959311366,
+      "completed_seconds": 43.101383501663804,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "682192eaaa6a2520436485907eaf87cdb2938ecb30c696a48cbfc83213f04496",
+      "row_count": 35,
+      "query_id": "e9e84032-7044-4195-a270-5ce2dd9c7ffa",
+      "response_seconds": 0.09107154235243797,
+      "response_from_schedule_seconds": 0.10138350166380405
+    },
+    {
+      "sequence": 87,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 43.5,
+      "scheduler_delay_seconds": 0.008420959115028381,
+      "actual_start_seconds": 43.50861908495426,
+      "completed_seconds": 43.6421962082386,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "42e1284c-c93d-4c8b-8480-7c11f1621b2d",
+      "response_seconds": 0.1335771232843399,
+      "response_from_schedule_seconds": 0.14219620823860168
+    },
+    {
+      "sequence": 88,
+      "case": "portfolio_21_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 44.0,
+      "scheduler_delay_seconds": 0.00355495885014534,
+      "actual_start_seconds": 44.003770207986236,
+      "completed_seconds": 44.1187222097069,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "c0939d2d1eeaab8228499cdbc2f7de3e21a1e560828f34f5aff0de4de74adb0b",
+      "row_count": 20,
+      "query_id": "3fdfd647-fe48-409e-93fd-b923c1782c5c",
+      "response_seconds": 0.11495200172066689,
+      "response_from_schedule_seconds": 0.1187222097069025
+    },
+    {
+      "sequence": 89,
+      "case": "customer_31161_90d",
+      "family": "customer",
+      "scheduled_seconds": 44.5,
+      "scheduler_delay_seconds": 0.003366876393556595,
+      "actual_start_seconds": 44.50351645797491,
+      "completed_seconds": 44.600406708195806,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "a34cebdf0c0b2bdc954cb428ab7117f8cedb19785037295114526813a1b6ff30",
+      "row_count": 2,
+      "query_id": "140ea476-0db2-4379-871a-c949894eb271",
+      "response_seconds": 0.09689025022089481,
+      "response_from_schedule_seconds": 0.10040670819580555
+    },
+    {
+      "sequence": 90,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 45.0,
+      "scheduler_delay_seconds": 0.006346417590975761,
+      "actual_start_seconds": 45.00657108426094,
+      "completed_seconds": 45.13747141696513,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "c554f5a6-ac36-4cc3-9058-c9e453da34be",
+      "response_seconds": 0.13090033270418644,
+      "response_from_schedule_seconds": 0.137471416965127
+    },
+    {
+      "sequence": 91,
+      "case": "portfolio_61_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 45.5,
+      "scheduler_delay_seconds": 0.0025680847465991974,
+      "actual_start_seconds": 45.50280137732625,
+      "completed_seconds": 45.61824833229184,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b8a50df3124dd3116807ec2b5905122566b9d98e2311242b5efb4f3ab9998011",
+      "row_count": 20,
+      "query_id": "2bffd0e5-6629-4009-83be-a22b592e996d",
+      "response_seconds": 0.11544695496559143,
+      "response_from_schedule_seconds": 0.11824833229184151
+    },
+    {
+      "sequence": 92,
+      "case": "customer_46997_90d",
+      "family": "customer",
+      "scheduled_seconds": 46.0,
+      "scheduler_delay_seconds": 0.010069543495774269,
+      "actual_start_seconds": 46.010280042886734,
+      "completed_seconds": 46.10747837647796,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "row_count": 0,
+      "query_id": "5b3c8ee9-369a-4b7c-b48d-2d90ea21466a",
+      "response_seconds": 0.09719833359122276,
+      "response_from_schedule_seconds": 0.10747837647795677
+    },
+    {
+      "sequence": 93,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 46.5,
+      "scheduler_delay_seconds": 0.006350291892886162,
+      "actual_start_seconds": 46.5065636690706,
+      "completed_seconds": 46.63147212564945,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "2732d4e9-efb1-4fe0-8f71-a9c2052fd356",
+      "response_seconds": 0.12490845657885075,
+      "response_from_schedule_seconds": 0.1314721256494522
+    },
+    {
+      "sequence": 94,
+      "case": "portfolio_100_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 47.0,
+      "scheduler_delay_seconds": 0.010072832927107811,
+      "actual_start_seconds": 47.010295916348696,
+      "completed_seconds": 47.12317737750709,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "59eb75045fad2b4938b28826be0f1ce4230487eb2800f45a613443aaa0f9d432",
+      "row_count": 20,
+      "query_id": "283523fb-74b2-47de-b129-5810c741116d",
+      "response_seconds": 0.11288146115839481,
+      "response_from_schedule_seconds": 0.12317737750709057
+    },
+    {
+      "sequence": 95,
+      "case": "customer_100000_90d",
+      "family": "customer",
+      "scheduled_seconds": 47.5,
+      "scheduler_delay_seconds": 0.008393459022045135,
+      "actual_start_seconds": 47.50859858468175,
+      "completed_seconds": 47.608937876299024,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "bf45bbe27e5c5e66f7a23fe4273f55826a4a1b9054e6f3e88f13e8eccca82b63",
+      "row_count": 3,
+      "query_id": "c96084c4-f9ee-450e-9d18-d654d62eec64",
+      "response_seconds": 0.10033929161727428,
+      "response_from_schedule_seconds": 0.10893787629902363
+    },
+    {
+      "sequence": 96,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 48.0,
+      "scheduler_delay_seconds": 0.010076332837343216,
+      "actual_start_seconds": 48.01028712466359,
+      "completed_seconds": 48.13742158561945,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "2db112b3-e2f6-48f6-8238-942120752211",
+      "response_seconds": 0.12713446095585823,
+      "response_from_schedule_seconds": 0.13742158561944962
+    },
+    {
+      "sequence": 97,
+      "case": "portfolio_1_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 48.5,
+      "scheduler_delay_seconds": 0.0063329171389341354,
+      "actual_start_seconds": 48.50654537603259,
+      "completed_seconds": 48.624074125662446,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b144d0eeeab6431e91e39fae51475db93bb48d754e10dc6b7554b355dc155d0f",
+      "row_count": 20,
+      "query_id": "d7e71d22-921e-4fb6-ad04-35b50b756d5b",
+      "response_seconds": 0.11752874962985516,
+      "response_from_schedule_seconds": 0.12407412566244602
+    },
+    {
+      "sequence": 98,
+      "case": "customer_1_90d",
+      "family": "customer",
+      "scheduled_seconds": 49.0,
+      "scheduler_delay_seconds": 0.010072624310851097,
+      "actual_start_seconds": 49.01028745807707,
+      "completed_seconds": 49.10398800112307,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "682192eaaa6a2520436485907eaf87cdb2938ecb30c696a48cbfc83213f04496",
+      "row_count": 35,
+      "query_id": "649ff9fe-82eb-48fd-9a92-0e39dcab9af8",
+      "response_seconds": 0.09370054304599762,
+      "response_from_schedule_seconds": 0.10398800112307072
+    },
+    {
+      "sequence": 99,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 49.5,
+      "scheduler_delay_seconds": 0.0030607935041189194,
+      "actual_start_seconds": 49.50331845879555,
+      "completed_seconds": 49.63731441646814,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "d9b4219e-78db-41f7-bdc3-9ba204b2ea3e",
+      "response_seconds": 0.13399595767259598,
+      "response_from_schedule_seconds": 0.13731441646814346
+    },
+    {
+      "sequence": 100,
+      "case": "portfolio_21_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 50.0,
+      "scheduler_delay_seconds": 0.01007341593503952,
+      "actual_start_seconds": 50.01029508560896,
+      "completed_seconds": 50.12218150123954,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "c0939d2d1eeaab8228499cdbc2f7de3e21a1e560828f34f5aff0de4de74adb0b",
+      "row_count": 20,
+      "query_id": "88c186f1-ed18-4d65-80e3-13ace1cd3c68",
+      "response_seconds": 0.111886415630579,
+      "response_from_schedule_seconds": 0.12218150123953819
+    },
+    {
+      "sequence": 101,
+      "case": "customer_31161_90d",
+      "family": "customer",
+      "scheduled_seconds": 50.5,
+      "scheduler_delay_seconds": 0.008613169193267822,
+      "actual_start_seconds": 50.50872825086117,
+      "completed_seconds": 50.61047916859388,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "a34cebdf0c0b2bdc954cb428ab7117f8cedb19785037295114526813a1b6ff30",
+      "row_count": 2,
+      "query_id": "8b13a6d3-5748-427f-b556-db2aee635d8b",
+      "response_seconds": 0.1017509177327156,
+      "response_from_schedule_seconds": 0.11047916859388351
+    },
+    {
+      "sequence": 102,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 51.0,
+      "scheduler_delay_seconds": 0.010068584233522415,
+      "actual_start_seconds": 51.01028875075281,
+      "completed_seconds": 51.12764825113118,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "22cb6e6f-c1e9-47f9-b394-0ff7b8d3a3e2",
+      "response_seconds": 0.11735950037837029,
+      "response_from_schedule_seconds": 0.12764825113117695
+    },
+    {
+      "sequence": 103,
+      "case": "portfolio_61_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 51.5,
+      "scheduler_delay_seconds": 0.010079585015773773,
+      "actual_start_seconds": 51.51033925078809,
+      "completed_seconds": 51.621074417605996,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b8a50df3124dd3116807ec2b5905122566b9d98e2311242b5efb4f3ab9998011",
+      "row_count": 20,
+      "query_id": "6c57215d-2b29-409c-b657-c0b3f1fbd0a9",
+      "response_seconds": 0.11073516681790352,
+      "response_from_schedule_seconds": 0.12107441760599613
+    },
+    {
+      "sequence": 104,
+      "case": "customer_46997_90d",
+      "family": "customer",
+      "scheduled_seconds": 52.0,
+      "scheduler_delay_seconds": 0.0029121246188879013,
+      "actual_start_seconds": 52.00314220972359,
+      "completed_seconds": 52.112507209181786,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "row_count": 0,
+      "query_id": "50b189c2-8142-4fa5-90d4-53bf8d2f2085",
+      "response_seconds": 0.10936499945819378,
+      "response_from_schedule_seconds": 0.11250720918178558
+    },
+    {
+      "sequence": 105,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 52.5,
+      "scheduler_delay_seconds": 0.0025728773325681686,
+      "actual_start_seconds": 52.50272495858371,
+      "completed_seconds": 52.62675991654396,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "cd6c47a8-f343-4013-afbd-7b9199b791a8",
+      "response_seconds": 0.124034957960248,
+      "response_from_schedule_seconds": 0.12675991654396057
+    },
+    {
+      "sequence": 106,
+      "case": "portfolio_100_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 53.0,
+      "scheduler_delay_seconds": 0.003103042021393776,
+      "actual_start_seconds": 53.00333004258573,
+      "completed_seconds": 53.117122584953904,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "59eb75045fad2b4938b28826be0f1ce4230487eb2800f45a613443aaa0f9d432",
+      "row_count": 20,
+      "query_id": "e2f1700b-4f06-4a59-a21b-f21e14ecf73f",
+      "response_seconds": 0.1137925423681736,
+      "response_from_schedule_seconds": 0.11712258495390415
+    },
+    {
+      "sequence": 107,
+      "case": "customer_100000_90d",
+      "family": "customer",
+      "scheduled_seconds": 53.5,
+      "scheduler_delay_seconds": 0.0037370435893535614,
+      "actual_start_seconds": 53.50392245873809,
+      "completed_seconds": 53.59868675097823,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "bf45bbe27e5c5e66f7a23fe4273f55826a4a1b9054e6f3e88f13e8eccca82b63",
+      "row_count": 3,
+      "query_id": "6b186c31-ab62-4344-bac6-f4815c8cf91c",
+      "response_seconds": 0.09476429224014282,
+      "response_from_schedule_seconds": 0.09868675097823143
+    },
+    {
+      "sequence": 108,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 54.0,
+      "scheduler_delay_seconds": 0.010075459256768227,
+      "actual_start_seconds": 54.010296585038304,
+      "completed_seconds": 54.13624345883727,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "5e51be3d-c80a-4199-af15-849b94707df9",
+      "response_seconds": 0.1259468737989664,
+      "response_from_schedule_seconds": 0.13624345883727074
+    },
+    {
+      "sequence": 109,
+      "case": "portfolio_1_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 54.5,
+      "scheduler_delay_seconds": 0.00635504350066185,
+      "actual_start_seconds": 54.50655416958034,
+      "completed_seconds": 54.618040416389704,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b144d0eeeab6431e91e39fae51475db93bb48d754e10dc6b7554b355dc155d0f",
+      "row_count": 20,
+      "query_id": "fcfaca75-a19b-4b22-bef5-50abbc0b513e",
+      "response_seconds": 0.11148624680936337,
+      "response_from_schedule_seconds": 0.11804041638970375
+    },
+    {
+      "sequence": 110,
+      "case": "customer_1_90d",
+      "family": "customer",
+      "scheduled_seconds": 55.0,
+      "scheduler_delay_seconds": 0.006348751485347748,
+      "actual_start_seconds": 55.006573125720024,
+      "completed_seconds": 55.10798783227801,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "682192eaaa6a2520436485907eaf87cdb2938ecb30c696a48cbfc83213f04496",
+      "row_count": 35,
+      "query_id": "0186631c-55e8-4931-bdbc-a17e4fcdedfd",
+      "response_seconds": 0.10141470655798912,
+      "response_from_schedule_seconds": 0.10798783227801323
+    },
+    {
+      "sequence": 111,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 55.5,
+      "scheduler_delay_seconds": 0.01007341593503952,
+      "actual_start_seconds": 55.51028741709888,
+      "completed_seconds": 55.63814858533442,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "bdd46903-31e7-4d7e-9032-3d04c6b59cec",
+      "response_seconds": 0.1278611682355404,
+      "response_from_schedule_seconds": 0.1381485853344202
+    },
+    {
+      "sequence": 112,
+      "case": "portfolio_21_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 56.0,
+      "scheduler_delay_seconds": 0.010072585195302963,
+      "actual_start_seconds": 56.01029041595757,
+      "completed_seconds": 56.12632695958018,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "c0939d2d1eeaab8228499cdbc2f7de3e21a1e560828f34f5aff0de4de74adb0b",
+      "row_count": 20,
+      "query_id": "e77f224a-0bfc-479b-a13d-92a8d5c687e2",
+      "response_seconds": 0.11603654362261295,
+      "response_from_schedule_seconds": 0.12632695958018303
+    },
+    {
+      "sequence": 113,
+      "case": "customer_31161_90d",
+      "family": "customer",
+      "scheduled_seconds": 56.5,
+      "scheduler_delay_seconds": 0.008230917155742645,
+      "actual_start_seconds": 56.508494168519974,
+      "completed_seconds": 56.605677377432585,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "a34cebdf0c0b2bdc954cb428ab7117f8cedb19785037295114526813a1b6ff30",
+      "row_count": 2,
+      "query_id": "ceb53862-d0be-499a-808d-168a8db71531",
+      "response_seconds": 0.09718320891261101,
+      "response_from_schedule_seconds": 0.10567737743258476
+    },
+    {
+      "sequence": 114,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 57.0,
+      "scheduler_delay_seconds": 0.006347501650452614,
+      "actual_start_seconds": 57.00656600110233,
+      "completed_seconds": 57.12649783305824,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "198106e8-5021-4943-94d4-d17591508419",
+      "response_seconds": 0.11993183195590973,
+      "response_from_schedule_seconds": 0.12649783305823803
+    },
+    {
+      "sequence": 115,
+      "case": "portfolio_61_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 57.5,
+      "scheduler_delay_seconds": 0.01004958525300026,
+      "actual_start_seconds": 57.51018979214132,
+      "completed_seconds": 57.62388266809285,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "b8a50df3124dd3116807ec2b5905122566b9d98e2311242b5efb4f3ab9998011",
+      "row_count": 20,
+      "query_id": "2b768fa1-c8c2-48e9-b673-e2b88e396b2d",
+      "response_seconds": 0.11369287595152855,
+      "response_from_schedule_seconds": 0.12388266809284687
+    },
+    {
+      "sequence": 116,
+      "case": "customer_46997_90d",
+      "family": "customer",
+      "scheduled_seconds": 58.0,
+      "scheduler_delay_seconds": 0.010068332776427269,
+      "actual_start_seconds": 58.01028012484312,
+      "completed_seconds": 58.10568700172007,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "row_count": 0,
+      "query_id": "aa2ebe5b-9ceb-4e32-8f3f-e12108b9244f",
+      "response_seconds": 0.09540687687695026,
+      "response_from_schedule_seconds": 0.10568700172007084
+    },
+    {
+      "sequence": 117,
+      "case": "territory_totals_90d",
+      "family": "territory_totals",
+      "scheduled_seconds": 58.5,
+      "scheduler_delay_seconds": 0.00833437591791153,
+      "actual_start_seconds": 58.50854687765241,
+      "completed_seconds": 58.63619862496853,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "1535fbe7e05b61f964b0ac60e76d91bac4265f8a4ce4891a2ac8d5db42502921",
+      "row_count": 100,
+      "query_id": "3bd7acf1-036a-458c-b1ac-27dbeafad7a2",
+      "response_seconds": 0.12765174731612206,
+      "response_from_schedule_seconds": 0.13619862496852875
+    },
+    {
+      "sequence": 118,
+      "case": "portfolio_100_30d",
+      "family": "portfolio",
+      "scheduled_seconds": 59.0,
+      "scheduler_delay_seconds": 0.010074708610773087,
+      "actual_start_seconds": 59.010293958708644,
+      "completed_seconds": 59.129815958440304,
+      "status": "ok",
+      "classification": "new",
+      "result_sha256": "59eb75045fad2b4938b28826be0f1ce4230487eb2800f45a613443aaa0f9d432",
+      "row_count": 20,
+      "query_id": "ed2378de-8203-4cfb-8d53-2f8fc554a1ee",
+      "response_seconds": 0.11952199973165989,
+      "response_from_schedule_seconds": 0.1298159584403038
+    },
+    {
+      "sequence": 119,
+      "case": "customer_100000_90d",
+      "family": "customer",
+      "scheduled_seconds": 59.5,
+      "scheduler_delay_seconds": 0.010067041963338852,
+      "actual_start_seconds": 59.510474376380444,
+      "completed_seconds": 59.603580793365836,
+      "status": "ok",
+      "classification": "invariant",
+      "result_sha256": "bf45bbe27e5c5e66f7a23fe4273f55826a4a1b9054e6f3e88f13e8eccca82b63",
+      "row_count": 3,
+      "query_id": "30d6fe8c-cc9b-4bd1-9cbc-1049e2e9c6c6",
+      "response_seconds": 0.09310641698539257,
+      "response_from_schedule_seconds": 0.10358079336583614
+    }
+  ],
+  "update": {
+    "submitted_seconds": 20.00683816894889,
+    "status": "acknowledged",
+    "completed_seconds": 20.651335624977946
+  },
+  "status": "completed",
+  "configuration": {
+    "version": [
+      [
+        "26.4.1.2359"
+      ]
+    ],
+    "ddl": {
+      "sales": [
+        [
+          "CREATE TABLE benchmark_territory.territory_1m_v1_sales\n(\n    `sale_id` UInt64,\n    `customer_id` UInt64,\n    `sale_day` UInt16,\n    `revenue_cents` Int64\n)\nENGINE = SharedMergeTree('/clickhouse/tables/{uuid}/{shard}', '{replica}')\nORDER BY (customer_id, sale_day, sale_id)\nSETTINGS index_granularity = 8192"
+        ]
+      ],
+      "customers": [
+        [
+          "CREATE TABLE benchmark_territory.territory_1m_v1_customers\n(\n    `customer_id` UInt64,\n    `territory_id` UInt16,\n    `version` UInt64\n)\nENGINE = SharedReplacingMergeTree('/clickhouse/tables/{uuid}/{shard}', '{replica}', version)\nORDER BY customer_id\nSETTINGS index_granularity = 8192"
+        ]
+      ]
+    },
+    "settings": [
+      [
+        "async_insert",
+        "0"
+      ],
+      [
+        "join_algorithm",
+        "direct,parallel_hash,hash"
+      ],
+      [
+        "max_execution_time",
+        "30"
+      ],
+      [
+        "max_memory_usage",
+        "0"
+      ],
+      [
+        "max_threads",
+        "4"
+      ],
+      [
+        "select_sequential_consistency",
+        "0"
+      ],
+      [
+        "use_query_cache",
+        "0"
+      ]
+    ]
+  },
+  "timed_wall_seconds": 59.603833416476846,
+  "client_process_cpu_seconds": 0.5100410000000001,
+  "summary": {
+    "offered": 120,
+    "completed": 120,
+    "dropped": 0,
+    "errors": 0,
+    "by_family_phase": {
+      "territory_totals:baseline": {
+        "offered": 14,
+        "completed": 14,
+        "p50_seconds": 0.12012220732867718,
+        "p95_seconds": 0.13232829049229622,
+        "within_2s_including_drops_errors": 14,
+        "classifications": {
+          "old": 14,
+          "new": 0,
+          "invariant": 0,
+          "other": 0
+        }
+      },
+      "territory_totals:after_submission": {
+        "offered": 26,
+        "completed": 26,
+        "p50_seconds": 0.12466566823422909,
+        "p95_seconds": 0.1335771232843399,
+        "within_2s_including_drops_errors": 26,
+        "classifications": {
+          "old": 0,
+          "new": 26,
+          "invariant": 0,
+          "other": 0
+        }
+      },
+      "portfolio:baseline": {
+        "offered": 13,
+        "completed": 13,
+        "p50_seconds": 0.10896091721951962,
+        "p95_seconds": 0.116435082629323,
+        "within_2s_including_drops_errors": 13,
+        "classifications": {
+          "old": 13,
+          "new": 0,
+          "invariant": 0,
+          "other": 0
+        }
+      },
+      "portfolio:after_submission": {
+        "offered": 27,
+        "completed": 27,
+        "p50_seconds": 0.11288146115839481,
+        "p95_seconds": 0.11985946074128151,
+        "within_2s_including_drops_errors": 27,
+        "classifications": {
+          "old": 1,
+          "new": 26,
+          "invariant": 0,
+          "other": 0
+        }
+      },
+      "customer:baseline": {
+        "offered": 13,
+        "completed": 13,
+        "p50_seconds": 0.09414312615990639,
+        "p95_seconds": 0.10174262709915638,
+        "within_2s_including_drops_errors": 13,
+        "classifications": {
+          "old": 3,
+          "new": 0,
+          "invariant": 10,
+          "other": 0
+        }
+      },
+      "customer:after_submission": {
+        "offered": 27,
+        "completed": 27,
+        "p50_seconds": 0.09464158490300179,
+        "p95_seconds": 0.1017509177327156,
+        "within_2s_including_drops_errors": 27,
+        "classifications": {
+          "old": 1,
+          "new": 6,
+          "invariant": 20,
+          "other": 0
+        }
+      }
+    },
+    "max_schedule_delay_seconds": 0.010118542239069939,
+    "two_consecutive_current_total_reports_observed_within_seconds": 2.6289633326232433,
+    "primary_report_sampling_interval_seconds": 1.5,
+    "primary_later_regressions": 0
+  },
+  "mapping_restored": true,
+  "cleanup_snapshot": null,
+  "control_operations": [
+    {
+      "sql": "SELECT COUNT(*), SUM(revenue_cents) FROM benchmark_territory.territory_1m_v1_sales",
+      "query_id": "613d786f-92aa-4a40-9b34-9a1a1412f04d",
+      "elapsed_seconds": 0.2145397923886776
+    },
+    {
+      "sql": "SELECT MAX(version) FROM benchmark_territory.territory_1m_v1_customers",
+      "query_id": "664525cb-9eef-4acb-88db-843e0286bbda",
+      "elapsed_seconds": 0.09035225212574005
+    },
+    {
+      "operation": "native_insert",
+      "table": "benchmark_territory.territory_1m_v1_customers",
+      "rows": 10000,
+      "query_id": "4b99056c-995f-4785-8d77-882b1d6fe619",
+      "elapsed_seconds": 0.49571000039577484
+    },
+    {
+      "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+      "query_id": "4949ba8b-0bfd-4328-911a-0b9c2638937b",
+      "elapsed_seconds": 0.1713800821453333
+    },
+    {
+      "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+      "query_id": "e1377d75-4edb-4fbc-a809-f7636a1391c1",
+      "elapsed_seconds": 0.1991492509841919
+    },
+    {
+      "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+      "query_id": "7e83f97f-dd06-4fe0-8798-9edc1c86ad62",
+      "elapsed_seconds": 0.13880175165832043
+    },
+    {
+      "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+      "query_id": "666c39c0-820b-43b7-948a-853aac85d2b4",
+      "elapsed_seconds": 0.18632695823907852
+    },
+    {
+      "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+      "query_id": "c5d3d19c-88df-45e4-b774-060c1d41dd76",
+      "elapsed_seconds": 0.14976483210921288
+    },
+    {
+      "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+      "query_id": "17836f2e-8287-4df5-a224-9a18dd9acbfb",
+      "elapsed_seconds": 0.0958670824766159
+    },
+    {
+      "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+      "query_id": "4c0a4c02-4c3d-4722-ba9d-3a5b081da683",
+      "elapsed_seconds": 0.10417353920638561
+    },
+    {
+      "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+      "query_id": "7766e700-da47-479d-9340-c355c2fba858",
+      "elapsed_seconds": 0.13598654232919216
+    },
+    {
+      "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+      "query_id": "a7452ef1-8ddd-4ea1-a99c-84a14ea24177",
+      "elapsed_seconds": 0.09368529170751572
+    },
+    {
+      "sql": "SELECT version()",
+      "query_id": "20d385c7-9265-4ed3-af43-985e94f087c2",
+      "elapsed_seconds": 0.10297454334795475
+    },
+    {
+      "sql": "SHOW CREATE TABLE benchmark_territory.territory_1m_v1_sales",
+      "query_id": "71016201-39f6-49ae-819f-dcbeb06ccda7",
+      "elapsed_seconds": 0.09020758420228958
+    },
+    {
+      "sql": "SHOW CREATE TABLE benchmark_territory.territory_1m_v1_customers",
+      "query_id": "86a008ac-99a3-4d8a-a986-81f410886d21",
+      "elapsed_seconds": 0.0897173322737217
+    },
+    {
+      "sql": "SELECT name, value FROM system.settings WHERE name IN ('max_threads', 'max_memory_usage', 'max_execution_time', 'use_query_cache', 'join_algorithm', 'async_insert', 'select_sequential_consistency') ORDER BY name",
+      "query_id": "ac0633f1-83c4-4617-9bd0-3eb671769a2a",
+      "elapsed_seconds": 0.14914637617766857
+    },
+    {
+      "operation": "native_insert",
+      "table": "benchmark_territory.territory_1m_v1_customers",
+      "rows": 10000,
+      "query_id": "e8305f26-eae3-485d-87b9-4b2dba76af15",
+      "elapsed_seconds": 0.6411729585379362
+    },
+    {
+      "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+      "query_id": "7fc10fbd-947f-45f7-b183-d2b3172e07e5",
+      "elapsed_seconds": 0.12245587259531021
+    },
+    {
+      "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+      "query_id": "519060b0-6305-4860-80f2-56a73d6813be",
+      "elapsed_seconds": 0.11190908402204514
+    },
+    {
+      "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+      "query_id": "60bf6504-f1d0-4871-9bff-c95b7173c22f",
+      "elapsed_seconds": 0.11088333278894424
+    },
+    {
+      "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+      "query_id": "c3f711cb-1157-4563-b0b3-436b96809402",
+      "elapsed_seconds": 0.11352854408323765
+    },
+    {
+      "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+      "query_id": "1ff89e96-1912-4a5b-8bf5-3ca1b031e8e7",
+      "elapsed_seconds": 0.10784924775362015
+    },
+    {
+      "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+      "query_id": "9f4a5068-6288-4c9e-b9a6-397e7eb15698",
+      "elapsed_seconds": 0.09744270704686642
+    },
+    {
+      "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+      "query_id": "4b808252-9eaa-47e1-ab4c-056b0691807b",
+      "elapsed_seconds": 0.09523574821650982
+    },
+    {
+      "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+      "query_id": "9fae09f7-17ee-46b9-9e06-ab664b8810ab",
+      "elapsed_seconds": 0.09461954422295094
+    },
+    {
+      "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+      "query_id": "eed87e13-1871-40c2-922a-1063607a4527",
+      "elapsed_seconds": 0.08826749958097935
+    },
+    {
+      "operation": "native_insert",
+      "table": "benchmark_territory.territory_1m_v1_customers",
+      "rows": 10000,
+      "query_id": "4bd71ca5-6db6-4c6a-beff-031f489d5d6e",
+      "elapsed_seconds": 0.2558817081153393
+    },
+    {
+      "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+      "query_id": "636cdd2c-715f-4a41-a939-ba6ad428162c",
+      "elapsed_seconds": 0.12472829222679138
+    }
+  ],
+  "worker_operations": [
+    [
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "f42c2a0f-b7dd-4b14-a994-802c4eae8755",
+        "elapsed_seconds": 0.12395983189344406
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "ebcdce5f-3cc4-473e-bd44-7610f53a53e8",
+        "elapsed_seconds": 0.1245266254991293
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "691704ea-7aca-4ea6-9598-bef4cdb0fc68",
+        "elapsed_seconds": 0.10994891822338104
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "0b2d4607-35b7-43a6-bc44-02fb4e281c15",
+        "elapsed_seconds": 0.1017117090523243
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "207a6e51-046a-44ab-b47a-67f8e4e52817",
+        "elapsed_seconds": 0.11684562638401985
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "aee37828-f4fc-4f6e-a9cf-2fded73948e2",
+        "elapsed_seconds": 0.1056689154356718
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "c7e20358-fc78-48ef-8c76-ec40eb1a66a6",
+        "elapsed_seconds": 0.08899320662021637
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "4265cfcb-3c5a-446a-8031-e38d0c43af08",
+        "elapsed_seconds": 0.1246094610542059
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "6adb8a19-4684-4019-8f11-9b65f9dc10a5",
+        "elapsed_seconds": 0.10789754055440426
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "7a7b8a0e-3b88-474c-a026-fd158961aaee",
+        "elapsed_seconds": 0.0895460844039917
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "c2e23db2-8118-453d-ab93-1356e273b989",
+        "elapsed_seconds": 0.13209904171526432
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "f769329d-9477-4577-a2b5-54b4003659cf",
+        "elapsed_seconds": 0.10406029224395752
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "b7d0939b-bb1a-45b0-bc4a-506592f89e4d",
+        "elapsed_seconds": 0.08839187398552895
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "603e86e7-0e0c-411c-9b1b-f9280fca9bd9",
+        "elapsed_seconds": 0.11492178961634636
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "d7f07db1-8165-47d9-a073-9ec09d635b71",
+        "elapsed_seconds": 0.13574779219925404
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "240e1a8e-5e78-4f31-aa7c-779e45646a03",
+        "elapsed_seconds": 0.09887637570500374
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "27310cce-a11f-4d1b-bc06-3be35ae0cfa5",
+        "elapsed_seconds": 0.11961920745670795
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "880921c5-41a6-490b-9bad-af9a3b77d6e6",
+        "elapsed_seconds": 0.11173658445477486
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "344afdee-a6ad-43f1-b2e6-55a475b1c8b7",
+        "elapsed_seconds": 0.09000124968588352
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "5df13aec-b0f9-4bff-94dc-7cb7df1bfeba",
+        "elapsed_seconds": 0.12332937307655811
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "192dcdb9-2fb7-4575-9ccb-a86bb54d5b51",
+        "elapsed_seconds": 0.11815975233912468
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "e91dd944-a7ea-44a8-86a6-34f7924aca86",
+        "elapsed_seconds": 0.09946558251976967
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "6eeab1b5-c5a6-490d-968b-74fdab3da509",
+        "elapsed_seconds": 0.12239479087293148
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "3fdfd647-fe48-409e-93fd-b923c1782c5c",
+        "elapsed_seconds": 0.11481979303061962
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "5b3c8ee9-369a-4b7c-b48d-2d90ea21466a",
+        "elapsed_seconds": 0.09716549888253212
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "2db112b3-e2f6-48f6-8238-942120752211",
+        "elapsed_seconds": 0.12685641460120678
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "88c186f1-ed18-4d65-80e3-13ace1cd3c68",
+        "elapsed_seconds": 0.11178766563534737
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "50b189c2-8142-4fa5-90d4-53bf8d2f2085",
+        "elapsed_seconds": 0.10933537408709526
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "5e51be3d-c80a-4199-af15-849b94707df9",
+        "elapsed_seconds": 0.12568212300539017
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 21 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "e77f224a-0bfc-479b-a13d-92a8d5c687e2",
+        "elapsed_seconds": 0.11587554030120373
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 46997 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "aa2ebe5b-9ceb-4e32-8f3f-e12108b9244f",
+        "elapsed_seconds": 0.09537441655993462
+      }
+    ],
+    [
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "dc045681-b9c2-4835-9fb0-2a35a810dc43",
+        "elapsed_seconds": 0.12474933452904224
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "6679122c-0314-4760-b1f0-156c28b49bd4",
+        "elapsed_seconds": 0.11183125153183937
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "4b4b4ec1-0138-42fb-a749-a804b97f2bd5",
+        "elapsed_seconds": 0.09061187319457531
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "5cba74b7-d973-48f7-977c-31d5a9da9273",
+        "elapsed_seconds": 0.11789779365062714
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "6b2a7c27-7171-4ffd-a397-899dedf261c1",
+        "elapsed_seconds": 0.10425141640007496
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "50fb00f9-397e-4cdf-b9a2-4f95e74593d6",
+        "elapsed_seconds": 0.09830495715141296
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "8c0d593b-f732-4290-8802-2a9800558640",
+        "elapsed_seconds": 0.12295350059866905
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "a36cd56d-4bb7-4dd7-8c16-a8c04bdb2988",
+        "elapsed_seconds": 0.11386325024068356
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "d3e62be0-0b94-4d0c-8496-9f47020c1961",
+        "elapsed_seconds": 0.09592916630208492
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "a5f3ae36-02ac-4042-ad03-49de91ca943d",
+        "elapsed_seconds": 0.12217404134571552
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "99b9d78c-2db1-4d91-9268-2ef4ca31008e",
+        "elapsed_seconds": 0.11626708321273327
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "0e100378-6445-4f5f-8041-ed86f8b2b34f",
+        "elapsed_seconds": 0.10042020678520203
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "79a9ff60-3ddc-4559-99ee-187cc8b2c42a",
+        "elapsed_seconds": 0.1262308768928051
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "2ae029a9-af9d-40b2-aa11-f27ac1283e7a",
+        "elapsed_seconds": 0.10749112255871296
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "09f8c2c2-7302-4371-99a0-7861180d0aca",
+        "elapsed_seconds": 0.09316887333989143
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "cbbb15ee-f389-42e1-bd7c-13e6790155ff",
+        "elapsed_seconds": 0.11939137428998947
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "3c4335ad-4847-42d9-814f-35335116b40e",
+        "elapsed_seconds": 0.11353670805692673
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "c3a660d6-a0b2-4799-97e8-d50d4908d168",
+        "elapsed_seconds": 0.09396550059318542
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "58d9058c-6386-42ef-bf17-62660f100b08",
+        "elapsed_seconds": 0.11455491743981838
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "c0ee1014-21e9-49a8-b0c5-020f4736bed0",
+        "elapsed_seconds": 0.10927183367311954
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "43b20e3e-95df-490d-8981-8be40060db6c",
+        "elapsed_seconds": 0.0935248751193285
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "da37d123-9b56-4900-859a-356e958ef56f",
+        "elapsed_seconds": 0.12988770753145218
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "2671df1a-f190-444a-b8e0-1da5d494b1d0",
+        "elapsed_seconds": 0.1162798311561346
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "140ea476-0db2-4379-871a-c949894eb271",
+        "elapsed_seconds": 0.09673933498561382
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "2732d4e9-efb1-4fe0-8f71-a9c2052fd356",
+        "elapsed_seconds": 0.1246169600635767
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "d7e71d22-921e-4fb6-ad04-35b50b756d5b",
+        "elapsed_seconds": 0.11732083559036255
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "8b13a6d3-5748-427f-b556-db2aee635d8b",
+        "elapsed_seconds": 0.10160741582512856
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "cd6c47a8-f343-4013-afbd-7b9199b791a8",
+        "elapsed_seconds": 0.1237480416893959
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 1 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "fcfaca75-a19b-4b22-bef5-50abbc0b513e",
+        "elapsed_seconds": 0.11130695790052414
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 31161 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "ceb53862-d0be-499a-808d-168a8db71531",
+        "elapsed_seconds": 0.09703104384243488
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "3bd7acf1-036a-458c-b1ac-27dbeafad7a2",
+        "elapsed_seconds": 0.1273887511342764
+      }
+    ],
+    [
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "39fcc60c-90a5-4c31-b191-21820a23ec52",
+        "elapsed_seconds": 0.1190994568169117
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "18651879-bdee-491c-bef6-67b67519efb1",
+        "elapsed_seconds": 0.08880175091326237
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "e202167f-7322-4987-8410-5aaeb23d71d3",
+        "elapsed_seconds": 0.11901266686618328
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "59b7fc9e-a05f-49ad-93d4-2f2c96c086cb",
+        "elapsed_seconds": 0.10881233215332031
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "9e6f1e2d-84ca-410c-a608-ddae40adb641",
+        "elapsed_seconds": 0.09823687560856342
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "e9a6a874-7d24-4f34-8229-f4cd1e753b79",
+        "elapsed_seconds": 0.11990646086633205
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "fd105236-4249-444a-b867-3fbe2b104fa2",
+        "elapsed_seconds": 0.11052516475319862
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "b5a939eb-c22b-4f93-b5b7-d1f5c521ea39",
+        "elapsed_seconds": 0.09534158371388912
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "5e300c86-99d3-4dc8-ac56-a7be57db848c",
+        "elapsed_seconds": 0.12633662670850754
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "d6e0e60b-c000-43a9-a5b9-07588b8f0aa9",
+        "elapsed_seconds": 0.1121311653405428
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "c512c1c1-6ce0-431c-bb71-01c45ba53e07",
+        "elapsed_seconds": 0.09095479175448418
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "bc0eb806-8bb7-42c3-981f-4e28d87ccb6f",
+        "elapsed_seconds": 0.12885120883584023
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "9ae4dd73-d768-4e4e-b68b-8ddbed9da30e",
+        "elapsed_seconds": 0.10754033178091049
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "532ecee2-a8eb-4fb2-afe5-70ce20439532",
+        "elapsed_seconds": 0.09237195551395416
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "62b88b90-63c5-4316-955f-1d21785d4673",
+        "elapsed_seconds": 0.12333504483103752
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "b93ddd45-c507-4a79-b37d-f170e09022eb",
+        "elapsed_seconds": 0.11143129132688046
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "1c89929b-0c67-4aed-a595-d4f360d06fc2",
+        "elapsed_seconds": 0.09303720854222775
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "30b4374f-95ac-4b77-8034-ddbc5054da57",
+        "elapsed_seconds": 0.1252906657755375
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "92ecf087-896a-4803-a4cf-450ee396d48e",
+        "elapsed_seconds": 0.11598270758986473
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "f9b5ba9b-3f1f-4007-bdf5-04510e8a0a82",
+        "elapsed_seconds": 0.09439925104379654
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "f553a31b-8f1d-4bcd-baad-ecd6c2181a7a",
+        "elapsed_seconds": 0.12643508426845074
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "afb70f8f-8750-481d-a9a5-2838c416629f",
+        "elapsed_seconds": 0.11966129019856453
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "e9e84032-7044-4195-a270-5ce2dd9c7ffa",
+        "elapsed_seconds": 0.09086679294705391
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "c554f5a6-ac36-4cc3-9058-c9e453da34be",
+        "elapsed_seconds": 0.1306287907063961
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "283523fb-74b2-47de-b129-5810c741116d",
+        "elapsed_seconds": 0.1126980409026146
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "649ff9fe-82eb-48fd-9a92-0e39dcab9af8",
+        "elapsed_seconds": 0.09355200082063675
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "22cb6e6f-c1e9-47f9-b394-0ff7b8d3a3e2",
+        "elapsed_seconds": 0.11710454151034355
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "e2f1700b-4f06-4a59-a21b-f21e14ecf73f",
+        "elapsed_seconds": 0.11374212615191936
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 1 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "0186631c-55e8-4931-bdbc-a17e4fcdedfd",
+        "elapsed_seconds": 0.10119791887700558
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "198106e8-5021-4943-94d4-d17591508419",
+        "elapsed_seconds": 0.11976579204201698
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 100 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "ed2378de-8203-4cfb-8d53-2f8fc554a1ee",
+        "elapsed_seconds": 0.11933470889925957
+      }
+    ],
+    [
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "81e9b263-b0a2-40df-83cf-1fb119ce9c7d",
+        "elapsed_seconds": 0.1247125007212162
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "464cc8e4-7662-4228-ad67-5d4401cf1434",
+        "elapsed_seconds": 0.11618046090006828
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "23417037-c19c-4b16-81cc-9f55e07cb1c5",
+        "elapsed_seconds": 0.1086325403302908
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "9e565e90-c306-4ad3-bbd0-31314123ae1d",
+        "elapsed_seconds": 0.09048149921000004
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "163377be-03d4-4c60-9ac9-2f179992b81a",
+        "elapsed_seconds": 0.11671695858240128
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "86bf801a-449a-42f1-aae3-755733771577",
+        "elapsed_seconds": 0.10649341717362404
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "3b8e321f-d90d-4713-89ac-f34e13931d84",
+        "elapsed_seconds": 0.09383945725858212
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "029e6288-87b2-4054-add9-5effa06cd0de",
+        "elapsed_seconds": 0.11958087421953678
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "0c30ba76-cfd3-441d-b49c-a2a8de41e751",
+        "elapsed_seconds": 0.10452291741967201
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "df503e2d-aea9-4dd2-b01d-50e3782fc906",
+        "elapsed_seconds": 0.09867562539875507
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "892fdc6a-2c8e-4315-bd7c-f64315664420",
+        "elapsed_seconds": 0.12339229136705399
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "6fae1a1e-8293-4e59-9b8a-5f293f338d5a",
+        "elapsed_seconds": 0.11069825105369091
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "eecbc582-3668-4746-aee0-17d8ea6cc2a5",
+        "elapsed_seconds": 0.09910104237496853
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "2d547d02-fd62-4681-aa81-7797f4c8ed9d",
+        "elapsed_seconds": 0.12441870756447315
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "34793097-cb74-46b8-9e66-ac29f674dbe9",
+        "elapsed_seconds": 0.10532199963927269
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "b3d812b3-6e4a-44b4-b226-75d8344948a0",
+        "elapsed_seconds": 0.08866770938038826
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "4daf5ea0-2a83-496d-85f0-35efb8b9d52f",
+        "elapsed_seconds": 0.12372362427413464
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "b39585dd-136d-4703-a07c-7a2bf08117fb",
+        "elapsed_seconds": 0.11265954375267029
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "f259626a-6ac8-407f-b6a2-5842952f2d77",
+        "elapsed_seconds": 0.08874095976352692
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "a47a18bd-97a3-4b12-bdf0-ef75f6aa64de",
+        "elapsed_seconds": 0.1192573755979538
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "ff976b5c-0e01-408c-8e1d-41a8ae23456a",
+        "elapsed_seconds": 0.10716270841658115
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "a68f1e80-97e8-4c24-ba3b-b783b8704bd2",
+        "elapsed_seconds": 0.0907085407525301
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "42e1284c-c93d-4c8b-8480-7c11f1621b2d",
+        "elapsed_seconds": 0.13330604135990143
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "2bffd0e5-6629-4009-83be-a22b592e996d",
+        "elapsed_seconds": 0.115256292745471
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "c96084c4-f9ee-450e-9d18-d654d62eec64",
+        "elapsed_seconds": 0.10015266574919224
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "d9b4219e-78db-41f7-bdc3-9ba204b2ea3e",
+        "elapsed_seconds": 0.13379266671836376
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "6c57215d-2b29-409c-b657-c0b3f1fbd0a9",
+        "elapsed_seconds": 0.1105511263012886
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "6b186c31-ab62-4344-bac6-f4815c8cf91c",
+        "elapsed_seconds": 0.09460791759192944
+      },
+      {
+        "sql": "SELECT c.territory_id, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id ORDER BY c.territory_id",
+        "query_id": "bdd46903-31e7-4d7e-9032-3d04c6b59cec",
+        "elapsed_seconds": 0.12757479213178158
+      },
+      {
+        "sql": "SELECT s.customer_id, COUNT(*), SUM(s.revenue_cents) AS revenue\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE c.territory_id = 61 AND s.sale_day >= 60 AND s.sale_day < 90\nGROUP BY s.customer_id ORDER BY revenue DESC, s.customer_id ASC LIMIT 20",
+        "query_id": "2b768fa1-c8c2-48e9-b673-e2b88e396b2d",
+        "elapsed_seconds": 0.11351541616022587
+      },
+      {
+        "sql": "SELECT c.territory_id, s.sale_day, COUNT(*), SUM(s.revenue_cents)\nFROM benchmark_territory.territory_1m_v1_sales s INNER JOIN (SELECT customer_id, territory_id FROM benchmark_territory.territory_1m_v1_customers FINAL) c ON s.customer_id = c.customer_id\nWHERE s.customer_id = 100000 AND s.sale_day >= 0 AND s.sale_day < 90\nGROUP BY c.territory_id, s.sale_day ORDER BY c.territory_id, s.sale_day",
+        "query_id": "30d6fe8c-cc9b-4bd1-9cbc-1049e2e9c6c6",
+        "elapsed_seconds": 0.0929506253451109
+      }
+    ]
+  ],
+  "completed_at_utc": "2026-09-29T01:10:26.205405+00:00"
+}

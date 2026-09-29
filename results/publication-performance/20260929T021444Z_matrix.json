@@ -1,0 +1,82 @@
+{
+  "kind": "publication_performance_matrix",
+  "started_at_utc": "2026-09-29T02:14:44.033851+00:00",
+  "order": [
+    [
+      "snowflake",
+      1
+    ],
+    [
+      "clickhouse",
+      1
+    ],
+    [
+      "clickhouse",
+      2
+    ],
+    [
+      "snowflake",
+      2
+    ],
+    [
+      "snowflake",
+      3
+    ],
+    [
+      "clickhouse",
+      3
+    ]
+  ],
+  "runs": [
+    {
+      "platform": "snowflake",
+      "repetition": 1,
+      "prefix": "pubperf_20260929t021444z_sn1",
+      "started_at_utc": "2026-09-29T02:14:44.034209+00:00",
+      "completed_at_utc": "2026-09-29T02:20:05.695709+00:00",
+      "exit_code": 0
+    },
+    {
+      "platform": "clickhouse",
+      "repetition": 1,
+      "prefix": "pubperf_20260929t021444z_cl1",
+      "started_at_utc": "2026-09-29T02:20:05.696106+00:00",
+      "completed_at_utc": "2026-09-29T02:25:28.641873+00:00",
+      "exit_code": 0
+    },
+    {
+      "platform": "clickhouse",
+      "repetition": 2,
+      "prefix": "pubperf_20260929t021444z_cl2",
+      "started_at_utc": "2026-09-29T02:25:28.642275+00:00",
+      "completed_at_utc": "2026-09-29T02:30:36.029679+00:00",
+      "exit_code": 0
+    },
+    {
+      "platform": "snowflake",
+      "repetition": 2,
+      "prefix": "pubperf_20260929t021444z_sn2",
+      "started_at_utc": "2026-09-29T02:30:36.030307+00:00",
+      "completed_at_utc": "2026-09-29T02:35:57.219406+00:00",
+      "exit_code": 0
+    },
+    {
+      "platform": "snowflake",
+      "repetition": 3,
+      "prefix": "pubperf_20260929t021444z_sn3",
+      "started_at_utc": "2026-09-29T02:35:57.219894+00:00",
+      "completed_at_utc": "2026-09-29T02:41:14.532763+00:00",
+      "exit_code": 0
+    },
+    {
+      "platform": "clickhouse",
+      "repetition": 3,
+      "prefix": "pubperf_20260929t021444z_cl3",
+      "started_at_utc": "2026-09-29T02:41:14.533277+00:00",
+      "completed_at_utc": "2026-09-29T02:46:22.248513+00:00",
+      "exit_code": 0
+    }
+  ],
+  "status": "completed",
+  "completed_at_utc": "2026-09-29T02:46:22.249287+00:00"
+}

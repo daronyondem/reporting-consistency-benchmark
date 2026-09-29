@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-09-29T07:37:35.375064+00:00",
+  "frozen_commit": "386d6f8",
+  "frozen_commit_matches_recorded_and_current_sha256": {
+    "scripts/consistency_suite_workload.py": "c864bd59a00e7d4e436146826bdf4e973e987543e672e4f6bd13a00acd074d3a",
+    "scripts/consistency_metrics.py": "1626e28e45105a23c5d91935ec4b8f4659ee8d5d5cac9880e9cf6ecc7290da86",
+    "scripts/run_consistency_performance.py": "804940f98fccb45f3b0f05c666dfcce9070ddaf66ccd5f2633987dd04e2f8690",
+    "scripts/run_consistency_matrix.py": "618e32ed3384ee6cc975dc990e2f550d740eee459fc45dc553765c17ea75ac01",
+    "scripts/publication_workload.py": "619e9cf112aad0cf8b0fbc4cd0e99cf38526b6bbea92985a92a3c01f52309c78",
+    "scripts/run_publication_performance.py": "2f3736ea976efc20e73fa64e97f8c8dd1571bcb0d5ebf154aadfc49412d0fc1f",
+    "scripts/territory_platforms.py": "816a0c414fc7dac40506dd6de7ae0ce6e8263c3fbfd3365c9f3281d3a376766e",
+    "scripts/territory_data.py": "287658870efb910276bfa1160e3e61260de56364922b7149e699bb64407e7f1b",
+    "scripts/run_feasibility.py": "9335b691b018ab7a0e3879f26cb9a77546d48d74ef02634ce6d65f4d73fd7b7d",
+    "scripts/run_correctness.py": "ff2c3d54de945857990d0f97c56d45595b7a2fe92053dd931d2b8d9aa92523b1",
+    "scripts/probe_atomic_publication.py": "e70d583322f12b0088fcebffc84864ebd5866809e52a19de8c26896d06d68af3",
+    "docs/consistency-suite-protocol-v1.md": "46323a15d898a6c57d408acf074fccae2dcfc27b8e05ccac50a326787b399f38",
+    "uv.lock": "f03492604ce911d1cf8220960f82e34236d7419533a7af94be990c2e84aeefe0"
+  },
+  "all_raw_summaries_and_response_hashes_recomputed": true,
+  "timed_sql_ids_matched": 9000,
+  "expected_failure_server_records_matched": 12,
+  "private_secret_scan_candidate_files": 131,
+  "private_secret_scan_matches": 0,
+  "local_markdown_targets_missing": 0,
+  "supporting_python_modules_compile": true,
+  "figures_visually_inspected": true
+}

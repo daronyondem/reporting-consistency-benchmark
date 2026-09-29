@@ -1,0 +1,44 @@
+{
+  "kind": "clickhouse_native_transaction_command_probe",
+  "started_at_utc": "2026-09-29T01:38:58.238907+00:00",
+  "reason": "Original query API appended FORMAT Native and produced syntax error 62; that did not establish server transaction support.",
+  "source_sha256": {
+    "run_feasibility.py": "9335b691b018ab7a0e3879f26cb9a77546d48d74ef02634ce6d65f4d73fd7b7d",
+    "run_correctness.py": "ff2c3d54de945857990d0f97c56d45595b7a2fe92053dd931d2b8d9aa92523b1",
+    "collect_telemetry.py": "a506dba038121b0f10b657676b18cdb6da77b327b937a2a8719647c535237907",
+    "summarize_pilot.py": "a8d1aad8c817e2fa20b157276548cd99f60250d5165e2f4bd4712406fc63d05e",
+    "territory_platforms.py": "816a0c414fc7dac40506dd6de7ae0ce6e8263c3fbfd3365c9f3281d3a376766e",
+    "check_clickhouse_transactions.py": "2e33403facb59feefb4eed05e09efafc3f503f46e3fe7457b1e96018ce999318",
+    "territory_data.py": "287658870efb910276bfa1160e3e61260de56364922b7149e699bb64407e7f1b",
+    "probe_atomic_publication.py": "e70d583322f12b0088fcebffc84864ebd5866809e52a19de8c26896d06d68af3",
+    "check_connection.py": "b1d3ef7fa9300cc77a00ea163e2a1db919ac4cdaf24a5451c4c0944d960fbfb2"
+  },
+  "events": [
+    {
+      "role": "writer",
+      "sql": "SELECT version()",
+      "started_seconds": 0.6776283346116543,
+      "status": "ok",
+      "query_id": "9e3a66a2-5615-46f1-8e96-73d97547c551",
+      "elapsed_seconds": 0.08509050123393536
+    },
+    {
+      "role": "writer",
+      "sql": "BEGIN TRANSACTION",
+      "api": "command",
+      "status": "error",
+      "error_type": "DatabaseError",
+      "error_code": 48,
+      "error_message": "Received ClickHouse exception, code: 48, server response: Code: 48. DB::Exception: Transactions are not supported. (NOT_IMPLEMENTED) (for url https://[redacted]:8443)",
+      "elapsed_seconds": 0.10366329178214073
+    }
+  ],
+  "status": "completed",
+  "version": [
+    [
+      "26.4.1.2359"
+    ]
+  ],
+  "native_begin_succeeded": false,
+  "completed_at_utc": "2026-09-29T01:38:59.105819+00:00"
+}

@@ -1,0 +1,16 @@
+.bootstrap/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+!.env.example
+credentials.json
+*.pem
+*.p8
+*.key
+private/
+data/
+.coverage
+.pytest_cache/

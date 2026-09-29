@@ -1,0 +1,154 @@
+{
+  "kind": "consistency_suite_matrix",
+  "started_at_utc": "2026-09-29T06:29:09.880885+00:00",
+  "order": [
+    [
+      "sf_transaction",
+      1
+    ],
+    [
+      "ch_direct",
+      1
+    ],
+    [
+      "sf_independent",
+      1
+    ],
+    [
+      "ch_publication",
+      1
+    ],
+    [
+      "ch_publication",
+      2
+    ],
+    [
+      "sf_independent",
+      2
+    ],
+    [
+      "ch_direct",
+      2
+    ],
+    [
+      "sf_transaction",
+      2
+    ],
+    [
+      "ch_direct",
+      3
+    ],
+    [
+      "sf_transaction",
+      3
+    ],
+    [
+      "ch_publication",
+      3
+    ],
+    [
+      "sf_independent",
+      3
+    ]
+  ],
+  "runs": [
+    {
+      "mode": "sf_transaction",
+      "repetition": 1,
+      "prefix": "csuite_20260929t062909z_sf_transaction_1",
+      "started_at_utc": "2026-09-29T06:29:09.881112+00:00",
+      "completed_at_utc": "2026-09-29T06:34:34.903542+00:00",
+      "exit_code": 0
+    },
+    {
+      "mode": "ch_direct",
+      "repetition": 1,
+      "prefix": "csuite_20260929t062909z_ch_direct_1",
+      "started_at_utc": "2026-09-29T06:34:34.903990+00:00",
+      "completed_at_utc": "2026-09-29T06:39:55.942252+00:00",
+      "exit_code": 0
+    },
+    {
+      "mode": "sf_independent",
+      "repetition": 1,
+      "prefix": "csuite_20260929t062909z_sf_independent_1",
+      "started_at_utc": "2026-09-29T06:39:55.942897+00:00",
+      "completed_at_utc": "2026-09-29T06:45:16.706172+00:00",
+      "exit_code": 0
+    },
+    {
+      "mode": "ch_publication",
+      "repetition": 1,
+      "prefix": "csuite_20260929t062909z_ch_publication_1",
+      "started_at_utc": "2026-09-29T06:45:16.706684+00:00",
+      "completed_at_utc": "2026-09-29T06:50:24.408950+00:00",
+      "exit_code": 0
+    },
+    {
+      "mode": "ch_publication",
+      "repetition": 2,
+      "prefix": "csuite_20260929t062909z_ch_publication_2",
+      "started_at_utc": "2026-09-29T06:50:24.409401+00:00",
+      "completed_at_utc": "2026-09-29T06:55:31.990905+00:00",
+      "exit_code": 0
+    },
+    {
+      "mode": "sf_independent",
+      "repetition": 2,
+      "prefix": "csuite_20260929t062909z_sf_independent_2",
+      "started_at_utc": "2026-09-29T06:55:31.991750+00:00",
+      "completed_at_utc": "2026-09-29T07:00:53.314511+00:00",
+      "exit_code": 0
+    },
+    {
+      "mode": "ch_direct",
+      "repetition": 2,
+      "prefix": "csuite_20260929t062909z_ch_direct_2",
+      "started_at_utc": "2026-09-29T07:00:53.315025+00:00",
+      "completed_at_utc": "2026-09-29T07:05:59.342052+00:00",
+      "exit_code": 0
+    },
+    {
+      "mode": "sf_transaction",
+      "repetition": 2,
+      "prefix": "csuite_20260929t062909z_sf_transaction_2",
+      "started_at_utc": "2026-09-29T07:05:59.342434+00:00",
+      "completed_at_utc": "2026-09-29T07:11:17.271407+00:00",
+      "exit_code": 0
+    },
+    {
+      "mode": "ch_direct",
+      "repetition": 3,
+      "prefix": "csuite_20260929t062909z_ch_direct_3",
+      "started_at_utc": "2026-09-29T07:11:17.271868+00:00",
+      "completed_at_utc": "2026-09-29T07:16:23.254814+00:00",
+      "exit_code": 0
+    },
+    {
+      "mode": "sf_transaction",
+      "repetition": 3,
+      "prefix": "csuite_20260929t062909z_sf_transaction_3",
+      "started_at_utc": "2026-09-29T07:16:23.255551+00:00",
+      "completed_at_utc": "2026-09-29T07:21:43.018545+00:00",
+      "exit_code": 0
+    },
+    {
+      "mode": "ch_publication",
+      "repetition": 3,
+      "prefix": "csuite_20260929t062909z_ch_publication_3",
+      "started_at_utc": "2026-09-29T07:21:43.019092+00:00",
+      "completed_at_utc": "2026-09-29T07:26:50.733651+00:00",
+      "exit_code": 0
+    },
+    {
+      "mode": "sf_independent",
+      "repetition": 3,
+      "prefix": "csuite_20260929t062909z_sf_independent_3",
+      "started_at_utc": "2026-09-29T07:26:50.734414+00:00",
+      "completed_at_utc": "2026-09-29T07:32:11.206936+00:00",
+      "exit_code": 0
+    }
+  ],
+  "status": "completed",
+  "completed_at_utc": "2026-09-29T07:32:11.207503+00:00"
+}
