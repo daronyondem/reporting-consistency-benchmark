@@ -4,7 +4,7 @@
 [![Code License: Apache-2.0](https://img.shields.io/badge/Code_License-Apache_2.0-blue.svg)](LICENSE)
 [![Docs & Data License: CC BY 4.0](https://img.shields.io/badge/Docs_%26_Data-CC_BY_4.0-lightgrey.svg)](LICENSE-DOCS)
 
-Companion code, protocols, and preserved evidence for **Snowflake and ClickHouse Reporting-Consistency Benchmark**. The benchmark asks whether customer assignments and sales quotas remain consistent while reports continue through successful updates, a deliberately failed update, and a retry.
+Companion code, protocols, and preserved evidence for **[Snowflake vs. ClickHouse: Keeping business reports consistent through failed updates](docs/article.md)**. The benchmark asks whether customer assignments and sales quotas remain consistent while reports continue through successful updates, a deliberately failed update, and a retry.
 
 The matched suite compares four implementations on the same synthetic data and request schedule:
 
@@ -25,6 +25,7 @@ Snowflake's native transaction implementation kept reports consistent using an o
 
 ## Read the evidence
 
+- [Full benchmark article](docs/article.md): narrative walkthrough of the business rule, architecture tradeoff, and measured outcomes.
 - [Matched-suite results](docs/consistency-suite-results-v1.md): all twelve runs, error phases, per-run metrics, controls, and server reconciliation.
 - [Frozen matched-suite protocol](docs/consistency-suite-protocol-v1.md): workload, failure schedule, definitions, and execution order.
 - [Reproduce the matched suite](docs/reproduce-consistency-suite.md): local analysis and optional cloud execution.

@@ -23,10 +23,10 @@ license: Apache-2.0
 version: "1.0.0"
 date-released: "2026-12-08"
 preferred-citation:
-  type: generic
-  title: "Snowflake and ClickHouse Reporting-Consistency Benchmark"
+  type: article
+  title: "Snowflake vs. ClickHouse: Keeping business reports consistent through failed updates"
   authors:
     - family-names: Yondem
       given-names: Daron
   year: 2026
-  url: "https://github.com/daronyondem/reporting-consistency-benchmark"
+  url: "https://github.com/daronyondem/reporting-consistency-benchmark/blob/main/docs/article.md"
