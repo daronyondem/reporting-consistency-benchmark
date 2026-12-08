@@ -108,14 +108,18 @@
     {
       "path": "docs/figures/consistency-architecture-v4.png",
       "source_sha256": "881a47d203a6efd5b1765977efe8f630327905c855637125862b83a7905a8238",
-      "published_sha256": "881a47d203a6efd5b1765977efe8f630327905c855637125862b83a7905a8238",
-      "publication_edits": []
+      "published_sha256": "f7c84d1abd1f1583b7537a3f9e8d2812c475092847938fab426231387e6c538e",
+      "publication_edits": [
+        "Redesigned architecture diagram contrasting native Snowflake transactions against ClickHouse DIY ledger, query count, and 5-minute row/byte footprint."
+      ]
     },
     {
       "path": "docs/figures/consistency-architecture-v4.svg",
       "source_sha256": "c70b2fad782b2ee1e0ec0fd41c56151117b7d022822a7f629bd8493dfbd3cf65",
-      "published_sha256": "c70b2fad782b2ee1e0ec0fd41c56151117b7d022822a7f629bd8493dfbd3cf65",
-      "publication_edits": []
+      "published_sha256": "8c6af87ba732385ee2a1c8ba811c95462fd38d53b823f220e0f30ded89a6dc50",
+      "publication_edits": [
+        "Redesigned architecture diagram contrasting native Snowflake transactions against ClickHouse DIY ledger, query count, and 5-minute row/byte footprint."
+      ]
     },
     {
       "path": "docs/figures/consistency-errors-v1.png",
@@ -144,14 +148,18 @@
     {
       "path": "docs/figures/consistency-story-v3.png",
       "source_sha256": "62c48f736208c70005e610c742b8d8f4dda3520376000b8a3404c93ab21b43f2",
-      "published_sha256": "62c48f736208c70005e610c742b8d8f4dda3520376000b8a3404c93ab21b43f2",
-      "publication_edits": []
+      "published_sha256": "d9c9c23696943c108f80ccd0560c55cad0222200f3a0f1165a27b90d6e525a2c",
+      "publication_edits": [
+        "Redesigned two-act hero chart showing 93.3% failed-window timeline spike and +61.4% DIY coordination latency tax from unchanged raw suite records."
+      ]
     },
     {
       "path": "docs/figures/consistency-story-v3.svg",
       "source_sha256": "dfec47d50b6c2204c85881f503d0c579e3312c7e52468e2d4f5c38ed16ee35f2",
-      "published_sha256": "dfec47d50b6c2204c85881f503d0c579e3312c7e52468e2d4f5c38ed16ee35f2",
-      "publication_edits": []
+      "published_sha256": "1b7d0f3046eddba5548843a525fe0297ca3b791aeb55294076bf44c27e6c5ebc",
+      "publication_edits": [
+        "Redesigned two-act hero chart showing 93.3% failed-window timeline spike and +61.4% DIY coordination latency tax from unchanged raw suite records."
+      ]
     },
     {
       "path": "docs/pilot-results-v1.md",
@@ -710,17 +718,17 @@
     {
       "path": "scripts/plot_consistency_architecture.py",
       "source_sha256": "9342f23f721723e7f4c44317b7b46d2b961c919bd19fc912f0a6331cb3ff3f78",
-      "published_sha256": "c6d9fdb0e95aa142146c3c2cf948199cb4195b5339c3fe92231e97945aa95a1a",
+      "published_sha256": "0caf3013982d07d88fd017fcb34833fd7ea132d83a03fd6bf147018eca6d50ea",
       "publication_edits": [
-        "Added --output-dir/--help CLI parser and standardized module docstring; figure rendering unchanged."
+        "Redesigned figure to contrast native Snowflake transaction flow and 5-minute footprint against ClickHouse DIY ledger and dead-row growth; CLI parser retained."
       ]
     },
     {
       "path": "scripts/plot_consistency_story.py",
       "source_sha256": "04f11be89cb41e3b6bf0ddf12f90c3a61fc468d3c2a2eed5f267e4f1494c3f7e",
-      "published_sha256": "737f5c3aeb1f3ec2c3fda713dcabbff98cd896076c2bd8d7db1c08897e6e4c21",
+      "published_sha256": "7ba6fa92dcc6c76648aada9c0e89436a3f46cc324111e642c766e7fd0be2b04d",
       "publication_edits": [
-        "Added --input/--output-dir/--help CLI parser and standardized module docstring; figure rendering unchanged."
+        "Redesigned figure to plot 10-second error-rate timeline and disqualified vs coordinated horizontal latency bars; CLI parser retained."
       ]
     },
     {

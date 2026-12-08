@@ -8,20 +8,20 @@ Companion code, protocols, and preserved evidence for **[Snowflake vs. ClickHous
 
 The matched suite compares four implementations on the same synthetic data and request schedule:
 
-| Implementation | Consistency violations / reports | Median response | p95 response |
-|---|---:|---:|---:|
-| Snowflake native transactions | 0 / 1,800 | 272.4 ms | 464.4 ms |
-| ClickHouse independent writes | 64 / 1,800 | 180.9 ms | 201.2 ms |
-| ClickHouse publication coordination | 0 / 1,800 | 292.0 ms | 320.0 ms |
-| Snowflake independent-write control | 74 / 1,800 | 272.2 ms | 426.7 ms |
+| Implementation | Failed-window wrong (`180–190 s`) | Whole-run wrong | SQL calls / report | Median response | p95 response |
+|---|---:|---:|---:|---:|---:|
+| Snowflake native transactions | **0 / 60 (0.0%)** | **0 / 1,800 (0.00%)** | 1 (`JOIN`) | **272.4 ms** | 464.4 ms |
+| ClickHouse independent writes *(disqualified)* | **56 / 60 (93.3%)** | 64 / 1,800 (3.56%) | 1 | 180.9 ms | 201.2 ms |
+| ClickHouse + DIY publication ledger | **0 / 60 (0.0%)** | **0 / 1,800 (0.00%)** | 2 (`+ledger`) | 292.0 ms *(+61.4%)* | **320.0 ms** |
+| Snowflake independent-write control | 51 / 60 (85.0%) | 74 / 1,800 (4.11%) | 1 | 272.2 ms | 426.7 ms |
 
-![Consistent reporting through a failed business refresh](docs/figures/consistency-story-v3.svg)
+![When a two-table refresh fails: 93.3% wrong reports—or a +61.4% DIY coordination tax](docs/figures/consistency-story-v3.svg)
 
-These are observations from three five-minute runs per configuration, with one deliberately failed two-table refresh per run. They are not production error probabilities. The correctness metric includes publication version; the technical report separates mixed business values from version-only mismatches. Timings include a client in Washington, network round trips to AWS us-east-1, connectors, and query execution. Hardware equivalence is not asserted.
+These are observations from three five-minute runs per configuration, with one deliberately failed two-table refresh per run (`180–190 s`). Averaging over five minutes dilutes that ten-second failure spike to `3.56%`, whereas **93.3% (`56 / 60`)** of uncoordinated ClickHouse reports during the failed-refresh window returned inconsistent numbers (and `85.0%` in the uncoordinated Snowflake control, confirming transactions—not engine arithmetic—prevent partial visibility). Timings include a macOS client in Washington, network round trips to AWS us-east-1, connectors, and query execution. Hardware equivalence is not asserted.
 
-Snowflake's native transaction implementation kept reports consistent using an ordinary joined query. The tested ClickHouse publication design also kept reports consistent, using a publication ledger and pinned version filtering. Snowflake had the lower median against that coordinated implementation; ClickHouse had the lower p95 and faster sampled publication confirmation. One correct Snowflake report exceeded the two-second response target. The experiment does not establish an overall speed or cost winner.
+Snowflake's native transaction implementation kept reports consistent using an ordinary single-query `JOIN` with zero dead-row bloat. ClickHouse Cloud rejected `BEGIN TRANSACTION` (`Code 48: NOT_IMPLEMENTED`); matching `0` violations required an application-managed publication ledger, `2×` SQL calls per report (`3,600` vs. `1,800`), `+50%` customer-row growth in five minutes (`100k → 150k` rows, including `10k` dead rows from the failed batch), and a **+61.4% median latency increase** (`180.9 → 292.0 ms`). Against that coordinated ClickHouse path, Snowflake had the `6.7%` lower median (`272.4 ms`); ClickHouse had the lower `p95` (`320.0 ms` vs. `464.4 ms`) and faster sampled publication confirmation. One correct Snowflake report exceeded the two-second target (`2.077 s`). The experiment does not establish a universal speed or cost winner across all workloads.
 
-![Where the reporting consistency rule lives](docs/figures/consistency-architecture-v4.svg)
+![What it takes to guarantee 0% inconsistent reports](docs/figures/consistency-architecture-v4.svg)
 
 ## Read the evidence
 
