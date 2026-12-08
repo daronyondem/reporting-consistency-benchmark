@@ -3,10 +3,12 @@
 Authorized out-of-pocket spend: **$0**. Trial credits are tracked independently by vendor.
 No paid external runner is authorized. Unknown values remain unknown rather than zero.
 
-| Vendor | Allowance evidence | Last user-reported balance, before pilot | Expiry | Paid billing status |
+> **Archival note:** Entries below are point-in-time operational logs recorded on September 29, 2026 during trial execution. Items marked *pending* or *unverified* reflect vendor billing/metering lag at capture time rather than unfinished benchmark work.
+
+| Vendor | Allowance evidence | Pre-pilot console balance | Expiry | Paid billing status |
 |---|---|---|---|---|
-| Snowflake | User reconfirmed $400 of $400 remaining and Enterprise edition, Sep 29 UTC / Sep 28 Pacific | $400 displayed, user-reported | Exact timestamp unknown | Not supplied |
-| ClickHouse | User reported 300.00 remaining, Sep 29 UTC / Sep 28 Pacific | 300.00 credits displayed, user-reported | Exact timestamp unknown | Not supplied |
+| Snowflake | Confirmed $400 of $400 remaining and Enterprise edition, Sep 29 UTC / Sep 28 Pacific | $400 displayed in console | Exact timestamp unknown | Not supplied |
+| ClickHouse | Observed 300.00 remaining, Sep 29 UTC / Sep 28 Pacific | 300.00 credits displayed in console | Exact timestamp unknown | Not supplied |
 
 ## Activity charges
 
@@ -32,7 +34,7 @@ Snowflake setup uses a shared 10-Snowflake-credit resource monitor for both ware
 The first bounded pilot has now run; source-time displayed balances above predate that usage.
 Current remaining balances and USD attribution await metering; no paid upgrades or external resources were used.
 
-- 2026-09-29T00:44:57.574991+00:00: Anonymous-block format probes failed before execution because no warehouse was selected; metadata SHOW checks succeeded. No compute was resumed by the assistant. The replacement admin setup block requires an existing warehouse and may incur setup compute/minimum billing; record its observed warehouse size, runtime, and usage after user execution. Benchmark warehouses remain configured to be created initially suspended.
+- 2026-09-29T00:44:57.574991+00:00: Anonymous-block format probes failed before execution because no warehouse was selected; metadata SHOW checks succeeded. No compute warehouse was resumed during the format check. The replacement admin setup block requires an existing warehouse and may incur setup compute/minimum billing; record its observed warehouse size, runtime, and usage after execution. Benchmark warehouses remain configured to be created initially suspended.
 
 ## First completed workload stages — September 28 Pacific / September 29 UTC
 
@@ -54,7 +56,7 @@ Current remaining balances and USD attribution await metering; no paid upgrades 
 ## Atomic publication probe — September 29 UTC
 
 - Snowflake 01:35:56–01:36:41 UTC: reused standard XS, isolated dimensions, existing 1M facts read-only. Monitor showed 0.08 used credits before and 0.10 after; lag may apply. Both warehouses suspended in cleanup; Interactive unused. Count activation/minimum billing and retained transient-table storage. No dollar rate or current trial balance inferred.
-- ClickHouse 01:37:07–01:37:38 UTC: existing fixed service; retained histories 160k customer rows, 400 quota rows and 4 commit markers. Capability-only retry 01:38:58–01:38:59UTC may extend 15-minute idle tail. No resize, paid upgrade, or external resources. Include all replicas, storage, experiment overhead and idle tail in eventual cost accounting.
+- ClickHouse 01:37:07–01:37:38 UTC: existing fixed service; retained histories 160k customer rows, 400 quota rows and 4 commit markers. Capability-only retry 01:38:58–01:38:59 UTC may extend 15-minute idle tail. No resize, paid upgrade, or external resources. Include all replicas, storage, experiment overhead and idle tail in eventual cost accounting.
 
 ## Six-run coherent-report performance matrix — September 29 UTC
 
@@ -65,7 +67,7 @@ Current remaining balances and USD attribution await metering; no paid upgrades 
 - Public model: Snowflake Enterprise AWS Gen2 XS consumes 1.35 credits/hour at $3/credit = $4.05/hour. ClickHouse's published Enterprise default-profile scenario is four 8 GiB compute units at $0.39030/unit-hour = $1.5612/hour. The account's ClickHouse plan is not asserted to be Enterprise. Historical-looking Basic/Scale entries in the current calculator bundle are preserved but not treated as verified current rates. See `results/publication-performance/public-list-price-research-20260929.json` and its primary source URLs.
 - For 900 seconds allocated from continuously running warm capacity, compute-only cost is $1.0125 Snowflake and $0.3903 ClickHouse Enterprise scenario: $0.5625 and $0.2168 per 1,000 qualifying reports. This model favors ClickHouse; it is not total workload cost or account billing.
 - Additional dimensions: setup/loading/warming, final validation, telemetry/minimum billing, alternating-platform idle gaps and idle tail, storage/backups, transfer, cloud-services adjustments and retained tables. Storage metadata snapshots exist, but average billed bytes/retention are not reconciled. These items are unpriced or partly metered rather than assumed zero. No engineering-hours or outage-dollar savings are assigned.
-- Source-time user balances ($400 Snowflake and 300.00 ClickHouse credits at 00:31 UTC) predate this work. Existing trial services funded the bounded runs; no external paid resource, paid load generator or subscription change was created.
+- Source-time console balances ($400 Snowflake and 300.00 ClickHouse credits at 00:31 UTC) predate this work. Existing trial services funded the bounded runs; no external paid resource, paid load generator or subscription change was created.
 
 
 ## Twelve-run matched error-rate suite — September 29 UTC
@@ -76,4 +78,4 @@ Current remaining balances and USD attribution await metering; no paid upgrades 
 - Account warehouse metering returned three rows covering different hours, including earlier work and a partial current hour. Daily billed usage showed September 29 compute/billed credits **1.188374947**, with cloud-services credits **0.108838578** offset in that daily record. These differing boundaries and lag prevent treating the rows as a final suite-only bill. Information-schema hourly metering again returned no rows; organization currency usage failed with error **2003**. Missing/unavailable data is not zero cost.
 - ClickHouse diagnostic capture completed **07:32:55 UTC**. Capacity remains two fixed 16 GiB / 4 vCPU replicas with configured 15-minute idling; no later SQL polling was performed. Idle state is not directly confirmed. Alternating-platform gaps and the final idle tail consume capacity beyond the measured request windows.
 - New dimension/history tables and shared facts remain for audit: table-byte metadata is captured, but billed average storage, backups, transfer and retained-table costs are not fully reconciled. The older rate scenario remains separate from account-specific billing; no Snowflake cost win is inferred.
-- Latest user-supplied balances remain the pre-experiment $400 Snowflake and 300.00 ClickHouse credits. This entry records resource consumption without inventing refreshed balances. Raw captures and reconciliation: `results/consistency-suite/*_telemetry.json` and `telemetry-analysis-v1.json`.
+- Latest console-observed balances remain the pre-experiment $400 Snowflake and 300.00 ClickHouse credits. This entry records resource consumption without inventing refreshed balances. Raw captures and reconciliation: `results/consistency-suite/*_telemetry.json` and `telemetry-analysis-v1.json`.

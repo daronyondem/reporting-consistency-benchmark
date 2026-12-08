@@ -12,6 +12,7 @@ import subprocess
 import threading
 import time
 
+from check_connection import DEFAULT_CREDENTIALS, git_commit
 from territory_data import verify_files, rows, normalize, digest, result_digest
 from territory_platforms import ClickHouse, Snowflake
 from run_correctness import safe_error
@@ -77,6 +78,7 @@ def main():
     parser.add_argument('--platform', required=True, choices=['snowflake', 'clickhouse'])
     parser.add_argument('--data', required=True, type=Path)
     parser.add_argument('--prefix', required=True)
+    parser.add_argument('--credentials', type=Path, default=DEFAULT_CREDENTIALS)
     args = parser.parse_args()
     logging.disable(logging.CRITICAL)
     manifest = verify_files(args.data)
@@ -101,15 +103,16 @@ def main():
               'oracle_sha256': digest(args.data / 'expected.json'),
               'source_sha256': {p.name: digest(p) for p in (ROOT / 'scripts').glob('*.py')},
               'lockfile_sha256': digest(ROOT / 'uv.lock'),
-              'git_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+              'git_commit': git_commit(ROOT),
               'requests': [], 'update': {}, 'status': 'running'}
     control, clients, touched, update_version = None, [], False, None
     executor = None
     try:
         def connect(worker=False):
             if args.platform == 'snowflake':
-                return Snowflake(args.prefix, suspend_on_close=not worker, query_tag='territory_feasibility_' + stamp)
-            return ClickHouse(args.prefix)
+                return Snowflake(args.prefix, suspend_on_close=not worker,
+                                 query_tag='territory_feasibility_' + stamp, credentials=args.credentials)
+            return ClickHouse(args.prefix, credentials=args.credentials)
 
         control = connect()
         if args.platform == 'snowflake':
@@ -150,7 +153,7 @@ def main():
                 control.update(changes, update_version)
                 record['update']['status'] = 'acknowledged'
             except Exception as exc:
-                record['update'].update(status='error', message=safe_error(exc))
+                record['update'].update(status='error', message=safe_error(exc, args.credentials))
             record['update']['completed_seconds'] = time.monotonic() - base
 
         def request(case, item):
@@ -164,7 +167,7 @@ def main():
                 if item['classification'] == 'other':
                     item['actual'] = actual
             except Exception as exc:
-                item.update(status='error', completed_seconds=time.monotonic() - base, message=safe_error(exc))
+                item.update(status='error', completed_seconds=time.monotonic() - base, message=safe_error(exc, args.credentials))
             finally:
                 item['response_seconds'] = item['completed_seconds'] - item['actual_start_seconds']
                 item['response_from_schedule_seconds'] = item['completed_seconds'] - item['scheduled_seconds']
@@ -203,7 +206,7 @@ def main():
         record['summary'] = summarize(record['requests'], record['update'])
         record['status'] = 'completed'
     except Exception as exc:
-        record.update(status='failed', error_type=type(exc).__name__, error_message=safe_error(exc))
+        record.update(status='failed', error_type=type(exc).__name__, error_message=safe_error(exc, args.credentials))
     finally:
         if executor:
             executor.shutdown(wait=True)
@@ -211,7 +214,7 @@ def main():
             try:
                 client.close()
             except Exception as exc:
-                record.setdefault('cleanup_errors', []).append(safe_error(exc))
+                record.setdefault('cleanup_errors', []).append(safe_error(exc, args.credentials))
         if control:
             try:
                 if touched:
@@ -220,13 +223,13 @@ def main():
                         raise AssertionError('Cleanup mapping reset mismatch')
                     record['mapping_restored'] = True
             except Exception as exc:
-                record.setdefault('cleanup_errors', []).append(safe_error(exc))
+                record.setdefault('cleanup_errors', []).append(safe_error(exc, args.credentials))
             finally:
                 try:
                     control.close()
                     record['cleanup_snapshot'] = getattr(control, 'cleanup_snapshot', None)
                 except Exception as exc:
-                    record.setdefault('cleanup_errors', []).append(safe_error(exc))
+                    record.setdefault('cleanup_errors', []).append(safe_error(exc, args.credentials))
             record['control_operations'] = control.operations
             record['worker_operations'] = [client.operations for client in clients]
         if record.get('cleanup_errors'):

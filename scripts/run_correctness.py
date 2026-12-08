@@ -10,17 +10,36 @@ import time
 
 from territory_data import verify_files, rows, normalize, digest
 from territory_platforms import ClickHouse, Snowflake
-from check_connection import read_credentials, DEFAULT_CREDENTIALS
+from check_connection import read_credentials, DEFAULT_CREDENTIALS, git_commit
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def safe_error(exc):
+def safe_error(exc, credentials=DEFAULT_CREDENTIALS):
     message = str(exc)
-    for config in read_credentials(DEFAULT_CREDENTIALS).values():
+    try:
+        configs = read_credentials(credentials).values()
+    except Exception:
+        configs = ()
+    for config in configs:
+        if not isinstance(config, dict):
+            continue
         for value in config.values():
             if isinstance(value, str) and len(value) > 3:
-                message = message.replace(value, '[redacted]')
+                candidates = {value}
+                if '~' in value or '/' in value or '\\' in value:
+                    expanded = Path(value).expanduser()
+                    candidates.add(str(expanded))
+                    try:
+                        candidates.add(str(expanded.resolve()))
+                    except OSError:
+                        pass
+                for secret in sorted(candidates, key=len, reverse=True):
+                    if len(secret) > 3:
+                        message = message.replace(secret, '[redacted]')
+    for prefix, token in [(str(ROOT), '<BENCHMARK_ROOT>'), (str(Path.home()), '<HOME>')]:
+        if len(prefix) > 3:
+            message = message.replace(prefix, token)
     return message
 
 
@@ -29,6 +48,7 @@ def main():
     parser.add_argument('--platform', required=True, choices=['clickhouse', 'snowflake'])
     parser.add_argument('--data', type=Path, required=True)
     parser.add_argument('--prefix', required=True)
+    parser.add_argument('--credentials', type=Path, default=DEFAULT_CREDENTIALS)
     args = parser.parse_args()
     logging.disable(logging.CRITICAL)
     manifest = verify_files(args.data)
@@ -44,12 +64,13 @@ def main():
               'dataset_manifest': manifest, 'oracle_sha256': digest(args.data / 'expected.json'),
               'source_sha256': {p.name: digest(p) for p in (ROOT / 'scripts').glob('*.py')},
               'lockfile_sha256': digest(ROOT / 'uv.lock'),
-              'git_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+              'git_commit': git_commit(ROOT),
               'checks': [], 'updates': [], 'status': 'running'}
     client = None
     started = time.monotonic()
     try:
-        client = (ClickHouse if args.platform == 'clickhouse' else Snowflake)(args.prefix)
+        cls = ClickHouse if args.platform == 'clickhouse' else Snowflake
+        client = cls(args.prefix, credentials=args.credentials)
         client.setup()
         client.load(args.data)
         record['configuration'] = client.snapshot()
@@ -86,7 +107,7 @@ def main():
                 raise AssertionError('Fact conservation check failed')
         record['status'] = 'passed'
     except Exception as exc:
-        record.update(status='failed', error_type=type(exc).__name__, error_code=getattr(exc, 'errno', getattr(exc, 'code', None)), error_message=safe_error(exc))
+        record.update(status='failed', error_type=type(exc).__name__, error_code=getattr(exc, 'errno', getattr(exc, 'code', None)), error_message=safe_error(exc, args.credentials))
     finally:
         if client:
             try:

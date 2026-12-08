@@ -12,6 +12,7 @@ import subprocess
 import threading
 import time
 
+from check_connection import DEFAULT_CREDENTIALS, git_commit
 from publication_workload import CHANGES, PublicationWorkload, references
 from run_correctness import safe_error
 from run_feasibility import percentile
@@ -120,7 +121,7 @@ def summarize(requests, updates):
     return result
 
 
-def run(platform, repetition, prefix, directory):
+def run(platform, repetition, prefix, directory, credentials=DEFAULT_CREDENTIALS):
     logging.disable(logging.CRITICAL)
     directory=Path(directory)
     manifest, expected, facts=references(directory)
@@ -143,7 +144,7 @@ def run(platform, repetition, prefix, directory):
             'protocol_sha256':digest(ROOT/'docs/correct-report-performance-protocol-v1.md'),
             'source_sha256':{p.name:digest(p) for p in (ROOT/'scripts').glob('*.py')},
             'oracle_sha256':digest(directory/'expected.json'),'lockfile_sha256':digest(ROOT/'uv.lock'),
-            'git_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+            'git_commit':git_commit(ROOT),
             'sentinel_customer_id':sentinel,'expected':expected,'requests':[],
             'updates':[dict(c) for c in CHANGES],
             'settings':{'duration_seconds':DURATION,'rate':RATE,'readers':WORKERS,
@@ -156,7 +157,7 @@ def run(platform, repetition, prefix, directory):
     reader_executor=writer_executor=None
     failure=threading.Event()
     try:
-        writer=PublicationWorkload(platform,prefix,run_id)
+        writer=PublicationWorkload(platform,prefix,run_id,credentials=credentials)
         if platform=='snowflake':
             record['monitor_before']=writer.db.execute("SHOW RESOURCE MONITORS LIKE 'BENCHMARK_PILOT_MONITOR'")
             if not record['monitor_before'] or float(record['monitor_before'][0][2])>=2:
@@ -168,7 +169,7 @@ def run(platform, repetition, prefix, directory):
         record['storage_before']=writer.storage_snapshot()
         # Create one at a time so any partial connection failure still closes prior clients.
         for _ in range(WORKERS):
-            client=PublicationWorkload(platform,prefix,run_id,reader=True)
+            client=PublicationWorkload(platform,prefix,run_id,reader=True,credentials=credentials)
             clients.append(client)
             for territory in (None,1):
                 actual,_=client.report(territory)
@@ -203,7 +204,7 @@ def run(platform, repetition, prefix, directory):
                             row_count=len(actual),pinned_versions=pinned)
                 if version is None:item['actual']=actual
             except Exception as exc:
-                item.update(status='error',completed_seconds=time.monotonic()-base,error_message=safe_error(exc))
+                item.update(status='error',completed_seconds=time.monotonic()-base,error_message=safe_error(exc,credentials))
             finally:
                 item['query_ids']=[op.get('query_id') for op in client.db.operations[op_start:] if op.get('query_id')]
                 item['response_seconds']=item['completed_seconds']-item['actual_start_seconds']
@@ -219,7 +220,7 @@ def run(platform, repetition, prefix, directory):
             try:
                 item.update(writer.update(item,changes,sentinel))
             except Exception as exc:
-                item.update(status='unexpected_error',error_message=safe_error(exc))
+                item.update(status='unexpected_error',error_message=safe_error(exc,credentials))
                 failure.set()
             finally:
                 item['completed_seconds']=time.monotonic()-base
@@ -267,18 +268,18 @@ def run(platform, repetition, prefix, directory):
         record['storage_after']=writer.storage_snapshot()
         record['status']='completed'
     except Exception as exc:
-        record.update(status='failed',error_type=type(exc).__name__,error_message=safe_error(exc))
+        record.update(status='failed',error_type=type(exc).__name__,error_message=safe_error(exc,credentials))
     finally:
         for executor in (reader_executor,writer_executor):
             if executor:executor.shutdown(wait=True)
         for c in clients:
             try:c.close()
-            except Exception as exc:record.setdefault('cleanup_errors',[]).append(safe_error(exc))
+            except Exception as exc:record.setdefault('cleanup_errors',[]).append(safe_error(exc,credentials))
         if writer:
             try:
                 writer.close()
                 record['cleanup_snapshot']=getattr(writer.db,'cleanup_snapshot',None)
-            except Exception as exc:record.setdefault('cleanup_errors',[]).append(safe_error(exc))
+            except Exception as exc:record.setdefault('cleanup_errors',[]).append(safe_error(exc,credentials))
             record['writer_operations']=writer.db.operations
         record['reader_operations']=[c.db.operations for c in clients]
         if record.get('cleanup_errors'):record['status']='failed'
@@ -299,6 +300,7 @@ if __name__=='__main__':
     p.add_argument('--repetition',type=int,choices=[1,2,3],required=True)
     p.add_argument('--prefix',required=True)
     p.add_argument('--data',type=Path,default=ROOT/'data/territory_1m_v1')
+    p.add_argument('--credentials',type=Path,default=DEFAULT_CREDENTIALS)
     a=p.parse_args()
-    record,_=run(a.platform,a.repetition,a.prefix,a.data)
+    record,_=run(a.platform,a.repetition,a.prefix,a.data,a.credentials)
     raise SystemExit(0 if record['status']=='completed' else 1)

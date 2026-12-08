@@ -1,5 +1,6 @@
 """Plot all four configurations and every repetition from the audited suite analysis."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -15,8 +16,12 @@ COLORS=['#1678a5','#b87b00','#744da9','#6c7885']
 
 
 def main():
-    data=json.loads((ROOT/'results/consistency-suite/analysis-v1.json').read_text())
-    out=ROOT/'docs/figures';out.mkdir(exist_ok=True)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input',type=Path,default=ROOT/'results/consistency-suite/analysis-v1.json')
+    parser.add_argument('--output-dir',type=Path,default=ROOT/'docs/figures')
+    args=parser.parse_args()
+    data=json.loads(args.input.read_text())
+    out=args.output_dir;out.mkdir(exist_ok=True)
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,
                          'axes.spines.top':False,'axes.spines.right':False})
     fig,(ax,heat)=plt.subplots(1,2,figsize=(13.8,6),gridspec_kw={'width_ratios':[1,1.6]})

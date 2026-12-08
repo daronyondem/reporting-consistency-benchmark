@@ -1,9 +1,10 @@
-"""Render the two measured coordination paths for article v4.
+"""Render the two measured coordination paths compared in the benchmark.
 
 Local illustration only; imports no benchmark adapters and contacts no services.
 Run with .bootstrap/plotting/bin/python scripts/plot_consistency_architecture.py.
 """
 
+import argparse
 from pathlib import Path
 
 import matplotlib
@@ -36,6 +37,9 @@ def arrow(ax, x, top, bottom, color):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "docs/figures")
+    args = parser.parse_args()
     plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK})
     fig, ax = plt.subplots(figsize=(13.2, 7.8))
     ax.set(xlim=(0, 1), ylim=(0, 1))
@@ -75,7 +79,7 @@ def main():
     ax.text(.025, .052,
             "Writer operations are separate from the report-call counts. Both designs passed all 1,800 consistency checks.",
             fontsize=10, color=MUTED)
-    output = ROOT / "docs/figures"
+    output = args.output_dir
     output.mkdir(exist_ok=True)
     for suffix in ("png", "svg"):
         target = output / f"consistency-architecture-v4.{suffix}"

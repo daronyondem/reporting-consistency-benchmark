@@ -33,6 +33,15 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
 
 
+def git_commit(root=ROOT):
+    try:
+        revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root,
+                                  capture_output=True, text=True)
+    except OSError:
+        return None
+    return revision.stdout.strip() if revision.returncode == 0 else None
+
+
 def check_clickhouse(config):
     import clickhouse_connect
 
@@ -107,9 +116,7 @@ def main():
                          ["clickhouse-connect", "snowflake-connector-python"]},
         "script_sha256": digest(Path(__file__)), "lockfile_sha256": digest(ROOT / "uv.lock"),
     }
-    revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
-                              capture_output=True, text=True)
-    record["git_commit"] = revision.stdout.strip() if revision.returncode == 0 else None
+    record["git_commit"] = git_commit(ROOT)
     try:
         config = read_credentials(args.credentials)[args.platform]
         check = check_clickhouse if args.platform == "clickhouse" else check_snowflake

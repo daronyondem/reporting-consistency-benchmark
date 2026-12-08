@@ -88,11 +88,12 @@ def main(paths):
         '[Reconciled server and billing evidence](../results/consistency-suite/telemetry-analysis-v1.json).','']
     for mode,item in output['modes'].items():
         for r in item.get('responses_over_two_seconds',[]):
-            lines.append(f"- `{mode}` response `{r['query_ids']}` took {r['client_response_seconds']:.3f} s from scheduled arrival, "
+            qids=', '.join(r['query_ids'])
+            lines.append(f"- `{mode}` response `{qids}` took {r['client_response_seconds']:.3f} s from scheduled arrival, "
                 f"including {r['scheduler_delay_seconds']*1000:.1f} ms scheduler delay. Its vendor server-duration sum was "
                 f"{r['vendor_server_statement_sum_ms']} ms. This target miss remains included; the residual is not assigned to a specific cause.")
     p=ROOT/'docs/consistency-suite-results-v1.md'
-    p.write_text(p.read_text().split('\n## Post-run server reconciliation')[0].rstrip()+'\n\n'+'\n'.join(lines))
+    p.write_text(p.read_text().split('\n## Post-run server reconciliation')[0].rstrip()+'\n\n'+'\n'.join(lines)+'\n')
     print(json.dumps(output['modes'],indent=2))
 
 

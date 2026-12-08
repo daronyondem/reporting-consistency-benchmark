@@ -1,6 +1,10 @@
 # Snowflake and ClickHouse reporting-consistency benchmark
 
-Reproducible source and evidence for a customer-territory reporting workload. The benchmark asks whether customer assignments and sales quotas remain consistent while reports continue through successful updates, a deliberately failed update, and a retry.
+[![Offline Reproducibility CI](https://github.com/daronyondem/reporting-consistency-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/daronyondem/reporting-consistency-benchmark/actions/workflows/ci.yml)
+[![Code License: Apache-2.0](https://img.shields.io/badge/Code_License-Apache_2.0-blue.svg)](LICENSE)
+[![Docs & Data License: CC BY 4.0](https://img.shields.io/badge/Docs_%26_Data-CC_BY_4.0-lightgrey.svg)](LICENSE-DOCS)
+
+Companion code, protocols, and preserved evidence for **Snowflake and ClickHouse Reporting-Consistency Benchmark**. The benchmark asks whether customer assignments and sales quotas remain consistent while reports continue through successful updates, a deliberately failed update, and a retry.
 
 The matched suite compares four implementations on the same synthetic data and request schedule:
 
@@ -11,9 +15,13 @@ The matched suite compares four implementations on the same synthetic data and r
 | ClickHouse publication coordination | 0 / 1,800 | 292.0 ms | 320.0 ms |
 | Snowflake independent-write control | 74 / 1,800 | 272.2 ms | 426.7 ms |
 
+![Consistent reporting through a failed business refresh](docs/figures/consistency-story-v3.svg)
+
 These are observations from three five-minute runs per configuration, with one deliberately failed two-table refresh per run. They are not production error probabilities. The correctness metric includes publication version; the technical report separates mixed business values from version-only mismatches. Timings include a client in Washington, network round trips to AWS us-east-1, connectors, and query execution. Hardware equivalence is not asserted.
 
 Snowflake's native transaction implementation kept reports consistent using an ordinary joined query. The tested ClickHouse publication design also kept reports consistent, using a publication ledger and pinned version filtering. Snowflake had the lower median against that coordinated implementation; ClickHouse had the lower p95 and faster sampled publication confirmation. One correct Snowflake report exceeded the two-second response target. The experiment does not establish an overall speed or cost winner.
+
+![Where the reporting consistency rule lives](docs/figures/consistency-architecture-v4.svg)
 
 ## Read the evidence
 
@@ -23,6 +31,7 @@ Snowflake's native transaction implementation kept reports consistent using an o
 - [Earlier coordinated benchmark](docs/coherent-report-performance-results-v1.md): six runs of the two coordinated designs, retained separately.
 - [Atomic publication probe](docs/atomic-publication-findings-v1.md) and [initial pilot](docs/pilot-results-v1.md): earlier evidence, including results favoring ClickHouse.
 - [Publication provenance](docs/publication-provenance.md): file hashes, historical source identifiers, and disclosed publication edits.
+- [Primary sources consulted](docs/sources.md): vendor transaction, consistency, connector, and pricing documentation referenced during design.
 
 ## Run locally without cloud credentials
 
@@ -30,8 +39,8 @@ The runtime uses Python 3.12 and the dependency versions in `uv.lock`. Install [
 
 ```sh
 uv sync --locked
-uv run --locked python -m unittest discover -s tests -v
 uv run --locked python scripts/territory_data.py --output data/territory_1m_v1
+uv run --locked python -m unittest discover -s tests -v
 uv run --locked python scripts/analyze_consistency_suite.py \
   --matrix results/consistency-suite/20260929T062909Z_matrix.json
 uv run --locked python scripts/analyze_consistency_telemetry.py \
@@ -39,7 +48,7 @@ uv run --locked python scripts/analyze_consistency_telemetry.py \
   results/consistency-suite/20260929T073254210510Z_clickhouse_telemetry.json
 ```
 
-These commands run local tests, regenerate the deterministic dataset and SQLite reference, and analyze preserved measurements. They do not contact either database. The analysis commands regenerate reports and analysis files; their generation timestamps can change. Run primary analysis before telemetry analysis to retain the report's appended reconciliation section.
+These commands generate the deterministic dataset and SQLite reference, run local contract and provenance tests, and re-verify preserved measurements. They do not contact either database. The analysis commands regenerate reports and analysis JSON files; `generated_at_utc` timestamps in `analysis-v1.json` update on regeneration. Run primary analysis before telemetry analysis to retain the report's appended reconciliation section.
 
 The matched suite contains one million sales, 100,000 customers, and 100 territories. Each run schedules two reports per second through four reader connections and one writer. Exact integer-cent values and independently calculated expected states support per-response correctness checks. All 7,200 report outcomes and 9,000 timed report SQL IDs are preserved.
 
@@ -68,9 +77,27 @@ Then follow the [matched-suite guide](docs/reproduce-consistency-suite.md) or [e
 | Path | Contents |
 |---|---|
 | `scripts/` | Deterministic data/reference generation, database adapters, workload runners, analysis, and figures |
-| `tests/` | Local correctness-contract and measurement checks |
-| `sql/` and `config/` | Setup templates and placeholder connection configuration |
+| `tests/` | Local correctness-contract, measurement, and provenance checks |
+| `sql/` and `config/` | Setup templates and example connection configuration |
 | `docs/` | Protocols, technical findings, reproduction instructions, and figures |
 | `results/` | Run records, incremental journals, telemetry, and analysis |
 
-The publication is a reviewed snapshot of the completed experiment. Measured source, frozen protocols, and the matched-suite evidence retain their original bytes. Private planning notes, editorial drafts, credentials, and local environments are outside this repository. Historical protocol statements about publication and budget describe the conditions when those protocols were declared.
+The publication is a reviewed snapshot of the completed experiment. All raw matched-suite and coordinated-benchmark run records and server telemetry captures retain their original bytes; disclosed post-measurement hardening and editorial updates are tracked in [publication-manifest.json](docs/publication-manifest.json). Credentials and local environments remain outside this repository. Historical protocol statements about trial budgets and execution bounds describe the conditions when those protocols were declared.
+
+## How to cite
+
+See [`CITATION.cff`](CITATION.cff) (or use GitHub's **Cite this repository** menu):
+
+```bibtex
+@misc{yondem2026reportingconsistency,
+  author = {Yondem, Daron},
+  title  = {Snowflake and ClickHouse Reporting-Consistency Benchmark},
+  year   = {2026},
+  url    = {https://github.com/daronyondem/reporting-consistency-benchmark}
+}
+```
+
+## License
+
+- **Code, SQL, and configuration (`scripts/`, `tests/`, `sql/`, `config/`, `pyproject.toml`):** Licensed under the [Apache License 2.0](LICENSE).
+- **Documentation, figures, and benchmark evidence (`docs/`, `README.md`, `results/`):** Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DOCS).

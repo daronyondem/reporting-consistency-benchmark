@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import time
 
+from check_connection import DEFAULT_CREDENTIALS, git_commit
 from run_correctness import safe_error
 from territory_data import digest, normalize, rows, verify_files
 from territory_platforms import ClickHouse, Snowflake, identifier
@@ -20,8 +21,9 @@ def quota(territory, state):
 
 
 class Recorder:
-    def __init__(self, record):
+    def __init__(self, record, credentials=DEFAULT_CREDENTIALS):
         self.record = record
+        self.credentials = credentials
         self.started = time.monotonic()
 
     def sql(self, connection, role, sql, allow_error=False):
@@ -36,7 +38,7 @@ class Recorder:
         except Exception as exc:
             event.update(status='error', error_type=type(exc).__name__,
                          error_code=getattr(exc, 'errno', getattr(exc, 'code', None)),
-                         error_message=safe_error(exc), query_id=getattr(exc, 'sfqid', None))
+                         error_message=safe_error(exc, self.credentials), query_id=getattr(exc, 'sfqid', None))
             if not allow_error:
                 raise
             return None
@@ -62,12 +64,13 @@ class Recorder:
         before = time.monotonic()
         try:
             result = connection.client.command(sql)
-            event.update(status='ok', query_id=result.query_id() if hasattr(result, 'query_id') else None)
+            qid = getattr(result, 'query_id', None)
+            event.update(status='ok', query_id=qid() if callable(qid) else qid)
             return True
         except Exception as exc:
             event.update(status='error', error_type=type(exc).__name__,
                          error_code=getattr(exc, 'errno', getattr(exc, 'code', None)),
-                         error_message=safe_error(exc))
+                         error_message=safe_error(exc, self.credentials))
             if not allow_error:
                 raise
             return False
@@ -89,6 +92,7 @@ def main():
     parser.add_argument('--platform', choices=['snowflake', 'clickhouse'], required=True)
     parser.add_argument('--data', type=Path, default=ROOT / 'data/territory_1m_v1')
     parser.add_argument('--prefix', required=True)
+    parser.add_argument('--credentials', type=Path, default=DEFAULT_CREDENTIALS)
     args = parser.parse_args()
     logging.disable(logging.CRITICAL)
     identifier(args.prefix)
@@ -119,24 +123,25 @@ def main():
               'protocol_sha256': digest(ROOT / 'docs/atomic-publication-protocol-v1.md'),
               'source_sha256': {p.name: digest(p) for p in (ROOT / 'scripts').glob('*.py')},
               'lockfile_sha256': digest(ROOT / 'uv.lock'),
-              'git_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+              'git_commit': git_commit(ROOT),
               'events': [], 'checks': [], 'batches': []}
-    rec = Recorder(record)
+    rec = Recorder(record, args.credentials)
     writer = reader = None
     sf = args.platform == 'snowflake'
     transaction_open = False
     try:
         if sf:
-            writer = Snowflake(args.prefix, query_tag='atomic_publication_capability_probe_v1')
+            writer = Snowflake(args.prefix, query_tag='atomic_publication_capability_probe_v1', credentials=args.credentials)
             monitor = rec.sql(writer, 'writer', "SHOW RESOURCE MONITORS LIKE 'BENCHMARK_PILOT_MONITOR'")
             record['monitor_before'] = monitor
             if not monitor or float(monitor[0][2]) >= 2:
                 raise RuntimeError('Monitor missing or two-credit preflight guard reached')
-            reader = Snowflake(args.prefix, suspend_on_close=False, query_tag='atomic_publication_probe_reader_v1')
+            reader = Snowflake(args.prefix, suspend_on_close=False, query_tag='atomic_publication_probe_reader_v1', credentials=args.credentials)
             record['version'] = rec.sql(writer, 'writer', 'SELECT CURRENT_VERSION(), CURRENT_REGION()')
             record['consistency'] = rec.sql(writer, 'writer', "SHOW PARAMETERS LIKE 'READ_CONSISTENCY_MODE' IN SESSION")
         else:
-            writer, reader = ClickHouse(args.prefix), ClickHouse(args.prefix)
+            writer = ClickHouse(args.prefix, credentials=args.credentials)
+            reader = ClickHouse(args.prefix, credentials=args.credentials)
             # Query-level sequential consistency applies to each SharedMergeTree read.
             reader.client.set_client_setting('select_sequential_consistency', 1)
             record['version'] = rec.sql(writer, 'writer', 'SELECT version()')
@@ -271,7 +276,7 @@ ON t.customer_id=s.customer_id WHEN MATCHED THEN UPDATE SET t.territory_id=s.ter
         record['status'] = 'passed'
     except Exception as exc:
         record.update(status='failed', error_type=type(exc).__name__,
-                      error_code=getattr(exc, 'errno', getattr(exc, 'code', None)), error_message=safe_error(exc))
+                      error_code=getattr(exc, 'errno', getattr(exc, 'code', None)), error_message=safe_error(exc, args.credentials))
     finally:
         if writer and transaction_open:
             try:
@@ -279,7 +284,7 @@ ON t.customer_id=s.customer_id WHEN MATCHED THEN UPDATE SET t.territory_id=s.ter
                 writer.execute('ROLLBACK')
                 record['emergency_rollback'] = 'ok'
             except Exception as exc:
-                record['emergency_rollback'] = safe_error(exc)
+                record['emergency_rollback'] = safe_error(exc, args.credentials)
         for role, client in [('reader', reader), ('writer', writer)]:
             if client:
                 try:
@@ -287,7 +292,7 @@ ON t.customer_id=s.customer_id WHEN MATCHED THEN UPDATE SET t.territory_id=s.ter
                     if role == 'writer':
                         record['cleanup_snapshot'] = getattr(client, 'cleanup_snapshot', None)
                 except Exception as exc:
-                    record.update(status='failed', cleanup_error=safe_error(exc))
+                    record.update(status='failed', cleanup_error=safe_error(exc, args.credentials))
                 record[role + '_operations'] = client.operations
         record['completed_at_utc'] = datetime.now(timezone.utc).isoformat()
         record['wall_seconds_not_performance_comparison'] = time.monotonic() - rec.started

@@ -1,9 +1,12 @@
 """Retry only the transaction capability check through the correct command API."""
 
+import argparse
 from datetime import datetime, timezone
 import json
 import logging
+from pathlib import Path
 
+from check_connection import DEFAULT_CREDENTIALS
 from probe_atomic_publication import ROOT, Recorder
 from territory_data import digest
 from territory_platforms import ClickHouse
@@ -11,6 +14,9 @@ from run_correctness import safe_error
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--credentials', type=Path, default=DEFAULT_CREDENTIALS)
+    args = parser.parse_args()
     logging.disable(logging.CRITICAL)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     record = {'kind': 'clickhouse_native_transaction_command_probe',
@@ -18,17 +24,17 @@ def main():
               'reason': 'Original query API appended FORMAT Native and produced syntax error 62; that did not establish server transaction support.',
               'source_sha256': {p.name: digest(p) for p in (ROOT / 'scripts').glob('*.py')},
               'events': [], 'status': 'running'}
-    rec = Recorder(record)
+    rec = Recorder(record, args.credentials)
     client = None
     began = False
     try:
-        client = ClickHouse('transaction_support_probe')
+        client = ClickHouse('transaction_support_probe', credentials=args.credentials)
         record['version'] = rec.sql(client, 'writer', 'SELECT version()')
         began = rec.command(client, 'BEGIN TRANSACTION', allow_error=True)
         record['native_begin_succeeded'] = began
         record['status'] = 'completed'
     except Exception as exc:
-        record.update(status='failed', error_message=safe_error(exc))
+        record.update(status='failed', error_message=safe_error(exc, args.credentials))
     finally:
         if client:
             if began:

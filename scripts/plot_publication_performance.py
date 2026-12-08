@@ -1,5 +1,6 @@
 """Plot every measured repetition; run in the separate plotting environment."""
 
+import argparse
 import json
 from pathlib import Path
 import platform
@@ -13,8 +14,12 @@ SOURCE = ROOT / 'results/publication-performance/analysis-v1.json'
 
 
 def main():
-    data = json.loads(SOURCE.read_text())
-    output = ROOT / 'docs/figures'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input', type=Path, default=SOURCE)
+    parser.add_argument('--output-dir', type=Path, default=ROOT / 'docs/figures')
+    args = parser.parse_args()
+    data = json.loads(args.input.read_text())
+    output = args.output_dir
     output.mkdir(exist_ok=True)
     colors = {'snowflake': '#1678a5', 'clickhouse': '#9c6500'}
     labels = {'snowflake': 'Snowflake', 'clickhouse': 'ClickHouse'}

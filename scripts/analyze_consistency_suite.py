@@ -159,6 +159,19 @@ def analyze(matrix_path):
         'comparisons':output['comparisons']},indent=2))
 
 
+def format_server_versions(observations):
+    parts = []
+    for platform, label in [('snowflake', 'Snowflake'), ('clickhouse', 'ClickHouse')]:
+        entries = []
+        for raw in observations.get(platform, []):
+            parsed = json.loads(raw)
+            row = parsed[0] if parsed and isinstance(parsed[0], list) else parsed
+            entries.append(f'{row[0]} ({row[1]})' if len(row) > 1 else str(row[0]))
+        if entries:
+            parts.append(f"{label} {', '.join(entries)}")
+    return '; '.join(parts)
+
+
 def write_report(output):
     def ms(n): return f'{n*1000:.1f}' if n is not None else 'unavailable'
     def pc(n): return f'{n*100:.2f}%' if n is not None else 'unavailable'
@@ -184,8 +197,8 @@ def write_report(output):
         'These are equal business operations and workload conditions, not identical SQL or hardware. '
         'The local client also performed light orchestration and file analysis; it was not an '
         'isolated paid load generator. Per-run client CPU and scheduling delay are recorded.', '',
-        f"Server versions stable within each platform across repetitions: **{output['server_versions_stable_within_platform']}**. "
-        f"Recorded values: `{output['server_version_observations']}`.", '',
+        f"Server versions stable within each platform across repetitions: **{output['server_versions_stable_within_platform']}** "
+        f"({format_server_versions(output['server_version_observations'])}).", '',
         '## Configurations and overall observations', '',
         '| Configuration | Incorrect / returned | Incorrect rate | Query errors / drops | Correct, fresh, under 2 s / offered | Median ms | p95 ms |',
         '|---|---:|---:|---:|---:|---:|---:|']
@@ -223,6 +236,7 @@ def write_report(output):
         'The failed batch and retry have identical business payloads. The earlier suite used '
         'a failed-only sentinel to exercise leakage after a different subsequent batch; its '
         'results are preserved separately and are not pooled into this error rate.', '',
+        '![Consistency error rates across configurations and phases](figures/consistency-errors-v1.svg)', '',
         '| Configuration | All-territory incorrect / returned | Single-territory incorrect / returned |',
         '|---|---:|---:|']
     for mode in DISPLAY:
@@ -274,6 +288,7 @@ def write_report(output):
         f"repetitions; the pooled reduction was **{pc(output['comparisons']['sf_pooled_median_reduction_vs_ch_publication'])}**. "
         'The overall table retains p95 as well. Speed claims apply to these complete application '
         'paths and configurations, with their correctness results beside them.', '',
+        '![Response time with and without publication coordination](figures/consistency-latency-v1.svg)', '',
         '## Interpretation and limits', '',
         'The independent Snowflake control separates the effect of multi-table coordination '
         'from a claim of inherently wrong database calculations. The useful product distinction '

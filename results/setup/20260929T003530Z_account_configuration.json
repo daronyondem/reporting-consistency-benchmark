@@ -2,14 +2,14 @@
   "kind": "account_configuration_confirmation",
   "is_benchmark_result": false,
   "recorded_at_utc": "2026-09-29T00:35:30.228144+00:00",
-  "user_reported": {
+  "console_observed": {
     "snowflake_edition": "Enterprise",
     "snowflake_trial_usd_remaining": 400,
     "snowflake_trial_usd_total": 400,
     "clickhouse_trial_credits_remaining": 300
   },
   "screenshot": {
-    "filename": "image-1790641846738-1.png",
+    "filename": "clickhouse-default-scaling-dialog.png",
     "sha256": "c19c1a80553f58a8dce04c4b423f961c5f97a86094c1e3f2bd8c48cd2555a9da",
     "platform": "clickhouse",
     "dialog": "Default scaling settings",
@@ -22,7 +22,7 @@
     "minimum_idle_minutes": 15
   },
   "limitations": [
-    "Balance values are user-reported displayed values and may lag accrued charges",
+    "Balance values are console-displayed values and may lag accrued charges",
     "Exact expiry and paid-billing state not supplied",
     "Default scaling applies when no schedule overrides it; no override is visible in supplied screenshots",
     "Snowflake compute SQL prepared, not executed"

@@ -7,9 +7,12 @@ __pycache__/
 .env.*
 !.env.example
 credentials.json
+*credentials*.json
+!config/credentials.example.json
 *.pem
 *.p8
 *.key
+*.der
 private/
 data/
 .coverage

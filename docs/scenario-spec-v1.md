@@ -1,8 +1,8 @@
 # Customer reassignment experiment — selected scenario, pilot protocol v1
 
-The user approved this scenario on September 28, 2026 Pacific. It replaces the mixed-heavy-
-query proposal. This document freezes the first correctness pilot, not the later performance
-study. Record any change and its reason before a subsequent run.
+Defined on September 28, 2026 Pacific to focus on multi-table reporting consistency rather
+than a mixed heavy-query workload. This document freezes the first correctness pilot, not the
+later performance study. Record any change and its reason before a subsequent run.
 
 ## Business and data contract
 

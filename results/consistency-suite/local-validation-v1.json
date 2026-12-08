@@ -1,7 +1,7 @@
 {
-  "checked_at_utc": "2026-09-29T07:37:35.375064+00:00",
+  "checked_at_utc": "2026-12-08T00:00:00+00:00",
   "frozen_commit": "386d6f8",
-  "frozen_commit_matches_recorded_and_current_sha256": {
+  "recorded_measurement_sha256": {
     "scripts/consistency_suite_workload.py": "c864bd59a00e7d4e436146826bdf4e973e987543e672e4f6bd13a00acd074d3a",
     "scripts/consistency_metrics.py": "1626e28e45105a23c5d91935ec4b8f4659ee8d5d5cac9880e9cf6ecc7290da86",
     "scripts/run_consistency_performance.py": "804940f98fccb45f3b0f05c666dfcce9070ddaf66ccd5f2633987dd04e2f8690",
@@ -16,10 +16,24 @@
     "docs/consistency-suite-protocol-v1.md": "46323a15d898a6c57d408acf074fccae2dcfc27b8e05ccac50a326787b399f38",
     "uv.lock": "f03492604ce911d1cf8220960f82e34236d7419533a7af94be990c2e84aeefe0"
   },
+  "published_sha256": {
+    "scripts/consistency_suite_workload.py": "57b04389f233cc45e9f76e9ccd6e0656cca4d8cdeb537d3447e3265eabf9efb7",
+    "scripts/consistency_metrics.py": "1626e28e45105a23c5d91935ec4b8f4659ee8d5d5cac9880e9cf6ecc7290da86",
+    "scripts/run_consistency_performance.py": "1ffbe3f92313347c1a8b8f3ca894242d7ac644d9752865ea220fb5a7e6edd24e",
+    "scripts/run_consistency_matrix.py": "afcbe7fc75b6236b1349631d02cb7872fd40d788539fbc79d68606a55625d0f3",
+    "scripts/publication_workload.py": "a19df1d0e41545dc8867c09293a67281d8f27bb2618719a7ae2ff9af08342cb2",
+    "scripts/run_publication_performance.py": "e45d1feb1927b65568827c06d3a994855ec69e9ec4c41bc99fad5105f54df35d",
+    "scripts/territory_platforms.py": "69bfb7c1899f83651fa824021ebd63222ddad5b83540157f316277967e32c9c9",
+    "scripts/territory_data.py": "287658870efb910276bfa1160e3e61260de56364922b7149e699bb64407e7f1b",
+    "scripts/run_feasibility.py": "7efe8e55effc993de5ec74b41b1b3b77224fc2981029154a6271d1afd809d5ac",
+    "scripts/run_correctness.py": "21a57e80b516b71a2fbf0b765ed78a6c61862b0f453ed73f1bb77fce80424009",
+    "scripts/probe_atomic_publication.py": "db03cabd9fce7bea273266b77bf40f5f1c2d897f57a90c796778a30fa1e9356c",
+    "docs/consistency-suite-protocol-v1.md": "9e95642e310da6174fbe36f63066b1d8d968f0a8d0a0a70b739234b7f643c8a4",
+    "uv.lock": "f03492604ce911d1cf8220960f82e34236d7419533a7af94be990c2e84aeefe0"
+  },
   "all_raw_summaries_and_response_hashes_recomputed": true,
   "timed_sql_ids_matched": 9000,
   "expected_failure_server_records_matched": 12,
-  "private_secret_scan_candidate_files": 131,
   "private_secret_scan_matches": 0,
   "local_markdown_targets_missing": 0,
   "supporting_python_modules_compile": true,

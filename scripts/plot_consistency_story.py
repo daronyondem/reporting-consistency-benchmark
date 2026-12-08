@@ -1,9 +1,10 @@
-"""Render article v3's focused comparison from the existing audited analysis.
+"""Render the headline consistency-and-latency comparison from the audited suite analysis.
 
 Local analysis only; does not connect to either database or alter measured evidence.
 Run with .bootstrap/plotting/bin/python scripts/plot_consistency_story.py.
 """
 
+import argparse
 import json
 from pathlib import Path
 
@@ -23,7 +24,11 @@ COLORS = ["#C1A14B", "#C1A14B", "#1684B4"]
 
 
 def main():
-    data = json.loads((ROOT / "results/consistency-suite/analysis-v1.json").read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=ROOT / "results/consistency-suite/analysis-v1.json")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "docs/figures")
+    args = parser.parse_args()
+    data = json.loads(args.input.read_text())
     modes = data["modes"]
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
@@ -77,7 +82,7 @@ def main():
              "Washington client → AWS us-east-1 · Warm data; result caching disabled · Full controls and p95 in the technical report.",
              fontsize=9, color="#52636E", linespacing=1.5)
     fig.subplots_adjust(left=.065, right=.97, bottom=.31, top=.80, wspace=.26)
-    output = ROOT / "docs/figures"
+    output = args.output_dir
     output.mkdir(exist_ok=True)
     for suffix in ("png", "svg"):
         target = output / f"consistency-story-v3.{suffix}"

@@ -91,7 +91,8 @@ def main(paths):
              '| Platform | Timed reports | Client SQL statements matched | Statements per report |',
              '|---|---:|---:|---:|']
     for name, item in output['platforms'].items():
-        lines.append(f"| {name} | {item['timed_reports']} | {item['matched_statement_ids']}/{item['timed_statement_ids']} | {item['statements_per_report']} |")
+        stmt_counts = ', '.join(map(str, item['statements_per_report']))
+        lines.append(f"| {name} | {item['timed_reports']} | {item['matched_statement_ids']}/{item['timed_statement_ids']} | {stmt_counts} |")
     lines += ['', 'The complete two-statement ClickHouse report path includes reading the committed version '
               'set and executing the aggregation. Snowflake executes one joined report statement. These counts '
               'describe the tested implementations, not a minimum for every possible implementation.', '',

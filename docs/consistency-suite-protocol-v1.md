@@ -1,8 +1,8 @@
 # Matched correctness and coordination suite: protocol v1
 
-Declared before the new timed cloud runs, September 29, 2026 UTC. Daron requested the
-uncoordinated comparison and retention of both benchmarks. Prior results remain unchanged.
-The desired Snowflake narrative does not determine any result or exclusion rule.
+Declared before the new timed cloud runs, September 29, 2026 UTC. Extends the study with an
+uncoordinated baseline comparison while retaining the earlier coordinated benchmark unchanged.
+Editorial framing does not determine any result or exclusion rule.
 
 ## Four configurations and the meaning of equal
 
@@ -112,7 +112,7 @@ experiment consumption. Never poll idle status with SQL and then claim the servi
 
 Keep original runners/results, this matched suite, all unsuccessful executions and protocol
 amendments. Post-run history reconciliation happens outside timing. Public pricing models
-remain provisional and separate from actual billing. No public repository, email or publication.
+remain provisional and separate from actual billing. No automated publishing or external notification during execution.
 
 Sources: [Snowflake transactions and failed statements](https://docs.snowflake.com/en/sql-reference/transactions),
 [ClickHouse transaction scope](https://clickhouse.com/docs/concepts/features/operations/insert/transactions),

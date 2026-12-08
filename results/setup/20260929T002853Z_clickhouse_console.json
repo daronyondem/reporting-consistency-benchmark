@@ -1,9 +1,9 @@
 {
-  "kind": "user_supplied_console_screenshot_observation",
+  "kind": "console_configuration_observation",
   "is_benchmark_result": false,
   "recorded_at_utc": "2026-09-29T00:28:53.853624+00:00",
   "platform": "clickhouse",
-  "source_filename": "image-1790641635813-1.png",
+  "source_filename": "clickhouse-console-scaling-summary.png",
   "source_sha256": "fc8e41548d325f3277a3029699f0d623392a0f532b66371116062ab95b7fd857",
   "observed": {
     "service_status": "Running",

@@ -16,12 +16,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--platform', choices=['snowflake', 'clickhouse'], required=True)
     parser.add_argument('--allow-compute', action='store_true', help='Allow standard Snowflake compute for metadata SELECTs, then suspend it')
+    parser.add_argument('--credentials', type=Path, default=DEFAULT_CREDENTIALS)
     args = parser.parse_args()
     logging.disable(logging.CRITICAL)
     record = {'kind': 'post_pilot_telemetry', 'platform': args.platform,
               'started_at_utc': datetime.now(timezone.utc).isoformat(), 'queries': [],
               'allow_compute': args.allow_compute}
-    c = read_credentials(DEFAULT_CREDENTIALS)[args.platform]
+    c = read_credentials(args.credentials)[args.platform]
     if args.platform == 'snowflake':
         import snowflake.connector
         connection = snowflake.connector.connect(
@@ -56,7 +57,7 @@ ORDER BY START_TIME''',
                         item.update(status='passed', query_id=cur.sfqid,
                                     columns=[col[0] for col in cur.description], rows=cur.fetchall())
                 except Exception as exc:
-                    item.update(status='failed', message=safe_error(exc), error_code=getattr(exc,'errno',None))
+                    item.update(status='failed', message=safe_error(exc, args.credentials), error_code=getattr(exc,'errno',None))
                 record['queries'].append(item)
         finally:
             try:
@@ -95,7 +96,7 @@ ORDER BY query_start_time_microseconds LIMIT 2000'''
             record['queries'].append({'sql':sql, 'query_id':result.query_id, 'columns':result.column_names,
                                       'rows':result.result_set, 'status':'passed'})
         except Exception as exc:
-            record['error'] = safe_error(exc)
+            record['error'] = safe_error(exc, args.credentials)
         finally:
             connection.close()
     record['completed_at_utc'] = datetime.now(timezone.utc).isoformat()

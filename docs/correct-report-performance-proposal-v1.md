@@ -1,6 +1,6 @@
 # Performance and cost of correct territory reporting
 
-Proposal following Daron's acceptance of the atomic-publication customer scenario,
+Proposal following validation of the atomic-publication customer scenario,
 September 28 Pacific / September 29 UTC. This document defines the next measurement
 direction. No additional cloud run was executed to prepare it; execution details must
 be frozen before measurement. Existing capability and speed findings remain unchanged.

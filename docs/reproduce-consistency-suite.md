@@ -94,7 +94,7 @@ Query-log/billing lag and unavailable fields are recorded. Telemetry can resume 
 standard compute or extend ClickHouse's idle tail; it belongs to experiment consumption.
 The runner suspends Snowflake standard compute on exit and never uses Interactive compute.
 ClickHouse retains its observed 15-minute idle setting. Retained tables can incur storage
-charges after compute stops. No subscription, GitHub remote, publication or email is created.
+charges after compute stops. The runner makes no subscription or service-tier changes.
 
 ## Interpreting the two tests together
 

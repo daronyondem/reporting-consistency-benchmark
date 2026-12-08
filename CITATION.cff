@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Snowflake and ClickHouse Reporting-Consistency Benchmark"
+message: "If you use or reference this benchmark, dataset generator, or preserved evidence, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Yondem
+    given-names: Daron
+repository-code: "https://github.com/daronyondem/reporting-consistency-benchmark"
+url: "https://github.com/daronyondem/reporting-consistency-benchmark"
+abstract: >-
+  Reproducible reporting-consistency and coordination benchmark comparing
+  Snowflake native multi-table transactions, ClickHouse application-level
+  publication coordination, and uncoordinated independent-write controls on a
+  concurrent customer-territory reporting workload.
+keywords:
+  - snowflake
+  - clickhouse
+  - benchmark
+  - transactions
+  - data-consistency
+  - analytics
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-08"
+preferred-citation:
+  type: generic
+  title: "Snowflake and ClickHouse Reporting-Consistency Benchmark"
+  authors:
+    - family-names: Yondem
+      given-names: Daron
+  year: 2026
+  url: "https://github.com/daronyondem/reporting-consistency-benchmark"

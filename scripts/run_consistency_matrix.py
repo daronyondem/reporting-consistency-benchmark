@@ -1,10 +1,13 @@
 """Run all 12 predeclared configurations; retain correctness failures as results."""
 
+import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
 import subprocess
 import sys
+
+from check_connection import DEFAULT_CREDENTIALS
 
 ROOT = Path(__file__).resolve().parents[1]
 ORDER = [
@@ -15,6 +18,10 @@ ORDER = [
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--data', type=Path, default=ROOT/'data/territory_1m_v1')
+    parser.add_argument('--credentials', type=Path, default=DEFAULT_CREDENTIALS)
+    args = parser.parse_args()
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     record = {'kind':'consistency_suite_matrix', 'started_at_utc':datetime.now(timezone.utc).isoformat(),
               'order':ORDER, 'runs':[], 'status':'running'}
@@ -24,7 +31,8 @@ def main():
     for mode, rep in ORDER:
         prefix = f'csuite_{stamp.lower()}_{mode}_{rep}'
         command = [sys.executable,str(ROOT/'scripts/run_consistency_performance.py'),
-                   '--mode',mode,'--repetition',str(rep),'--prefix',prefix]
+                   '--mode',mode,'--repetition',str(rep),'--prefix',prefix,
+                   '--data',str(args.data),'--credentials',str(args.credentials)]
         started = datetime.now(timezone.utc).isoformat()
         print(json.dumps({'event':'matrix_run_start','mode':mode,'repetition':rep,'prefix':prefix}),flush=True)
         try:
@@ -35,11 +43,11 @@ def main():
                 from territory_platforms import Snowflake
                 from run_correctness import safe_error
                 try:
-                    cleanup = Snowflake('consistency_timeout_cleanup')
+                    cleanup = Snowflake('consistency_timeout_cleanup', credentials=args.credentials)
                     cleanup.close()
                     record['timeout_cleanup'] = cleanup.cleanup_snapshot
                 except Exception as exc:
-                    record['timeout_cleanup_error'] = safe_error(exc)
+                    record['timeout_cleanup_error'] = safe_error(exc, args.credentials)
         record['runs'].append({'mode':mode,'repetition':rep,'prefix':prefix,
                                'started_at_utc':started,'completed_at_utc':datetime.now(timezone.utc).isoformat(),
                                'exit_code':code})

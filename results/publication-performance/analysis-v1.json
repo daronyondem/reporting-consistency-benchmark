@@ -1,6 +1,6 @@
 {
   "kind": "publication_performance_analysis",
-  "generated_at_utc": "2026-09-29T02:46:29.265339+00:00",
+  "generated_at_utc": "2026-12-08T19:51:38.458450+00:00",
   "matrix": "results/publication-performance/20260929T021444Z_matrix.json",
   "matrix_sha256": "8d5fd6387cd6bab0eb808e56867493bdda6ba894bf86f33a0bf9a06b3f99d465",
   "evidence": [
@@ -1439,8 +1439,8 @@
   },
   "compute_cost_model": {
     "scope": "900 seconds of warm continuous serving; compute only; not account invoices or all-in workload cost",
-    "price_evidence_sha256": "28354d9ede2f51cf247c3527fbf71b4e1368d52ee67a452819e67afd4f7ec4b6",
-    "clickhouse_plan_status": "unverified; asked user asynchronously",
+    "price_evidence_sha256": "fb10cf1f23bc86e3ffcfcf4b40dc503cc89eabab999419a763e22304506c5313",
+    "clickhouse_plan_status": "unverified; trial console tier not confirmed",
     "snowflake_rate_usd_per_hour": 4.05,
     "clickhouse_enterprise_scenario_rate_usd_per_hour": 1.5612,
     "snowflake_usd": 1.0125,

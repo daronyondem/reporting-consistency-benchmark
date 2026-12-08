@@ -1,6 +1,6 @@
 {
   "kind": "consistency_suite_analysis",
-  "generated_at_utc": "2026-09-29T07:32:54.438532+00:00",
+  "generated_at_utc": "2026-12-08T19:51:38.173753+00:00",
   "matrix": "results/consistency-suite/20260929T062909Z_matrix.json",
   "matrix_sha256": "f16b8659ae7aaeb1fc209892238832b71b5e850f56ce0890f1a54109d95a1d17",
   "critical_source_hashes_verified_equal": [

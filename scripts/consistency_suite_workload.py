@@ -3,6 +3,7 @@
 from pathlib import Path
 import time
 
+from check_connection import DEFAULT_CREDENTIALS
 from publication_workload import PublicationWorkload, sql_report
 from probe_atomic_publication import quota
 from run_correctness import safe_error
@@ -17,10 +18,10 @@ MODES = {
 
 
 class ConsistencyWorkload(PublicationWorkload):
-    def __init__(self, mode, prefix, run_id, reader=False):
+    def __init__(self, mode, prefix, run_id, reader=False, credentials=DEFAULT_CREDENTIALS):
         self.mode = mode
         self.coordinated = mode in ('sf_transaction', 'ch_publication')
-        super().__init__(MODES[mode], prefix, run_id, reader=reader)
+        super().__init__(MODES[mode], prefix, run_id, reader=reader, credentials=credentials)
         if self.sf:
             # Explicit in both SF arms; BEGIN overrides it for the transaction arm.
             self.db.execute('ALTER SESSION SET AUTOCOMMIT = TRUE')
@@ -85,7 +86,7 @@ ON t.customer_id=s.customer_id WHEN MATCHED THEN UPDATE SET t.territory_id=s.ter
                     step('injected_failure', lambda:self.db.execute(sql))
                 except Exception as exc:
                     code = getattr(exc,'errno',getattr(exc,'code',None))
-                    result['injected_error'] = {'code':code,'message':safe_error(exc),
+                    result['injected_error'] = {'code':code,'message':safe_error(exc, getattr(self, 'credentials', DEFAULT_CREDENTIALS)),
                                                 'query_id':getattr(exc,'sfqid',None),'sql':sql}
                     self.db.operations.append({'expected_failure':result['injected_error']})
                     if code != (904 if self.sf else 16):

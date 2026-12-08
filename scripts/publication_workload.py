@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from check_connection import DEFAULT_CREDENTIALS
 from probe_atomic_publication import quota
 from run_correctness import safe_error
 from territory_data import normalize, rows, verify_files
@@ -40,11 +41,12 @@ GROUP BY c.territory_id,q.quota_cents,q.{quota_version} ORDER BY c.territory_id'
 
 
 class PublicationWorkload:
-    def __init__(self, platform, prefix, run_id, reader=False):
+    def __init__(self, platform, prefix, run_id, reader=False, credentials=DEFAULT_CREDENTIALS):
         self.sf = platform == 'snowflake'
         self.reader = reader
-        self.db = (Snowflake(prefix, suspend_on_close=not reader, query_tag=run_id)
-                   if self.sf else ClickHouse(prefix))
+        self.credentials = credentials
+        self.db = (Snowflake(prefix, suspend_on_close=not reader, query_tag=run_id, credentials=credentials)
+                   if self.sf else ClickHouse(prefix, credentials=credentials))
         if not self.sf:
             self.db.client.set_client_setting('select_sequential_consistency', 1)
             self.db.client.set_client_setting('log_comment', run_id)
@@ -109,7 +111,7 @@ ON t.customer_id=s.customer_id WHEN MATCHED THEN UPDATE SET t.territory_id=s.ter
                     self.db.execute(sql)
                 except Exception as exc:
                     code = getattr(exc,'errno',getattr(exc,'code',None))
-                    result['injected_error'] = {'code':code,'message':safe_error(exc),'query_id':getattr(exc,'sfqid',None),'sql':sql}
+                    result['injected_error'] = {'code':code,'message':safe_error(exc, getattr(self, 'credentials', DEFAULT_CREDENTIALS)),'query_id':getattr(exc,'sfqid',None),'sql':sql}
                     self.db.operations.append({'expected_failure':result['injected_error']})
                     if code != (904 if self.sf else 16):
                         raise

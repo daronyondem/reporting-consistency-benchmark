@@ -1,0 +1,50 @@
+name: Offline Reproducibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify dataset, provenance, and saved results (Python 3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync locked runtime dependencies
+        run: uv sync --locked
+
+      - name: Generate deterministic dataset and SQLite oracle
+        run: uv run --locked python scripts/territory_data.py --output data/territory_1m_v1
+
+      - name: Run unit, contract, and SHA-256 provenance tests
+        run: uv run --locked python -m unittest discover -s tests -v
+
+      - name: Recompute 12-run matched consistency suite and server reconciliation
+        run: |
+          uv run --locked python scripts/analyze_consistency_suite.py \
+            --matrix results/consistency-suite/20260929T062909Z_matrix.json
+          uv run --locked python scripts/analyze_consistency_telemetry.py \
+            results/consistency-suite/20260929T073254208192Z_snowflake_telemetry.json \
+            results/consistency-suite/20260929T073254210510Z_clickhouse_telemetry.json
+
+      - name: Recompute 6-run coordinated benchmark and server verification
+        run: |
+          uv run --locked python scripts/analyze_publication_performance.py \
+            --matrix results/publication-performance/20260929T021444Z_matrix.json
+          uv run --locked python scripts/analyze_publication_telemetry.py \
+            results/publication-performance/20260929T024642130224Z_snowflake_telemetry.json \
+            results/publication-performance/20260929T024642131879Z_clickhouse_telemetry.json
+
+      - name: Verify regenerated Markdown reports match committed docs
+        run: git diff --exit-code docs/consistency-suite-results-v1.md docs/coherent-report-performance-results-v1.md

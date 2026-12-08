@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import time
 
-from check_connection import read_credentials, DEFAULT_CREDENTIALS
+from check_connection import read_credentials, DEFAULT_CREDENTIALS, ROOT
 from territory_data import rows, query
 
 WAREHOUSE = 'BENCHMARK_STANDARD_WH'
@@ -17,9 +17,9 @@ def identifier(value):
 
 
 class ClickHouse:
-    def __init__(self, prefix):
+    def __init__(self, prefix, credentials=DEFAULT_CREDENTIALS):
         import clickhouse_connect
-        c = read_credentials(DEFAULT_CREDENTIALS)['clickhouse']
+        c = read_credentials(credentials)['clickhouse']
         self.client = clickhouse_connect.get_client(
             host=c['host'], port=int(c.get('port', 8443)), username=c['username'], password=c['password'],
             secure=True, verify=True, connect_timeout=15, send_receive_timeout=40,
@@ -82,9 +82,10 @@ territory_id UInt16, version UInt64) ENGINE=ReplacingMergeTree(version) ORDER BY
 
 
 class Snowflake:
-    def __init__(self, prefix, suspend_on_close=True, query_tag='territory_correctness_not_benchmark'):
+    def __init__(self, prefix, suspend_on_close=True, query_tag='territory_correctness_not_benchmark',
+                 credentials=DEFAULT_CREDENTIALS):
         import snowflake.connector
-        c = read_credentials(DEFAULT_CREDENTIALS)['snowflake']
+        c = read_credentials(credentials)['snowflake']
         self.client = snowflake.connector.connect(
             account=c['account'], user=c['user'], role=c['role'], authenticator='SNOWFLAKE_JWT',
             private_key_file=str(Path(c['private_key_file']).expanduser()),
@@ -97,12 +98,12 @@ class Snowflake:
         self.operations = []
         self.suspend_on_close = suspend_on_close
 
-    def execute(self, sql):
+    def execute(self, sql, logged_sql=None):
         start = time.monotonic()
         with self.client.cursor() as cur:
             cur.execute(sql)
             result = cur.fetchall()
-            self.operations.append({'sql': sql, 'query_id': cur.sfqid,
+            self.operations.append({'sql': logged_sql or sql, 'query_id': cur.sfqid,
                                     'elapsed_seconds': time.monotonic() - start})
         return result
 
@@ -119,8 +120,15 @@ territory_id NUMBER(6,0), version NUMBER(18,0)) DATA_RETENTION_TIME_IN_DAYS=0'''
 
     def load(self, directory):
         for name in ('customers', 'sales'):
-            path = str((Path(directory) / f'{name}.csv.gz').resolve()).replace("'", "''")
-            self.execute(f"PUT 'file://{path}' @{self.base}_stage/{name}/ AUTO_COMPRESS=FALSE OVERWRITE=FALSE")
+            resolved = (Path(directory) / f'{name}.csv.gz').resolve()
+            path = str(resolved).replace("'", "''")
+            if resolved.is_relative_to(ROOT):
+                display = '<BENCHMARK_ROOT>/' + resolved.relative_to(ROOT).as_posix()
+            else:
+                display = f'<LOCAL_DATA_DIR>/{name}.csv.gz'
+            stage_target = f"@{self.base}_stage/{name}/ AUTO_COMPRESS=FALSE OVERWRITE=FALSE"
+            self.execute(f"PUT 'file://{path}' {stage_target}",
+                         logged_sql=f"PUT 'file://{display}' {stage_target}")
             self.execute(f'''COPY INTO {self.base}_{name} FROM @{self.base}_stage/{name}/
 FILE_FORMAT=(TYPE=CSV COMPRESSION=GZIP FIELD_DELIMITER=',' SKIP_HEADER=0)
 ON_ERROR=ABORT_STATEMENT PURGE=TRUE''')

@@ -1,12 +1,23 @@
 [project]
 name = "snowflake-clickhouse-benchmark"
 version = "0.1.0"
-description = "Reproducible setup and evidence for an interactive analytics experiment"
+description = "Reproducible reporting-consistency and coordination benchmark comparing Snowflake and ClickHouse"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Daron Yondem" },
+]
+keywords = ["snowflake", "clickhouse", "benchmark", "consistency", "transactions", "analytics"]
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "clickhouse-connect",
     "snowflake-connector-python",
 ]
+
+[project.urls]
+Homepage = "https://github.com/daronyondem/reporting-consistency-benchmark"
+Repository = "https://github.com/daronyondem/reporting-consistency-benchmark"
+Issues = "https://github.com/daronyondem/reporting-consistency-benchmark/issues"
 
 [tool.uv]
 package = false

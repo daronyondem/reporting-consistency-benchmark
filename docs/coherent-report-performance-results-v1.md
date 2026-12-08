@@ -39,6 +39,8 @@ Snowflake had the lower median in 3/3 paired repetitions and the lower p95 in 0/
 
 Publication figures are observational upper bounds from 1 Hz primary reports and two consecutive confirmations. They are not exact commit or visibility latencies. Failed-attempt-to-retry confirmation also includes the deliberately scheduled 10 s retry interval; correct old reports remained allowed during that period, so it is not an outage-duration metric.
 
+![Coherent territory and quota reports across all three repetitions](figures/coherent-report-performance-v1.svg)
+
 ## Query shape and phase detail
 
 | Shape | Snowflake median / p95 ms | ClickHouse median / p95 ms |
@@ -93,8 +95,8 @@ No sizing search, saturation test, long-term compaction/retention study, same-re
 
 | Platform | Timed reports | Client SQL statements matched | Statements per report |
 |---|---:|---:|---:|
-| snowflake | 1800 | 1800/1800 | [1] |
-| clickhouse | 1800 | 3600/3600 | [2] |
+| snowflake | 1800 | 1800/1800 | 1 |
+| clickhouse | 1800 | 3600/3600 | 2 |
 
 The complete two-statement ClickHouse report path includes reading the committed version set and executing the aggregation. Snowflake executes one joined report statement. These counts describe the tested implementations, not a minimum for every possible implementation.
 

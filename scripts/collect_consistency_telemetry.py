@@ -6,6 +6,7 @@ import json
 import logging
 from pathlib import Path
 
+from check_connection import DEFAULT_CREDENTIALS
 from publication_workload import PublicationWorkload
 from run_correctness import safe_error
 from territory_data import digest
@@ -17,6 +18,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--platform',choices=['snowflake','clickhouse'],required=True)
     parser.add_argument('--matrix',type=Path,required=True)
+    parser.add_argument('--credentials',type=Path,default=DEFAULT_CREDENTIALS)
     args=parser.parse_args()
     matrix=json.loads(args.matrix.read_text())
     if matrix['status'] not in ('completed','stopped_after_failure'):
@@ -28,7 +30,7 @@ def main():
             'matrix':str(args.matrix),'matrix_sha256':digest(args.matrix),'queries':[]}
     client=None
     try:
-        client=PublicationWorkload(args.platform,'csuite_telemetry','consistency_post_matrix_telemetry')
+        client=PublicationWorkload(args.platform,'csuite_telemetry','consistency_post_matrix_telemetry',credentials=args.credentials)
         if args.platform=='snowflake':
             monitors=client.db.execute("SHOW RESOURCE MONITORS LIKE 'BENCHMARK_PILOT_MONITOR'")
             record['monitor_before']=monitors
@@ -85,15 +87,15 @@ ORDER BY host,metric'''),
                     result=client.db.client.query(sql)
                     item.update(status='passed',query_id=result.query_id,columns=result.column_names,rows=result.result_set)
             except Exception as exc:
-                item.update(status='failed',error_code=getattr(exc,'errno',getattr(exc,'code',None)),error_message=safe_error(exc))
+                item.update(status='failed',error_code=getattr(exc,'errno',getattr(exc,'code',None)),error_message=safe_error(exc,args.credentials))
             record['queries'].append(item)
-    except Exception as exc:record['error_message']=safe_error(exc)
+    except Exception as exc:record['error_message']=safe_error(exc,args.credentials)
     finally:
         if client:
             try:
                 client.close()
                 record['cleanup_snapshot']=getattr(client.db,'cleanup_snapshot',None)
-            except Exception as exc:record['cleanup_error']=safe_error(exc)
+            except Exception as exc:record['cleanup_error']=safe_error(exc,args.credentials)
         record['completed_at_utc']=datetime.now(timezone.utc).isoformat()
         path=ROOT/'results/consistency-suite'/f'{stamp}_{args.platform}_telemetry.json'
         path.write_text(json.dumps(record,indent=2,default=str)+'\n')

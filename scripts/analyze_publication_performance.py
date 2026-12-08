@@ -160,6 +160,7 @@ def analyze(matrix_path):
             'confirmations. They are not exact commit or visibility latencies. Failed-attempt-to-retry confirmation '
             'also includes the deliberately scheduled 10 s retry interval; correct old reports remained allowed during '
             'that period, so it is not an outage-duration metric.','',
+            '![Coherent territory and quota reports across all three repetitions](figures/coherent-report-performance-v1.svg)','',
             '## Query shape and phase detail','',
             '| Shape | Snowflake median / p95 ms | ClickHouse median / p95 ms |','|---|---:|---:|']
     for shape in ('all_territories','one_territory'):

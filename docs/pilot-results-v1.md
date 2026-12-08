@@ -33,7 +33,9 @@ arrived within the provisional two-second target measured from their scheduled s
 
 ### Client-visible median response times
 
-Each row pools 40 observations across baseline and post-submission phases of a single run.
+Each row pools 40 observations across baseline and post-submission phases of a single run
+(`response_seconds` excluding ~0–12 ms client scheduler delay; the later multi-run suites report
+`response_from_schedule_seconds` inclusive of scheduler delay).
 Phase-specific summaries and individual requests remain in the raw evidence.
 
 | Report family | Snowflake, ms | ClickHouse, ms |
@@ -72,9 +74,10 @@ preserved; later server logs contain the insert history. Read-result correctness
 - Counts and medians are descriptive; no stable p99 or production reliability claims.
 - Current evidence supports feasibility and correctness, not a favorable Snowflake headline.
 
-Next: retain the selected business scenario; assess a 10M-row feasibility size, inspect plans,
+Next (recorded at pilot completion): retain the selected business scenario; assess a 10M-row feasibility size, inspect plans,
 evaluate appropriate native tuning, and freeze repeated/interleaved runs and cost accounting
-before a final article. Preserve results that favor ClickHouse or show both meeting the target.
+before final publication. Preserve results that favor ClickHouse or show both meeting the target.
+*(Subsequent stages prioritized two-table consistency and failure coordination on the 1M-row dataset — see [atomic publication findings](atomic-publication-findings-v1.md) and [matched-suite results](consistency-suite-results-v1.md).)*
 
 ## Source files
 

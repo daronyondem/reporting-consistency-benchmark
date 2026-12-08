@@ -8,7 +8,7 @@ One million immutable sales, 100,000 customers and 100 territories; three 300-se
 
 Existing Enterprise standard Gen2 XS Snowflake and two fixed 16 GiB / 4 vCPU ClickHouse replicas in AWS us-east-1, accessed from a Mac in Washington. Warm data, disabled result caches, synchronous ClickHouse inserts and sequential-consistency reads in both CH modes. These are equal business operations and workload conditions, not identical SQL or hardware. The local client also performed light orchestration and file analysis; it was not an isolated paid load generator. Per-run client CPU and scheduling delay are recorded.
 
-Server versions stable within each platform across repetitions: **True**. Recorded values: `{'snowflake': ['[["10.35.101", "AWS_US_EAST_1"]]'], 'clickhouse': ['[["26.4.1.2359"]]']}`.
+Server versions stable within each platform across repetitions: **True** (Snowflake 10.35.101 (AWS_US_EAST_1); ClickHouse 26.4.1.2359).
 
 ## Configurations and overall observations
 
@@ -35,6 +35,8 @@ Snowflake transaction uses BEGIN, the two DML statements, then COMMIT; on the in
 Cells show incorrect/returned and the corresponding percentage. Phase boundaries use scheduled arrival time, so requests near an update boundary can span it. There was one deliberately failed attempt among five attempts per run; the overall percentage depends on this chosen schedule and the 50/50 report mix. Short inconsistent windows can fall between observations at this load. Reports during one failure episode are correlated; they are not independent Bernoulli trials for a population confidence interval. Zero observed errors does not prove that every possible interleaving is safe.
 
 The failed batch and retry have identical business payloads. The earlier suite used a failed-only sentinel to exercise leakage after a different subsequent batch; its results are preserved separately and are not pooled into this error rate.
+
+![Consistency error rates across configurations and phases](figures/consistency-errors-v1.svg)
 
 | Configuration | All-territory incorrect / returned | Single-territory incorrect / returned |
 |---|---:|---:|
@@ -94,6 +96,8 @@ Pooled median increase: **61.40%**. This compares contemporary runs of the same 
 
 Snowflake transaction had the lower median than ClickHouse publication in **3/3** repetitions; the pooled reduction was **6.72%**. The overall table retains p95 as well. Speed claims apply to these complete application paths and configurations, with their correctness results beside them.
 
+![Response time with and without publication coordination](figures/consistency-latency-v1.svg)
+
 ## Interpretation and limits
 
 The independent Snowflake control separates the effect of multi-table coordination from a claim of inherently wrong database calculations. The useful product distinction is whether this relational workflow can use a native transaction boundary or needs publication-aware application/report logic. A direct implementation that violates the business contract is not an acceptable faster substitute for a correct implementation.
@@ -139,4 +143,4 @@ Vendor server-duration boundaries differ. Client response from scheduled arrival
 
 [Reconciled server and billing evidence](../results/consistency-suite/telemetry-analysis-v1.json).
 
-- `sf_transaction` response `['01c763d6-0303-4251-001f-1bef0002e3aa']` took 2.077 s from scheduled arrival, including 3.2 ms scheduler delay. Its vendor server-duration sum was 1140 ms. This target miss remains included; the residual is not assigned to a specific cause.
+- `sf_transaction` response `01c763d6-0303-4251-001f-1bef0002e3aa` took 2.077 s from scheduled arrival, including 3.2 ms scheduler delay. Its vendor server-duration sum was 1140 ms. This target miss remains included; the residual is not assigned to a specific cause.

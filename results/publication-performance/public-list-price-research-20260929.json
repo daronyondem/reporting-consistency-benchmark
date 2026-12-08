@@ -8,7 +8,7 @@
     "aws_us_east_1_enterprise_usd_per_credit": 3.0,
     "modeled_compute_usd_per_hour": 4.05,
     "standard_storage_usd_per_tb_month": 23.0,
-    "note": "Source tables1(b),2(a),3(a). Public on-demand model, not account invoice; cloud services, storage, transfer, setup and idle are additional or separate dimensions."
+    "note": "Source tables 1(b), 2(a), 3(a). Public on-demand model, not account invoice; cloud services, storage, transfer, setup and idle are additional or separate dimensions."
   },
   "clickhouse": {
     "source": "https://clickhouse.com/pricing",
@@ -118,7 +118,7 @@
         }
       ]
     },
-    "account_plan": "unverified; asked user asynchronously",
-    "note": "Enterprise v1-default entry0.39030 per CU-hour has description through2106. Basic/Scale entries0.21811/0.29846 remain in current calculator source but descriptions end2026-08-11. Do not treat dated entries as verified current account rates. Use Enterprise only as a labeled rate scenario until plan/rate confirmation."
+    "account_plan": "unverified; trial console tier not confirmed",
+    "note": "Enterprise v1-default entry 0.39030 per CU-hour has description through 2106. Basic/Scale entries 0.21811/0.29846 remain in current calculator source but descriptions end 2026-08-11. Do not treat dated entries as verified current account rates. Use Enterprise only as a labeled rate scenario until plan/rate confirmation."
   }
 }
