@@ -6,9 +6,9 @@ A sales dashboard can show 200% target attainment even when the correct answer i
 
 We tested how Snowflake and ClickHouse Cloud handled that boundary while reports ran continuously and one update per run failed midway through. Snowflake's native transaction implementation returned **1,800 reports with zero consistency violations** (`0.00%`) using a single standard `JOIN`. ClickHouse Cloud rejected `BEGIN TRANSACTION` (`Code 48: NOT_IMPLEMENTED`); its direct writes corrupted **93.3% of reports (`56 / 60`)** during the failed-refresh window. Eliminating those violations in ClickHouse required building a custom publication ledger, rewriting every report into a two-query version-pinned path, and absorbing a **+61.4% (+111.1 ms) median latency penalty**—leaving Snowflake **6.7% faster at the median** (`272.4 ms` vs. `292.0 ms`) while ClickHouse held the tighter `p95` tail (`320.0 ms` vs. `464.4 ms`).
 
-![When a two-table refresh fails: 93.3% wrong reports—or a +61.4% DIY coordination tax](figures/consistency-story-v3.svg)
+![When a two-table refresh fails: 93.3% wrong reports—or a +61.4% DIY coordination tax](figures/reporting-consistency-overview.jpg)
 
-*Three five-minute repetitions per configuration (1,800 reports per mode). Left: 10-second report error rates across the 300-second run. Right: median client report response times, showing how DIY coordination erases ClickHouse's uncoordinated speed advantage. Full four-mode controls and tail metrics appear in the [matched-suite report](consistency-suite-results-v1.md).*
+*Three five-minute repetitions per configuration (1,800 reports per mode). Left: 10-second report error rates across the 300-second run. Right: median client report response times, showing how DIY coordination erases ClickHouse's uncoordinated speed advantage. Full four-mode controls and tail metrics appear in the [matched-suite report](consistency-suite-results-v1.md) ([reproducible SVG source](figures/consistency-story-v3.svg)).*
 
 ## The business rule: customers and quotas move together
 
@@ -63,9 +63,9 @@ Because the tested ClickHouse Cloud service rejected native multi-statement tran
 2. **Custom publication ledger (`_published`):** A third table tracks which batch IDs succeeded across both dimensions. Failed refreshes withhold the marker.
 3. **Two-query reader + rewritten `argMax` SQL:** Before every report, the [reader](../scripts/publication_workload.py) queries `_published` to pin the committed version set, then rewrites the report SQL to evaluate `argMax(..., version) WHERE version IN (...)` on both tables. Any BI tool, notebook, or SQL agent querying the base tables without that two-step protocol silently reads uncommitted or aborted rows.
 
-![What it takes to guarantee 0% inconsistent reports](figures/consistency-architecture-v4.svg)
+![What it takes to guarantee 0% inconsistent reports](figures/reporting-consistency-architecture.jpg)
 
-*Architectural and measured 5-minute footprint comparison from the matched consistency suite.*
+*Architectural and measured 5-minute footprint comparison from the matched consistency suite ([reproducible SVG source](figures/consistency-architecture-v4.svg)).*
 
 Across each five-minute run, the operational difference was concrete and measurable:
 
